@@ -230,7 +230,7 @@
       overview:view(region,"region","berlin","Planned route",regionalPins,["berlin-station"]),
       start:view(region,"region","berlin","Berlin station",regionalPins,["berlin-station"]),
       ski:view(close("ski",15),"ski","ski","Owl’s Head ski base",["ski"],["owls-head-slopes","owls-head-winter"]),
-      festival:view(close("port",15.65),"port","port","Igloofest · Old Port",["port"],["igloofest-montreal"]),
+      festival:view(close("port",15.65),"port","port","Igloofest · Old Port",["port"],["igloofest-crowd","igloofest-dj"]),
       basilica:view(town,"montreal","basilica","Place d’Armes",["basilica","port","loft"],["place-armes"]),
       saintPaul:view(close("saintPaul",15.4),"street","saintPaul","Rue Saint-Paul",["saintPaul","basilica"],["saint-paul"]),
       quay:view(close("quay",15),"waterfront","quay","Grand Quay",["quay","loft"],["grand-quay"]),
@@ -277,7 +277,7 @@
   }
 
   const photoCaptions = {
-    "berlin-station":"Berlin station", "owls-head-slopes":"Owl’s Head", "igloofest-montreal":"Igloofest · 2025",
+    "berlin-station":"Berlin station", "owls-head-slopes":"Owl’s Head", "igloofest-crowd":"Igloofest Montréal · 2014",
     "place-armes":"Place d’Armes", "saint-paul":"Rue Saint-Paul", "grand-quay":"Grand Quay", highgate:"Highgate Springs"
   };
   function draggablePhoto() {
@@ -289,7 +289,8 @@
       const {px,py,dims} = position, w = box.offsetWidth, h = box.offsetHeight;
       const minX = dims.left+8, maxX = dims.width-w-8;
       const maxY = dims.height-h-(compact.matches ? 54 : 46);
-      const baseX = px < (dims.left+dims.width)/2 ? px+34 : px-w-34;
+      let baseX = px < (dims.left+dims.width)/2 ? px+34 : px-w-34;
+      if ((key === "ski" || key === "port") && compact.matches && innerHeight >= dims.width) baseX = px - w/2;
       const baseY = py > dims.height*.4 ? py-h-22 : py+32;
       const offset = offsets.get(key) || [0,0];
       const x = clamp(clamp(baseX,minX,maxX)+offset[0],minX,maxX);
@@ -436,6 +437,10 @@
       const delta = clamp((zoomStart ?? selected.zoom)-selected.zoom,-.65,.65);
       const zoom = selected.zoom + delta*(1-t)**3;
       const cam = {...selected, zoom, world:tileSize*2**zoom};
+      if ((selectedStop === "ski" || selectedStop === "festival") && compact.matches && innerHeight >= dims.width) {
+        // Leave space above the pin for the paired photos on a portrait screen.
+        cam.y -= (dims.height*.67 - dims.cy)/cam.world;
+      }
       if (t < 1 && delta) schedule();
       const previous = lastView;
       const same = previous && cam.anchor === previous.anchor && cam.label === previous.label && cam.x === previous.x && cam.y === previous.y && cam.zoom === previous.zoom;
