@@ -262,3 +262,5 @@ footer a,footer small{font-size:.81rem}
 .map-stage .map-legend{max-width:calc(100% - 6rem);line-height:1.2}
 @media(min-width:841px){.step:is([data-scene="lunch"],[data-scene="ski"],[data-scene="return"],[data-scene="finish"]){min-height:125vh}}
 @media(max-width:840px){.step[data-scene]{min-height:calc(100svh - var(--map-height) + 4rem)}}
+#confirmed-title{font:650 1rem/1.4 "DM Sans",sans-serif;margin-top:1rem}
+.attendees{margin:.25rem 0 .8rem;padding-left:1.25rem}
