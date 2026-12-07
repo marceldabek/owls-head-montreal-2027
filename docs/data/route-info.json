@@ -1,0 +1,220 @@
+{
+  "title": "Planned driving route",
+  "checked_on": "2026-12-06",
+  "source": {
+    "router": "OSRM car profile",
+    "documentation": "https://project-osrm.org/docs/v5.24.0/api/",
+    "road_data": "© OpenStreetMap contributors",
+    "license": "https://www.openstreetmap.org/copyright"
+  },
+  "method": "The Thursday route reaches Owl’s Head via Fairlee, continues to the chalet area, then visits Sutton for dinner. Friday goes directly to Old Montréal. Saturday and Sunday morning are on foot. The crossing comparisons use matching endpoints and Fairlee on both northbound drives.",
+  "stops": {
+    "berlin": {
+      "name": "Berlin train station",
+      "coordinates": [
+        -72.765136,
+        41.635637
+      ],
+      "description": "Public meetup in the station parking area off Depot Road, Berlin, Connecticut.",
+      "source": "https://hartfordline.com/route_stations/berlin/"
+    },
+    "lunch": {
+      "name": "Fairlee food and fuel stop",
+      "coordinates": [
+        -72.150161,
+        43.904463
+      ],
+      "description": "Breakfast and fuel near Lake Morey Road, I-91 Exit 15.",
+      "source": "https://www.sunoco.com/locations/store/51-lake-morey-rd-fairlee-vt-0163097900"
+    },
+    "chalet": {
+      "name": "Mansonville lodging area",
+      "coordinates": [
+        -72.360847,
+        45.063967
+      ],
+      "description": "Approximate public-road point on Chemin de Vale Perkins near the original Le Chamalow Grillé map marker. This point represents an unbooked place to stay in the area.",
+      "source": "https://montreal-sutton-winter-roadtrip.neatray9.chatgpt.site/"
+    },
+    "village": {
+      "name": "Sutton village",
+      "coordinates": [
+        -72.615468,
+        45.106811
+      ],
+      "description": "Rue Principale at Rue Maple.",
+      "source": "https://www.openstreetmap.org/?mlat=45.106811&mlon=-72.615468#map=17/45.106811/-72.615468"
+    },
+    "ski": {
+      "name": "Owl’s Head ski base",
+      "coordinates": [
+        -72.300759,
+        45.074091
+      ],
+      "description": "Main parking approach on Chemin du Mont Owl’s Head beside MTN Haus, 40 chemin du Mont Owl’s Head, Mansonville.",
+      "source": "https://owlshead.com/en/ski-chalet/",
+      "parking_plan": "https://owlshead.com/wp-content/uploads/2022/09/Carte-du-site-OH-en-couleur-2022_EN_V2.pdf",
+      "road": "https://www.openstreetmap.org/way/713944879",
+      "parking": "https://www.openstreetmap.org/way/437043710"
+    },
+    "montreal": {
+      "name": "Le Moyne area, Old Montréal",
+      "coordinates": [
+        -73.557449,
+        45.500972
+      ],
+      "description": "Rue Le Moyne at Rue Sainte-Hélène, a public intersection near the loft.",
+      "source": "https://montreal-sutton-winter-roadtrip.neatray9.chatgpt.site/"
+    },
+    "basilica": {
+      "name": "Notre-Dame Basilica",
+      "coordinates": [
+        -73.55603,
+        45.50446
+      ],
+      "description": "Basilica facing Place d’Armes.",
+      "source": "https://www.basiliquenotredame.ca/en/events/sightseeing-visit"
+    },
+    "port": {
+      "name": "Old Port / Igloofest",
+      "coordinates": [
+        -73.5491,
+        45.50725
+      ],
+      "description": "Jacques-Cartier Pier in the Old Port.",
+      "source": "https://igloofest.ca/en/infos-festivaliers/location-and-transportation"
+    },
+    "suttonChalet": {
+      "name": "Le Champêytr area, Sutton",
+      "coordinates": [
+        -72.593922,
+        45.106287
+      ],
+      "description": "Approximate public Rue Maple point near the original chalet marker in the Le Montagnard area.",
+      "source": "https://tourismesutton.ca/en/directory/le-montagnard/"
+    }
+  },
+  "comparisons": {
+    "outbound": [
+      {
+        "id": "highwater",
+        "planned": true,
+        "crossing": "North Troy / Highwater",
+        "coordinates": [
+          -72.416041,
+          45.007301
+        ],
+        "roads": [
+          "CT-372",
+          "US-5 / CT-15",
+          "I-91",
+          "US-5 / VT-58",
+          "VT-14",
+          "VT-100",
+          "VT-105",
+          "VT-243",
+          "QC-243",
+          "Chemin de Vale Perkins",
+          "Chemin Owl’s Head",
+          "Chemin du Mont Owl’s Head"
+        ],
+        "distance_m": 451296.1,
+        "duration_s": 21127.6,
+        "note": "I-91 leaves the Connecticut River valley and runs north to Orleans. Local Vermont highways lead to the Route 243 crossing and Mansonville.",
+        "query_url": "https://router.project-osrm.org/route/v1/driving/-72.765136,41.635637;-72.150161,43.904463;-72.300759,45.074091?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false&continue_straight=false",
+        "boundary_source": "https://www.openstreetmap.org/way/640561037"
+      },
+      {
+        "id": "derby",
+        "planned": false,
+        "crossing": "Derby Line / Stanstead (Highway 55)",
+        "coordinates": [
+          -72.087716,
+          45.005844
+        ],
+        "roads": [
+          "I-91",
+          "A-55",
+          "QC-141",
+          "QC-112",
+          "Chemin des Pères",
+          "Chemin Nicholas-Austin",
+          "Chemin Cooledge",
+          "Chemin du Lac",
+          "Chemin Owl’s Head",
+          "Chemin du Mont Owl’s Head"
+        ],
+        "distance_m": 495403.7,
+        "duration_s": 23365.9,
+        "note": "I-91 crosses at Derby Line. A-55, QC-141 and QC-112 lead around the north end of Lake Memphremagog through Magog to Owl’s Head.",
+        "query_url": "https://router.project-osrm.org/route/v1/driving/-72.765136,41.635637;-72.150161,43.904463;-72.087716,45.005844;-72.079293,45.095429;-72.300759,45.074091?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false&continue_straight=false",
+        "boundary_source": "https://www.openstreetmap.org/way/1335855317"
+      }
+    ],
+    "return": [
+      {
+        "id": "highgate",
+        "planned": true,
+        "crossing": "St-Armand/Philipsburg / Highgate Springs",
+        "coordinates": [
+          -73.08485,
+          45.015474
+        ],
+        "roads": [
+          "A-10",
+          "Pont Samuel-De Champlain",
+          "A-35",
+          "QC-133",
+          "I-89",
+          "I-91",
+          "US-5 / CT-15",
+          "CT-372"
+        ],
+        "distance_m": 542473.4,
+        "duration_s": 24378.2,
+        "note": "A-35 and QC-133 lead to the I-89 crossing. I-89 joins I-91 near White River Junction.",
+        "query_url": "https://router.project-osrm.org/route/v1/driving/-73.557449,45.500972;-72.765136,41.635637?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false",
+        "boundary_source": "https://www.openstreetmap.org/way/210525761"
+      },
+      {
+        "id": "champlain",
+        "planned": false,
+        "crossing": "St-Bernard-de-Lacolle / Champlain",
+        "coordinates": [
+          -73.452692,
+          45.008844
+        ],
+        "roads": [
+          "A-15",
+          "I-87",
+          "US-11",
+          "US-2",
+          "VT-78",
+          "I-89",
+          "I-91"
+        ],
+        "distance_m": 557042.5,
+        "duration_s": 25134.7,
+        "note": "Cross into New York on I-87, then return to Vermont via Rouses Point and join I-89 at Swanton.",
+        "query_url": "https://router.project-osrm.org/route/v1/driving/-73.557449,45.500972;-73.452676,45.006615;-72.765136,41.635637?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false&bearings=%3B180%2C45%3B&continue_straight=true",
+        "boundary_source": "https://www.openstreetmap.org/way/571733862"
+      }
+    ]
+  },
+  "verification": {
+    "boundary_check": "Intersected route geometries with Québec’s shared boundaries with Vermont and New York. Each cross-border drive crosses once. The drives between either chalet area, Owl’s Head and Old Montréal stay in Québec.",
+    "boundary_relations": [
+      "https://www.openstreetmap.org/relation/61549",
+      "https://www.openstreetmap.org/relation/60759",
+      "https://www.openstreetmap.org/relation/61320"
+    ],
+    "border_directory": "https://do-rb.cbsa-asfc.cloud-nuage.canada.ca/?lang=en_CA",
+    "port_names": "https://www.cbsa-asfc.gc.ca/bwt-taf/menu-eng.html",
+    "highwater_hours": {
+      "travellers": "8 a.m. to 8 p.m. Eastern daily as checked December 6. Confirm current hours before departure.",
+      "source": "https://www.canada.ca/en/border-services-agency/news/2024/11/the-cbsa-is-adjusting-hours-of-service-at-land-ports-of-entry-across-canada.html"
+    },
+    "route_geojson_sha256": "af4b7d7b13bdafb8e44998413647f462cb9f9f9f18d26936b07efc47a7694858",
+    "route_vertices": 20766
+  }
+}

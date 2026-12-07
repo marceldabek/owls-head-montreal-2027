@@ -1,0 +1,121 @@
+{
+  "projection": "Web Mercator, north up, 512 CSS pixels at zoom 0, pixel ratio 1",
+  "attribution": [
+    {
+      "label": "OpenFreeMap",
+      "url": "https://openfreemap.org/"
+    },
+    {
+      "label": "© OpenMapTiles",
+      "url": "https://openmaptiles.org/"
+    },
+    {
+      "label": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ],
+  "plates": [
+    {
+      "id": "region",
+      "center": [
+        -74.05,
+        43.65
+      ],
+      "zoom": 6.03,
+      "width": 1800,
+      "height": 1180,
+      "src": "./assets/atlas/region.webp",
+      "bounds": [
+        -83.734209,
+        38.88157,
+        -64.365791,
+        48.067871
+      ]
+    },
+    {
+      "id": "sutton-area",
+      "center": [
+        -72.5,
+        45.088
+      ],
+      "zoom": 10.52,
+      "width": 1664,
+      "height": 1080,
+      "src": "./assets/atlas/sutton-area.webp",
+      "bounds": [
+        -72.898401,
+        44.905147,
+        -72.101599,
+        45.270269
+      ]
+    },
+    {
+      "id": "village",
+      "center": [
+        -72.615468,
+        45.106811
+      ],
+      "zoom": 14.05,
+      "width": 1600,
+      "height": 1080,
+      "src": "./assets/atlas/village.webp",
+      "bounds": [
+        -72.648631,
+        45.09101,
+        -72.582305,
+        45.122608
+      ]
+    },
+    {
+      "id": "ski",
+      "center": [
+        -72.300759,
+        45.074091
+      ],
+      "zoom": 15.07,
+      "width": 1800,
+      "height": 1180,
+      "src": "./assets/atlas/ski.webp",
+      "bounds": [
+        -72.319156,
+        45.065573,
+        -72.282362,
+        45.082607
+      ]
+    },
+    {
+      "id": "montreal",
+      "center": [
+        -73.5546,
+        45.5038
+      ],
+      "zoom": 14.7,
+      "width": 1664,
+      "height": 1080,
+      "src": "./assets/atlas/montreal.webp",
+      "bounds": [
+        -73.576579,
+        45.493801,
+        -73.532621,
+        45.513797
+      ]
+    },
+    {
+      "id": "port",
+      "center": [
+        -73.5508,
+        45.507
+      ],
+      "zoom": 15.32,
+      "width": 1600,
+      "height": 1080,
+      "src": "./assets/atlas/port.webp",
+      "bounds": [
+        -73.564551,
+        45.500495,
+        -73.537049,
+        45.513505
+      ]
+    }
+  ]
+}

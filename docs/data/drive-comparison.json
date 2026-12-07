@@ -1,0 +1,52 @@
+{
+  "legs": [
+    {
+      "day": "Thursday",
+      "name": "Berlin station to Owl’s Head via Fairlee",
+      "distance_m": 451296.1,
+      "duration_s": 21127.6,
+      "source": "https://router.project-osrm.org/route/v1/driving/-72.765136,41.635637;-72.150161,43.904463;-72.300759,45.074091?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false&continue_straight=false"
+    },
+    {
+      "day": "Thursday",
+      "name": "Owl’s Head to the Mansonville lodging area",
+      "distance_m": 7761.5,
+      "duration_s": 726.3,
+      "source": "https://router.project-osrm.org/route/v1/driving/-72.300759,45.074091;-72.360847,45.063967?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false"
+    },
+    {
+      "day": "Thursday",
+      "name": "Mansonville lodging area to Sutton village for dinner",
+      "distance_m": 33645.4,
+      "duration_s": 2078.1,
+      "source": "https://router.project-osrm.org/route/v1/driving/-72.360847,45.063967;-72.615468,45.106811?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false"
+    },
+    {
+      "day": "Thursday",
+      "name": "Sutton village to the Mansonville lodging area",
+      "distance_m": 33645.4,
+      "duration_s": 2076.9,
+      "source": "https://router.project-osrm.org/route/v1/driving/-72.615468,45.106811;-72.360847,45.063967?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false"
+    },
+    {
+      "day": "Friday",
+      "name": "Mansonville lodging area to Old Montréal",
+      "distance_m": 141536.4,
+      "duration_s": 7257.4,
+      "source": "https://router.project-osrm.org/route/v1/driving/-72.360847,45.063967;-73.557449,45.500972?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false&continue_straight=false"
+    },
+    {
+      "day": "Sunday",
+      "name": "Old Montréal to Berlin station",
+      "distance_m": 542473.4,
+      "duration_s": 24378.2,
+      "source": "https://router.project-osrm.org/route/v1/driving/-73.557449,45.500972;-72.765136,41.635637?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false"
+    }
+  ],
+  "driving_seconds": 57644.5,
+  "stop_allowance_minutes": {
+    "Thursday": 75,
+    "Sunday": 75
+  },
+  "crossings": "route-info.json"
+}
