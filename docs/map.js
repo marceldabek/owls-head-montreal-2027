@@ -129,7 +129,6 @@
       ["city","Old Montréal",stops.montreal.coordinates,"regional","place","left",true],
       ["mountain","Owl’s Head",stops.ski.coordinates,"regional","place","right",true],
       ["chalet","Mansonville chalet area",stops.chalet.coordinates,"local","place","right",true],
-      ["village","Sutton village",stops.village.coordinates,"local","place","left",true],
       ["ski","Owl’s Head ski base",stops.ski.coordinates,"local","place","right",true],
       ["loft","Le Moyne area",stops.montreal.coordinates,"local","place","left",true],
       ["basilica","Notre-Dame Basilica",stops.basilica.coordinates,"local","place","left",true],
@@ -137,8 +136,8 @@
       ["north-border","North Troy / Highwater",border.outbound[0].coordinates,"all","border","right",false],
       ["south-border","Philipsburg / Highgate Springs",border.return[0].coordinates,"all","border","left",false],
       ["lunch","Fairlee · breakfast & fuel",stops.lunch.coordinates,"all","north","right",false],
-      ["i91","I-91",[-72.0318385,44.418918],"regional","highway","right",false],
-      ["i89","I-89",[-72.590202,44.2475505],"regional","highway","left",false]
+      ["i91","I-91",[-72.473251,43.018827],"regional","highway","right",false],
+      ["i89","I-89",[-72.589975,44.247466],"regional","highway","left",false]
     ];
     return definitions.map(([id, text, location, level, type, preferred, primary]) => {
       const node = document.createElement("div");
@@ -164,7 +163,7 @@
     for (const pin of pins) {
       const x = (pin.pos.x - camera.x) * camera.world + dims.cx;
       const y = (pin.pos.y - camera.y) * camera.world + dims.cy;
-      const visible = x > dims.left + 5 && x < dims.width - 5 && y > 5 && y < dims.height - 42 &&
+      const visible = camera.pins.includes(pin.id) && x > dims.left + 5 && x < dims.width - 5 && y > 5 && y < dims.height - 42 &&
         (pin.level === "all" || pin.level === (regional ? "regional" : "local"));
       pin.node.hidden = !visible;
       if (!visible) continue;
@@ -216,47 +215,60 @@
     return {left:Math.min(...pts.map(p=>p.x)), right:Math.max(...pts.map(p=>p.x)),
       top:Math.min(...pts.map(p=>p.y)), bottom:Math.max(...pts.map(p=>p.y))};
   }
-  function keyframes(info, bounds, dims) {
-    const stop = Object.fromEntries(Object.entries(info.stops).map(([id,obj])=>[id,obj.coordinates]));
-    const region = fit(bounds, dims);
-    const around = (coords, zoom) => ({...mercator(coords), zoom});
-    const townships = fit(area([stop.ski,stop.chalet,stop.village,info.comparisons.outbound[0].coordinates]),dims,10.75);
-    const village = around(stop.village, 14.2);
-    const base = around(stop.ski, 15.0);
-    const transfer = fit(area([stop.ski,stop.montreal]),dims,8.25);
-    const oldTown = fit(area([stop.montreal,stop.basilica,stop.port]),dims,14.85);
-    const port = around(stop.port,15.65);
-    const entry = (p, id, camera) => ({p,id,...camera});
-    return [
-      entry(0,"region",region), entry(.35,"region",region),
-      entry(.62,"sutton-area",townships), entry(.78,"sutton-area",townships),
-      entry(.96,"ski",base), entry(1.14,"ski",base),
-      entry(1.37,"village",village), entry(1.52,"village",village),
-      entry(1.70,"transfer",transfer), entry(1.96,"montreal",oldTown), entry(2.17,"montreal",oldTown),
-      entry(2.43,"port",port), entry(2.62,"port",port),
-      entry(2.93,"montreal",oldTown), entry(3.13,"montreal",oldTown),
-      entry(3.40,"port",port), entry(3.64,"port",port),
-      entry(3.96,"return",region), entry(4,"return",region)
-    ];
+  function cardViews(info, bounds, returnBounds, dims) {
+    const coords = id => info.stops[id].coordinates;
+    const street = (id, zoom) => ({...mercator(coords(id)), zoom});
+    return {
+      overview: {...fit(bounds,dims), id:"region", label:"Planned route",
+        pins:["berlin","city","mountain","north-border","south-border","i91","i89","lunch"]},
+      thursday: {...street("ski",15), id:"ski", label:"Owl’s Head ski base", pins:["ski"]},
+      friday: {...street("port",15.65), id:"port", label:"Friday · Igloofest", pins:["port"]},
+      saturday: {...fit(area(["montreal","basilica","port"].map(coords)),dims,14.85),
+        id:"montreal", label:"Saturday · Old Montréal", pins:["basilica","port","loft"]},
+      sunday: {...fit(returnBounds,dims), id:"return", label:"Montréal to Berlin",
+        pins:["city","berlin","south-border","i89","i91"]}
+    };
   }
-  function chapterAt(scroll, anchors) {
-    const next = anchors.findIndex(y => y > scroll);
-    if (next < 0) return anchors.length-1;
-    if (next === 0) return 0;
-    return next - 1 + clamp((scroll-anchors[next-1])/(anchors[next]-anchors[next-1]),0,1);
+
+  function transitionFrames(views, dims) {
+    // The reading line travels with the viewport, just below the map on a phone.
+    const guide = compact.matches ? dims.height + (innerHeight-dims.height)*.25 : innerHeight*.5;
+    let previousBottom;
+    return steps.map(step => {
+      const card = step.querySelector("[data-card]").getBoundingClientRect();
+      const top = scrollY + card.top - guide;
+      const middle = previousBottom === undefined ? top : (previousBottom + top)/2;
+      const halfGap = previousBottom === undefined ? 0 : clamp((top-previousBottom)/2,0,80);
+      previousBottom = top + card.height;
+      return {...views[step.id], start:middle-halfGap, end:middle+halfGap};
+    });
   }
-  function interpolate(frames, p) {
-    const next = frames.findIndex(frame => frame.p >= p);
-    const b = frames[next < 0 ? frames.length-1 : next];
-    const a = frames[Math.max(0,next-1)];
-    let t = b.p === a.p ? 0 : clamp((p-a.p)/(b.p-a.p),0,1);
-    const id = t < .5 ? a.id : b.id;
-    t = reduced.matches ? Number(t >= .5) : t*t*(3-2*t);
-    // On a long trip between scales, cover geographic distance while zoomed out.
+
+  function cameraAt(scroll, frames) {
+    let a = frames[0], b = a, t = 0;
+    for (const frame of frames.slice(1)) {
+      if (scroll < frame.start) break;
+      if (scroll < frame.end) {
+        b = frame;
+        t = (scroll-frame.start)/(frame.end-frame.start);
+        break;
+      }
+      a = b = frame;
+    }
+    const view = t < .5 ? a : b;
+    // The ski base and festival have no shared street-level extent.
+    // Switch directly between them so neither card shows unrelated towns.
+    if (reduced.matches || (a.id === "ski" && b.id === "port")) t = Number(t >= .5);
+    else t = t*t*(3-2*t);
     const diff = (b.zoom - a.zoom)*Math.LN2;
     const pan = Math.abs(diff) < .01 ? t : Math.expm1(-t*diff)/Math.expm1(-diff);
     const zoom = mix(a.zoom,b.zoom,t);
-    return {id, x:mix(a.x,b.x,pan), y:mix(a.y,b.y,pan), zoom, world:tileSize*2**zoom};
+    return {...view, x:mix(a.x,b.x,pan), y:mix(a.y,b.y,pan), zoom, world:tileSize*2**zoom};
+  }
+
+  function showRoadLayers(map, returning) {
+    map.setFilter("trip-road-casing", returning ? ["==",["get","id"],"return"] : null);
+    map.setLayoutProperty("trip-outbound", "visibility", returning ? "none" : "visible");
   }
 
   function drawBackup(cam, dims, plates, paths) {
@@ -281,10 +293,10 @@
     ctx.setLineDash([]);
     ctx.lineWidth = (stroke+2.6)/magnification;
     ctx.strokeStyle = color.outline;
-    for (const leg of paths) ctx.stroke(leg.path);
+    for (const leg of paths) if (cam.id !== "return" || leg.returning) ctx.stroke(leg.path);
     ctx.lineWidth = stroke/magnification;
     ctx.strokeStyle = color.outbound;
-    for (const leg of paths) if (!leg.returning) ctx.stroke(leg.path);
+    for (const leg of paths) if (cam.id !== "return" && !leg.returning) ctx.stroke(leg.path);
     ctx.setLineDash([stroke*2.25/magnification,stroke*1.65/magnification]);
     ctx.strokeStyle = color.return;
     for (const leg of paths) if (leg.returning) ctx.stroke(leg.path);
@@ -295,6 +307,7 @@
     const [info, collection, atlas] = await Promise.all([read("data/route-info.json"),read("data/route.geojson"),read("data/map-plates.json")]);
     showComparisons(info);
     const {bounds,paths} = prepareRoute(collection);
+    const returnBounds = area(collection.features.find(f => f.properties.id === "return").geometry.coordinates);
     const pins = createPins(info);
     const plates = atlas.plates.map(plate => {
       const image = new Image();
@@ -308,19 +321,13 @@
     directions.search = new URLSearchParams({api:"1", travelmode:"driving",waypoints:points.join("|"),destination:"Berlin Train Station, Berlin, CT"});
     $("device-directions").href = directions.href;
     let map, vectorReady = false, vectorFailed = false;
-    let dims, frames, anchors, lastView;
+    let dims, frames, lastView;
     let queued = false, forcePaint = true;
 
     function measure() {
       dims = getDimensions();
       lastView = null;
-      frames = keyframes(info,bounds,dims);
-      const guideY = compact.matches ? dims.height + (window.innerHeight - dims.height)*.5 : window.innerHeight*.5;
-      anchors = steps.map((step,i) => {
-        if (!i) return 0;
-        const box = step.querySelector("[data-card]").getBoundingClientRect();
-        return box.top + scrollY + box.height/2 - guideY;
-      });
+      frames = transitionFrames(cardViews(info,bounds,returnBounds,dims),dims);
       backup.width = Math.round(dims.width*dims.ratio);
       backup.height = Math.round(dims.height*dims.ratio);
       pins.forEach(pin => {
@@ -339,15 +346,17 @@
     }
     function render() {
       queued = false;
-      const chapter = chapterAt(scrollY,anchors);
-      stage.dataset.chapter = chapter.toFixed(3);
-      const cam = interpolate(frames,chapter);
+      const cam = cameraAt(scrollY,frames);
       const previous = lastView;
-      const same = previous && cam.x === previous.x && cam.y === previous.y && cam.zoom === previous.zoom;
+      const same = previous && cam.id === previous.id && cam.x === previous.x && cam.y === previous.y && cam.zoom === previous.zoom;
       if (same && !forcePaint) return;
       forcePaint = false;
       lastView = cam;
       stage.dataset.scene = cam.id;
+      if (cam.id !== previous?.id) {
+        $("map-caption").textContent = cam.label;
+        if (map && !vectorFailed && map.getLayer("trip-return")) showRoadLayers(map,cam.id === "return");
+      }
       stage.dataset.zoom = cam.zoom.toFixed(3);
       if (map && !vectorFailed && !same) {
         const center = geographic({x:cam.x-(dims.cx-dims.width/2)/cam.world, y:cam.y-(dims.cy-dims.height/2)/cam.world});
@@ -389,7 +398,7 @@
         fadeDuration:0,refreshExpiredTiles:false,canvasContextAttributes:{antialias:true}});
       map.on("load", () => {
         if (vectorFailed) return;
-        try {addRouteLayers(map,collection);} catch {fallback();}
+        try {addRouteLayers(map,collection); showRoadLayers(map,lastView.id === "return");} catch {fallback();}
       });
       map.on("idle", () => {
         if (vectorFailed || !map.getLayer("trip-return")) return;

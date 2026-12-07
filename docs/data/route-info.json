@@ -7,7 +7,7 @@
     "road_data": "© OpenStreetMap contributors",
     "license": "https://www.openstreetmap.org/copyright"
   },
-  "method": "The Thursday route reaches Owl’s Head via Fairlee, continues to the chalet area, then visits Sutton for dinner. Friday goes directly to Old Montréal. Saturday and Sunday morning are on foot. The crossing comparisons use matching endpoints and Fairlee on both northbound drives.",
+  "method": "The Thursday route reaches Owl’s Head via Fairlee, continues to the Mansonville chalet area for dinner and the night. Friday goes directly to Old Montréal. Saturday and Sunday morning are on foot. The crossing comparisons use matching endpoints and Fairlee on both northbound drives.",
   "stops": {
     "berlin": {
       "name": "Berlin train station",
@@ -35,15 +35,6 @@
       ],
       "description": "Approximate public-road point on Chemin de Vale Perkins near the original Le Chamalow Grillé map marker. This point represents an unbooked place to stay in the area.",
       "source": "https://montreal-sutton-winter-roadtrip.neatray9.chatgpt.site/"
-    },
-    "village": {
-      "name": "Sutton village",
-      "coordinates": [
-        -72.615468,
-        45.106811
-      ],
-      "description": "Rue Principale at Rue Maple.",
-      "source": "https://www.openstreetmap.org/?mlat=45.106811&mlon=-72.615468#map=17/45.106811/-72.615468"
     },
     "ski": {
       "name": "Owl’s Head ski base",
@@ -83,15 +74,6 @@
       ],
       "description": "Jacques-Cartier Pier in the Old Port.",
       "source": "https://igloofest.ca/en/infos-festivaliers/location-and-transportation"
-    },
-    "suttonChalet": {
-      "name": "Le Champêytr area, Sutton",
-      "coordinates": [
-        -72.593922,
-        45.106287
-      ],
-      "description": "Approximate public Rue Maple point near the original chalet marker in the Le Montagnard area.",
-      "source": "https://tourismesutton.ca/en/directory/le-montagnard/"
     }
   },
   "comparisons": {
@@ -202,7 +184,7 @@
     ]
   },
   "verification": {
-    "boundary_check": "Intersected route geometries with Québec’s shared boundaries with Vermont and New York. Each cross-border drive crosses once. The drives between either chalet area, Owl’s Head and Old Montréal stay in Québec.",
+    "boundary_check": "Intersected route geometries with Québec’s shared boundaries with Vermont and New York. Each cross-border drive crosses once. The drives between the chalet area, Owl’s Head and Old Montréal stay in Québec.",
     "boundary_relations": [
       "https://www.openstreetmap.org/relation/61549",
       "https://www.openstreetmap.org/relation/60759",
@@ -214,7 +196,7 @@
       "travellers": "8 a.m. to 8 p.m. Eastern daily as checked December 6. Confirm current hours before departure.",
       "source": "https://www.canada.ca/en/border-services-agency/news/2024/11/the-cbsa-is-adjusting-hours-of-service-at-land-ports-of-entry-across-canada.html"
     },
-    "route_geojson_sha256": "af4b7d7b13bdafb8e44998413647f462cb9f9f9f18d26936b07efc47a7694858",
-    "route_vertices": 20766
+    "route_geojson_sha256": "b74f3b170d9bd96bdebaf437b4ae81bf003edb06f0299085290227fd73e2ddbf",
+    "route_vertices": 19792
   }
 }

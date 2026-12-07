@@ -171,3 +171,9 @@ footer a,footer small{font-size:.81rem}
 .route-photo img{height:auto;border:1px solid var(--line)}
 
 .overnight-budget{margin:.9rem 0 1.15rem;border-left:3px solid var(--blue);padding:.25rem .8rem;color:var(--body);font-size:.93rem}
+
+.map-stage[data-scene="ski"] .map-legend span,
+.map-stage[data-scene="port"] .map-legend span,
+.map-stage[data-scene="montreal"] .map-legend span,
+.map-stage[data-scene="return"] .map-legend span:has(.north){display:none}
+.map-stage:is([data-scene="ski"],[data-scene="port"],[data-scene="montreal"]) .map-legend strong{border:0;padding-right:0}

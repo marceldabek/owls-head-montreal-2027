@@ -15,20 +15,6 @@
       "source": "https://router.project-osrm.org/route/v1/driving/-72.300759,45.074091;-72.360847,45.063967?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false"
     },
     {
-      "day": "Thursday",
-      "name": "Mansonville lodging area to Sutton village for dinner",
-      "distance_m": 33645.4,
-      "duration_s": 2078.1,
-      "source": "https://router.project-osrm.org/route/v1/driving/-72.360847,45.063967;-72.615468,45.106811?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false"
-    },
-    {
-      "day": "Thursday",
-      "name": "Sutton village to the Mansonville lodging area",
-      "distance_m": 33645.4,
-      "duration_s": 2076.9,
-      "source": "https://router.project-osrm.org/route/v1/driving/-72.615468,45.106811;-72.360847,45.063967?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false"
-    },
-    {
       "day": "Friday",
       "name": "Mansonville lodging area to Old Montréal",
       "distance_m": 141536.4,
@@ -43,7 +29,7 @@
       "source": "https://router.project-osrm.org/route/v1/driving/-73.557449,45.500972;-72.765136,41.635637?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false"
     }
   ],
-  "driving_seconds": 57644.5,
+  "driving_seconds": 53489.5,
   "stop_allowance_minutes": {
     "Thursday": 75,
     "Sunday": 75
