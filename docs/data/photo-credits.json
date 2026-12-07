@@ -1,0 +1,52 @@
+{
+  "crew-cafe": {
+    "file": "assets/crew-cafe.webp",
+    "alt": "Sunlight on the original bank counters and ornate gilded ceiling inside Crew Collective & Café.",
+    "title": "Ornate office space (Unsplash).jpg",
+    "author": "Crew",
+    "source": "https://commons.wikimedia.org/wiki/File:Ornate_office_space_(Unsplash).jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized and converted to WebP."
+  },
+  "place-armes": {
+    "file": "assets/place-armes.webp",
+    "alt": "The illuminated twin towers of Notre-Dame Basilica rise across the cobblestones of Place d’Armes.",
+    "title": "Notre-Dame de Montréal Basilica August 2017 02.jpg",
+    "author": "Arild Vågen",
+    "source": "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Montr%C3%A9al_Basilica_August_2017_02.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP."
+  },
+  "beaver-lake": {
+    "file": "assets/beaver-lake.webp",
+    "alt": "Skaters follow a winding ice path through snow and bare trees near Beaver Lake.",
+    "title": "Montreal - Lac des castors (33499848281).jpg",
+    "author": "Ylliab Photo",
+    "source": "https://commons.wikimedia.org/wiki/File:Montreal_-_Lac_des_castors_(33499848281).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized and converted to WebP."
+  },
+  "mount-royal-lookout": {
+    "file": "assets/mount-royal-lookout.webp",
+    "alt": "Visitors in winter coats look across the downtown Montréal skyline from Kondiaronk lookout.",
+    "title": "Kondiaronk Belvedere, Montreal city, Canada.jpg",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "source": "https://commons.wikimedia.org/wiki/File:Kondiaronk_Belvedere,_Montreal_city,_Canada.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized and converted to WebP."
+  },
+  "bonsecours-market": {
+    "file": "assets/bonsecours-market.webp",
+    "alt": "The dome of Marché Bonsecours glows blue-green above a snowy street at night.",
+    "title": "Marché Bonsecours Winter.jpg",
+    "author": "Jazmin Million",
+    "source": "https://commons.wikimedia.org/wiki/File:March%C3%A9_Bonsecours_Winter.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and converted to WebP."
+  }
+}

@@ -50,6 +50,57 @@
       ]
     },
     {
+      "id": "berlin",
+      "center": [
+        -72.765,
+        41.636
+      ],
+      "zoom": 12,
+      "width": 1200,
+      "height": 800,
+      "src": "./assets/atlas/berlin.webp",
+      "bounds": [
+        -72.867997,
+        41.584661,
+        -72.662003,
+        41.687298
+      ]
+    },
+    {
+      "id": "fairlee",
+      "center": [
+        -72.15,
+        43.905
+      ],
+      "zoom": 12,
+      "width": 1200,
+      "height": 800,
+      "src": "./assets/atlas/fairlee.webp",
+      "bounds": [
+        -72.252997,
+        43.855507,
+        -72.047003,
+        43.954452
+      ]
+    },
+    {
+      "id": "plateau",
+      "center": [
+        -73.58,
+        45.517
+      ],
+      "zoom": 13,
+      "width": 1664,
+      "height": 1080,
+      "src": "./assets/atlas/plateau.webp",
+      "bounds": [
+        -73.651411,
+        45.484514,
+        -73.508589,
+        45.549467
+      ]
+    },
+    {
       "id": "village",
       "center": [
         -72.615468,
@@ -67,23 +118,6 @@
       ]
     },
     {
-      "id": "ski",
-      "center": [
-        -72.300759,
-        45.074091
-      ],
-      "zoom": 15.07,
-      "width": 1800,
-      "height": 1180,
-      "src": "./assets/atlas/ski.webp",
-      "bounds": [
-        -72.319156,
-        45.065573,
-        -72.282362,
-        45.082607
-      ]
-    },
-    {
       "id": "montreal",
       "center": [
         -73.5546,
@@ -98,6 +132,40 @@
         45.493801,
         -73.532621,
         45.513797
+      ]
+    },
+    {
+      "id": "mount-royal",
+      "center": [
+        -73.593,
+        45.504
+      ],
+      "zoom": 14.7,
+      "width": 1664,
+      "height": 1080,
+      "src": "./assets/atlas/mount-royal.webp",
+      "bounds": [
+        -73.614979,
+        45.494001,
+        -73.571021,
+        45.513997
+      ]
+    },
+    {
+      "id": "ski",
+      "center": [
+        -72.300759,
+        45.074091
+      ],
+      "zoom": 15.07,
+      "width": 1800,
+      "height": 1180,
+      "src": "./assets/atlas/ski.webp",
+      "bounds": [
+        -72.319156,
+        45.065573,
+        -72.282362,
+        45.082607
       ]
     },
     {

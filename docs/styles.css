@@ -246,3 +246,19 @@ footer a,footer small{font-size:.81rem}
 .budget-total div p{max-width:33rem;margin-top:.45rem;color:#dae8e6;font-size:.87rem}.budget-total strong{display:block;font:400 clamp(1.8rem,3.6vw,3.25rem)/1.15 var(--serif)}
 
 .cover-photo-link{align-self:flex-end;margin-top:.6rem;padding:.22rem .5rem;border:1px solid #b6c4c8;border-radius:3px;background:#14343cd9;color:white;font-size:.8rem;text-decoration:none}
+.journey-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.journey-marker{position:absolute;left:0;top:0;width:30px;height:16px;background:#ed9245;border:2px solid #382f29;border-radius:6px 8px 8px 6px;box-shadow:0 0 0 2px #fffaf1,0 2px 5px #15383d77;pointer-events:none}
+.journey-marker::before{content:"";position:absolute;inset:2px 5px 2px 4px;background:linear-gradient(90deg,#334951 24%,#ffb168 25% 68%,#263f48 69%);border-radius:3px}
+.journey-marker::after{content:"";position:absolute;right:0;top:1px;width:2px;height:3px;background:#fff0b9;box-shadow:0 7px #fff0b9}
+.journey-marker[data-mode="bus"],.journey-marker[data-mode="metro"]{width:36px;height:14px;background:#238193;border-radius:4px}
+.journey-marker[data-mode="metro"]{background:#e29c36}
+.journey-marker:is([data-mode="bus"],[data-mode="metro"])::before{background:repeating-linear-gradient(90deg,#d5eff6 0 4px,#315461 4px 6px)}
+.journey-marker[data-mode="walk"]{width:14px;height:14px;border-radius:50%;background:#176c75;border:3px solid white;box-shadow:0 0 0 2px #176c75}
+.journey-marker[data-mode="walk"]::before,.journey-marker[data-mode="walk"]::after{display:none}
+.map-photo-images video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.viewer-images video{width:100%;max-height:72svh;object-fit:contain}
+.map-stage:not([data-stop="overview"],[data-stop="recap"]) .map-legend span{display:none}
+.map-stage:not([data-stop="overview"],[data-stop="recap"]) .map-legend strong{border:0;padding-right:0}
+.map-stage .map-legend{max-width:calc(100% - 6rem);line-height:1.2}
+@media(min-width:841px){.step:is([data-scene="lunch"],[data-scene="ski"],[data-scene="return"],[data-scene="finish"]){min-height:125vh}}
+@media(max-width:840px){.step[data-scene]{min-height:calc(100svh - var(--map-height) + 4rem)}}

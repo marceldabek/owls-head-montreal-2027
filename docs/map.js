@@ -120,7 +120,7 @@
     layer("trip-return", {...paint(color.return, width), "line-dasharray":[2.25,1.65]}, ["==",["get","id"],"return"]);
   }
 
-  function createPins(info) {
+  function createPins(info, city) {
     const stops = info.stops;
     const border = info.comparisons;
     const definitions = [
@@ -140,6 +140,12 @@
       ["i91","I-91",[-72.473251,43.018827],"regional","highway","right",false],
       ["i89","I-89",[-72.589975,44.247466],"regional","highway","left",false]
     ];
+    for (const [key, leg] of Object.entries(city)) {
+      const [id, label] = sceneInfo[key];
+      if (!definitions.some(pin => pin[0] === id)) {
+        definitions.push([id,label,leg.coordinates.at(-1),"local","place","right",true]);
+      }
+    }
     return definitions.map(([id, text, location, level, type, preferred, primary]) => {
       const node = document.createElement("div");
       node.className = "map-pin";
@@ -165,7 +171,7 @@
       const x = (pin.pos.x - camera.x) * camera.world + dims.cx;
       const y = (pin.pos.y - camera.y) * camera.world + dims.cy;
       const visible = camera.pins.includes(pin.id) && x > dims.left + 5 && x < dims.width - 5 && y > 5 && y < dims.height - 42 &&
-        (pin.level === "all" || pin.level === (regional ? "regional" : "local"));
+        (pin.id === camera.anchor || pin.level === "all" || pin.level === (regional ? "regional" : "local"));
       pin.node.hidden = !visible;
       pin.node.classList.toggle("selected-pin",pin.id === camera.anchor);
       if (!visible) continue;
@@ -212,75 +218,113 @@
     const scale = Math.min(w / Math.max(.000001,bounds.right-bounds.left), h / Math.max(.000001,bounds.bottom-bounds.top));
     return {x:(bounds.left+bounds.right)/2, y:(bounds.top+bounds.bottom)/2, zoom:Math.min(maxZoom,Math.log2(scale/tileSize))};
   }
-  function area(coords) {
-    const pts = coords.map(mercator);
-    return {left:Math.min(...pts.map(p=>p.x)), right:Math.max(...pts.map(p=>p.x)),
-      top:Math.min(...pts.map(p=>p.y)), bottom:Math.max(...pts.map(p=>p.y))};
-  }
-  function stopViews(info, bounds, returnBounds, dims) {
-    const stop = id => info.stops[id].coordinates;
-    const close = (id, zoom) => ({...mercator(stop(id)), zoom});
-    const region = fit(bounds,dims);
-    const home = fit(returnBounds,dims);
-    const regionalPins = ["berlin","city","mountain","north-border","south-border","i91","i89","lunch"];
-    const homePins = ["berlin","city","south-border","i89","i91"];
-    const town = fit(area(["montreal","basilica","port"].map(stop)),dims,14.85);
-    const view = (camera,id,anchor,label,pins,photos) => ({...camera,id,anchor,label,pins,photos});
-    return {
-      overview:view(region,"region","berlin","Planned route",regionalPins,["berlin-station"]),
-      start:view(region,"region","berlin","Berlin station",regionalPins,["berlin-station"]),
-      ski:view(close("ski",15),"ski","ski","Owl’s Head ski base",["ski"],["owls-head-slopes","owls-head-winter"]),
-      festival:view(close("port",15.65),"port","port","Igloofest · Old Port",["port"],["igloofest-crowd","igloofest-dj"]),
-      basilica:view(town,"montreal","basilica","Place d’Armes",["basilica","port","loft"],["place-armes"]),
-      saintPaul:view(close("saintPaul",15.4),"street","saintPaul","Rue Saint-Paul",["saintPaul","basilica"],["saint-paul"]),
-      quay:view(close("quay",15),"waterfront","quay","Grand Quay",["quay","loft"],["grand-quay"]),
-      return:view(home,"return","south-border","Montréal to Berlin",homePins,["highgate"]),
-      finish:view(home,"return","berlin","Berlin station",homePins,["berlin-station"])
-    };
-  }
-
-  function itinerarySelection(onSelect) {
-    const cards = steps.map(step => step.querySelector("[data-card]"));
-    const marked = cards.map(card => [...card.querySelectorAll(".stop-link")]);
-    const choices = marked.map(buttons => buttons.find(button => button.hasAttribute("data-default")));
-    let selected = -1, selectedButton, manual = -1;
-    function select(index) {
-      const button = choices[index];
-      if (index === selected && selectedButton === button) return;
-      if (selected >= 0) cards[selected].classList.remove("is-current");
-      selectedButton?.setAttribute("aria-pressed","false");
-      selected = index;
-      selectedButton = button;
-      cards[index].classList.add("is-current");
-      button?.setAttribute("aria-pressed","true");
-      onSelect(button?.dataset.stop || "overview");
+  // Distances in projected map space let the vehicle travel the drawn road at
+  // a steady visual speed even where the source geometry has dense vertices.
+  function journeyLegs(collection, info, city) {
+    const roads = Object.fromEntries(collection.features.map(f => [f.properties.id, f.geometry.coordinates]));
+    function split(points, target) {
+      let nearest = 0, best = Infinity;
+      points.forEach(([lng, lat], i) => {
+        const distance = Math.hypot((lng-target[0])*Math.cos(target[1]*radians), lat-target[1]);
+        if (distance < best) { nearest = i; best = distance; }
+      });
+      return [points.slice(0, nearest+1), points.slice(nearest)];
     }
-    marked.forEach((buttons,index) => buttons.forEach(button => {
-      button.addEventListener("click", () => {
-        manual = index;
-        choices[index] = button;
-        select(index);
+    const [breakfast, mountain] = split(roads.outbound, info.stops.lunch.coordinates);
+    const [border, home] = split(roads.return, info.comparisons.return[0].coordinates);
+    const legs = {...city};
+    for (const [name, coordinates] of Object.entries({lunch:breakfast, ski:mountain,
+      chalet:roads["to-chalet"], loft:roads["to-montreal"], return:border, finish:home})) {
+      legs[name] = {coordinates, mode:"car"};
+    }
+    for (const leg of Object.values(legs)) {
+      let total = 0;
+      const pieces = leg.parts || [leg];
+      leg.points = pieces.flatMap(part => part.coordinates.map(coord => ({...mercator(coord),mode:part.mode}))).filter((p,i,points) =>
+        !i || p.x !== points[i-1].x || p.y !== points[i-1].y);
+      leg.points.forEach((p,i,points) => {
+        if (i) total += Math.hypot(p.x-points[i-1].x, p.y-points[i-1].y);
+        p.distance = total;
       });
-    }));
-    return function sync(dims) {
-      const top = compact.matches ? dims.height : 0;
-      const coverage = cards.map(card => {
-        const box = card.getBoundingClientRect();
-        return Math.max(0,Math.min(innerHeight,box.bottom)-Math.max(top,box.top));
-      });
-      if (manual >= 0 && coverage[manual] > 0) return;
-      manual = -1;
-      const best = coverage.indexOf(Math.max(...coverage));
-      if (coverage[best] > 0 && (selected < 0 || coverage[best] > coverage[selected]+8)) select(best);
-      if (selected < 0) select(scrollY === 0 ? 0 : cards.length-1);
-    };
+      leg.length = total;
+    }
+    return legs;
   }
 
+  function along(leg, fraction) {
+    const distance = fraction * leg.length;
+    let lo = 1, hi = leg.points.length-1;
+    while (lo < hi) {
+      const mid = (lo+hi) >>> 1;
+      if (leg.points[mid].distance < distance) lo = mid+1; else hi = mid;
+    }
+    const end = leg.points[lo], start = leg.points[lo-1];
+    const t = (distance-start.distance)/(end.distance-start.distance);
+    return {x:start.x+(end.x-start.x)*t, y:start.y+(end.y-start.y)*t,
+      index:lo, mode:end.mode, angle:Math.atan2(end.y-start.y,end.x-start.x)};
+  }
+
+  const sceneInfo = {
+    overview:["berlin","Full trip",null], start:["berlin","Berlin station","berlin-station",12],
+    lunch:["lunch","Fairlee · breakfast and fuel",null,12], ski:["ski","Owl’s Head","owls-head-winter",14],
+    chalet:["chalet","Mansonville chalet area",null,12], loft:["loft","Old Montréal · rue Le Moyne",null,15],
+    saintPaul:["saintPaul","Rue Saint-Paul","saint-paul",16], square:["square","Place Jacques-Cartier",null,16],
+    market:["market","Marché Bonsecours","bonsecours-market",16], festival:["port","Igloofest · Jacques-Cartier Pier","festival-loop",16],
+    crew:["crew","Crew Collective & Café","crew-cafe",16], basilica:["basilica","Place d’Armes","place-armes",16],
+    metro:["metro","Métro Mont-Royal",null,15], bus:["bus","Bus 11 · Parc du Mont-Royal",null,15],
+    lake:["lake","Beaver Lake","beaver-lake",15], lookout:["lookout","Kondiaronk lookout","mount-royal-lookout",15],
+    quay:["quay","Grand Quay","grand-quay",15], return:["south-border","Highgate Springs","highgate",10],
+    finish:["berlin","Berlin station","berlin-station",12], recap:["berlin","The complete trip",null]
+  };
+
+  function stopViews(bounds, dims, pins) {
+    const region = fit(bounds,dims);
+    const regionalPins = ["berlin","city","mountain","north-border","south-border","i91","i89","lunch"];
+    return Object.fromEntries(Object.entries(sceneInfo).map(([key,[anchor,label,photo,zoom]]) => {
+      const pin = pins.find(p => p.id === anchor);
+      const camera = zoom ? {...pin.pos, zoom} : region;
+      return [key,{...camera,id:key,anchor,label,photos:photo ? [photo] : [],
+        pins:zoom ? [anchor] : regionalPins}];
+    }));
+  }
+
+  function itinerarySelection() {
+    let anchors = [], current;
+    function measure(dims) {
+      const focus = compact.matches ? (dims.height+innerHeight)/2 : innerHeight/2;
+      anchors = steps.map(step => {
+        const box = step.getBoundingClientRect();
+        return {key:step.dataset.scene || "overview", at:scrollY+box.top+box.height/2-focus};
+      });
+      anchors[0].at = 0;
+    }
+    document.querySelectorAll(".stop-link").forEach(button => button.addEventListener("click", () => {
+      const anchor = anchors.find(a => a.key === button.dataset.stop);
+      if (anchor) window.scrollTo({top:anchor.at,behavior:reduced.matches ? "instant" : "smooth"});
+    }));
+    function frame() {
+      let index = anchors.findIndex(a => a.at > scrollY);
+      if (index < 0) index = anchors.length-1;
+      index = Math.max(1,index);
+      const from = anchors[index-1], to = anchors[index];
+      // A still interval either side of each stop leaves time to read its card.
+      const t = clamp(((scrollY-from.at)/(to.at-from.at)-.17)/.64,0,1);
+      const active = t < .5 ? index-1 : index;
+      if (current !== active) {
+        if (current !== undefined) steps[current].querySelector("[data-card]").classList.remove("is-current");
+        steps[active].querySelector("[data-card]").classList.add("is-current");
+        document.querySelectorAll(".stop-link").forEach(b => b.setAttribute("aria-pressed",String(b.dataset.stop === anchors[active].key)));
+        current = active;
+      }
+      return {from:from.key,to:to.key,t:reduced.matches ? Math.round(t) : t};
+    }
+    return {measure,frame};
+  }
   const photoCaptions = {
     "berlin-station":"Berlin station", "owls-head-slopes":"Owl’s Head", "owls-head-winter":"Lake Memphremagog from Owl’s Head", "igloofest-dj":"Igloofest DJ booth", "igloofest-crowd":"Igloofest Montréal · 2014",
     "place-armes":"Place d’Armes", "saint-paul":"Rue Saint-Paul", "grand-quay":"Grand Quay", highgate:"Highgate Springs"
   };
-  function draggablePhoto() {
+  function draggablePhoto(credits) {
     const box = $("map-photo"), line = $("photo-line");
     const images = box.querySelector(".map-photo-images"), caption = box.querySelector(".photo-caption");
     const viewer = $("photo-viewer"), fullSize = viewer.querySelector(".viewer-images");
@@ -342,21 +386,44 @@
     });
     return (cam, dims, anchor) => {
       const px = (anchor.pos.x-cam.x)*cam.world+dims.cx, py=(anchor.pos.y-cam.y)*cam.world+dims.cy;
-      const visible = px>=dims.left && px<=dims.width && py>=0 && py<=dims.height-30;
+      const visible = cam.photos.length > 0 && px>=dims.left && px<=dims.width && py>=0 && py<=dims.height-30;
       box.hidden=!visible;
       line.style.visibility=visible ? "visible" : "hidden";
-      if (!visible) return;
-      if (key !== cam.anchor) {
+      if (!visible) {
+        images.querySelector("video")?.pause();
+        return;
+      }
+      if (key !== cam.anchor || images.dataset.reduced !== String(reduced.matches)) {
         key=cam.anchor;
-        const title=photoCaptions[cam.photos[0]];
+        images.dataset.reduced = String(reduced.matches);
+        const title=photoCaptions[cam.photos[0]] || cam.label;
         caption.textContent=title;
         box.setAttribute("aria-label","Enlarge photo · "+title);
         images.replaceChildren(...cam.photos.map(photo => {
+          if (photo === "festival-loop" && !reduced.matches) {
+            const video = document.createElement("video");
+            video.muted = video.defaultMuted = video.loop = video.autoplay = video.playsInline = true;
+            video.disablePictureInPicture = true;
+            video.controls = false;
+            video.addEventListener("error", () => {
+              const fallback = new Image();
+              fallback.src = video.poster;
+              fallback.alt = title;
+              video.replaceWith(fallback);
+            }, {once:true});
+            video.poster = "assets/igloofest-montreal.webp";
+            video.src = "https://customer-pgde60wufrmuwi28.cloudflarestream.com/81c189b3252734d22acfe86073f2d831/downloads/default.mp4";
+            video.setAttribute("aria-label",title);
+            return video;
+          }
+          if (photo === "festival-loop") photo = "igloofest-montreal";
           const img = new Image();
-          img.src="assets/"+photo+".webp"; img.alt=photoCaptions[photo] || title; img.draggable=false;
+          img.src="assets/"+photo+".webp"; img.alt=credits[photo]?.alt || photoCaptions[photo] || title; img.draggable=false;
           return img;
         }));
       }
+      const clip = images.querySelector("video");
+      if (clip?.paused) clip.play().catch(() => {});
       position={px,py,dims};
       paint();
     };
@@ -389,10 +456,10 @@
     ctx.setLineDash([]);
     ctx.lineWidth = (stroke+2.6)/magnification;
     ctx.strokeStyle = color.outline;
-    for (const leg of paths) if (cam.id !== "return" || leg.returning) ctx.stroke(leg.path);
+    for (const leg of paths) if (!["return","finish"].includes(cam.id) || leg.returning) ctx.stroke(leg.path);
     ctx.lineWidth = stroke/magnification;
     ctx.strokeStyle = color.outbound;
-    for (const leg of paths) if (cam.id !== "return" && !leg.returning) ctx.stroke(leg.path);
+    for (const leg of paths) if (!["return","finish"].includes(cam.id) && !leg.returning) ctx.stroke(leg.path);
     ctx.setLineDash([stroke*2.25/magnification,stroke*1.65/magnification]);
     ctx.strokeStyle = color.return;
     for (const leg of paths) if (leg.returning) ctx.stroke(leg.path);
@@ -400,11 +467,20 @@
   }
 
   async function start() {
-    const [info, collection, atlas] = await Promise.all([read("data/route-info.json"),read("data/route.geojson"),read("data/map-plates.json")]);
+    const [info, collection, atlas, city, credits] = await Promise.all([read("data/route-info.json"),read("data/route.geojson"),read("data/map-plates.json"),read("data/city-legs.json"),read("data/photo-credits.json")]);
     showComparisons(info);
     const {bounds,paths} = prepareRoute(collection);
-    const returnBounds = area(collection.features.find(f => f.properties.id === "return").geometry.coordinates);
-    const pins = createPins(info);
+    const legs = journeyLegs(collection,info,city);
+    const pins = createPins(info,city);
+    const overlay = document.createElement("canvas");
+    overlay.className = "journey-overlay";
+    overlay.setAttribute("aria-hidden","true");
+    $("map-pins").before(overlay);
+    const marker = document.createElement("div");
+    marker.className = "journey-marker";
+    marker.setAttribute("aria-hidden","true");
+    $("map-pins").after(marker);
+    const ink = overlay.getContext("2d");
     const plates = atlas.plates.map(plate => {
       const image = new Image();
       image.decoding = "async";
@@ -417,20 +493,18 @@
     directions.search = new URLSearchParams({api:"1", travelmode:"driving",waypoints:points.join("|"),destination:"Berlin Train Station, Berlin, CT"});
     $("device-directions").href = directions.href;
     let map, vectorReady = false, vectorFailed = false;
-    let dims, views, lastView, selectedStop, zoomStart, zoomTime;
-    const updatePhoto = draggablePhoto();
-    const selectCard = itinerarySelection(stop => {
-      selectedStop = stop;
-      zoomStart = lastView?.zoom;
-      zoomTime = performance.now();
-      schedule(true);
-    });
+    let dims, views, lastView, lastFrame;
+    const updatePhoto = draggablePhoto(credits);
+    const itinerary = itinerarySelection();
     let queued = false, forcePaint = true;
 
     function measure() {
       dims = getDimensions();
       lastView = null;
-      views = stopViews(info,bounds,returnBounds,dims);
+      views = stopViews(bounds,dims,pins);
+      itinerary.measure(dims);
+      overlay.width = Math.round(dims.width*dims.ratio);
+      overlay.height = Math.round(dims.height*dims.ratio);
       backup.width = Math.round(dims.width*dims.ratio);
       backup.height = Math.round(dims.height*dims.ratio);
       pins.forEach(pin => {
@@ -449,27 +523,98 @@
     }
     function render() {
       queued = false;
-      selectCard(dims);
-      const selected = views[selectedStop];
-      const t = reduced.matches || zoomStart === undefined ? 1 : clamp((performance.now()-zoomTime)/200,0,1);
-      const delta = clamp((zoomStart ?? selected.zoom)-selected.zoom,-.65,.65);
-      const zoom = selected.zoom + delta*(1-t)**3;
-      const cam = {...selected, zoom, world:tileSize*2**zoom};
-      if ((selectedStop === "ski" || selectedStop === "festival") && compact.matches && innerHeight >= dims.width) {
-        // Leave space above the pin for the paired photos on a portrait screen.
-        cam.y -= (dims.height*.67 - dims.cy)/cam.world;
-      }
-      if (t < 1 && delta) schedule();
-      const previous = lastView;
-      const same = previous && cam.anchor === previous.anchor && cam.label === previous.label && cam.x === previous.x && cam.y === previous.y && cam.zoom === previous.zoom;
-      if (same && !forcePaint) return;
+      const {from,to,t} = itinerary.frame();
+      const frameKey = from+"-"+to+"-"+t;
+      if (lastFrame === frameKey && !forcePaint) return;
+      lastFrame = frameKey;
       forcePaint = false;
+      const source = views[from], destination = views[to];
+      const leg = legs[to];
+      const mix = (a,b,f) => a+(b-a)*f;
+      const ease = f => f*f*(3-2*f);
+      const moving = t > 0 && t < 1;
+      const cam = {...(t < .5 ? source : destination)};
+      let vehicle;
+      if (leg && t > 0) {
+        // Pan from the previous frame to the actual boarding point, travel
+        // along the route, then settle on the pin (which can be off-road).
+        const fraction = clamp((t-.12)/.76,0,1);
+        const location = along(leg,fraction);
+        const departure = ease(clamp(t/.12,0,1));
+        const arrival = ease(clamp((t-.88)/.12,0,1));
+        const cruiseZoom = Math.min(source.zoom,destination.zoom,
+          Math.log2(Math.max(120,Math.min(dims.width-dims.left,dims.height)) / (tileSize*leg.length))+2.3);
+        cam.x = mix(mix(source.x,location.x,departure),destination.x,arrival);
+        cam.y = mix(mix(source.y,location.y,departure),destination.y,arrival);
+        cam.zoom = mix(mix(source.zoom,cruiseZoom,ease(clamp(t/.22,0,1))),destination.zoom,ease(clamp((t-.78)/.22,0,1)));
+        vehicle = location;
+      } else {
+        const f = ease(t);
+        cam.x = mix(source.x,destination.x,f);
+        cam.y = mix(source.y,destination.y,f);
+        cam.zoom = mix(source.zoom,destination.zoom,f);
+      }
+      cam.world = tileSize*2**cam.zoom;
+      if (moving) {
+        cam.photos = [];
+        cam.label = source.label+" → "+destination.label;
+        cam.pins = [...new Set([...source.pins,...destination.pins])];
+      }
+      if (compact.matches && innerHeight >= dims.width) {
+        const lift = mix(source.photos.length ? 1 : 0,destination.photos.length ? 1 : 0,ease(t));
+        cam.y -= lift*(dims.height*.67-dims.cy)/cam.world;
+      }
+      const previous = lastView;
+      const same = previous && cam.x === previous.x && cam.y === previous.y && cam.zoom === previous.zoom;
       lastView = cam;
       stage.dataset.scene = cam.id;
-      stage.dataset.stop = selectedStop;
+      stage.dataset.stop = cam.id;
+      if (ink) {
+        ink.setTransform(dims.ratio,0,0,dims.ratio,0,0);
+        ink.clearRect(0,0,dims.width,dims.height);
+        if (vehicle && leg.mode === "car" && moving) {
+          // Keep a visible trail through turns even where the return road overlaps I-91.
+          ink.beginPath();
+          const trailLength = Math.min(dims.width-dims.left,dims.height)*.42;
+          const end = leg.points[vehicle.index];
+          let first = vehicle.index-1;
+          while (first > 0 && (end.distance-leg.points[first].distance)*cam.world < trailLength) first--;
+          for (let i = first; i < vehicle.index; i++) {
+            const p = leg.points[i];
+            const x = dims.cx+(p.x-cam.x)*cam.world, y = dims.cy+(p.y-cam.y)*cam.world;
+            if (i === first) ink.moveTo(x,y); else ink.lineTo(x,y);
+          }
+          ink.lineTo(dims.cx+(vehicle.x-cam.x)*cam.world,dims.cy+(vehicle.y-cam.y)*cam.world);
+          ink.setLineDash([]);
+          ink.lineCap = ink.lineJoin = "round";
+          ink.strokeStyle = "#e99546";
+          ink.lineWidth = 3;
+          ink.stroke();
+        } else if (leg && leg.mode !== "car" && t > 0) {
+          ink.beginPath();
+          leg.points.forEach((p,i) => {
+            const x = dims.cx+(p.x-cam.x)*cam.world, y = dims.cy+(p.y-cam.y)*cam.world;
+            if (i) ink.lineTo(x,y); else ink.moveTo(x,y);
+          });
+          ink.lineCap = ink.lineJoin = "round";
+          ink.setLineDash([]);
+          ink.strokeStyle = "#fffaf0"; ink.lineWidth = 6; ink.stroke();
+          ink.strokeStyle = leg.mode === "metro" ? "#d07116" : "#176c75";
+          ink.lineWidth = 3;
+          if (leg.mode === "walk") ink.setLineDash([2,5]);
+          ink.stroke();
+        }
+      }
+      marker.hidden = !vehicle || !moving;
+      if (!marker.hidden) {
+        marker.dataset.mode = vehicle.mode;
+        const x = dims.cx+(vehicle.x-cam.x)*cam.world, y = dims.cy+(vehicle.y-cam.y)*cam.world;
+        marker.style.transform = "translate("+x+"px,"+y+"px) translate(-50%,-50%) rotate("+
+          (vehicle.mode === "walk" ? 0 : vehicle.angle)+"rad)";
+      }
       $("map-caption").textContent = cam.label;
       if (cam.id !== previous?.id) {
-        if (map && !vectorFailed && map.getLayer("trip-return")) showRoadLayers(map,cam.id === "return");
+        if (map && !vectorFailed && map.getLayer("trip-return")) showRoadLayers(map,["return","finish"].includes(cam.id));
       }
       stage.dataset.zoom = cam.zoom.toFixed(3);
       if (map && !vectorFailed && !same) {
@@ -513,7 +658,7 @@
         fadeDuration:0,refreshExpiredTiles:false,canvasContextAttributes:{antialias:true}});
       map.on("load", () => {
         if (vectorFailed) return;
-        try {addRouteLayers(map,collection); showRoadLayers(map,lastView.id === "return");} catch {fallback();}
+        try {addRouteLayers(map,collection); showRoadLayers(map,["return","finish"].includes(lastView.id));} catch {fallback();}
       });
       map.on("idle", () => {
         if (vectorFailed || !map.getLayer("trip-return")) return;
