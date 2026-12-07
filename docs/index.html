@@ -12,7 +12,6 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="map.js"></script>
-  <script defer src="stays.js"></script>
 </head>
 <body>
   <a class="skip" href="#thursday">Skip to the itinerary</a>
@@ -23,8 +22,6 @@
     <symbol id="i-city" viewBox="0 0 24 24"><path d="M2 20h20M4 20V9h6v11m1 0V5l4-3 4 3v15m-5-12h2m-2 4h2m-2 4h2"/></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c3-1 6-.5 9 1.5C15 4.5 18 4 21 5v14c-3-1-6-.5-9 1.5C9 18.5 6 18 3 19zm9 2v13"/></symbol>
     <symbol id="i-directions" viewBox="0 0 24 24"><path d="M10.6 2.9a2 2 0 0 1 2.8 0l7.7 7.7a2 2 0 0 1 0 2.8l-7.7 7.7a2 2 0 0 1-2.8 0l-7.7-7.7a2 2 0 0 1 0-2.8zM8 15v-3a1 1 0 0 1 1-1h7m-2.5-2.5L16 11l-2.5 2.5"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 7h12v14H8zm8 0V3H4v14h4"/></symbol>
-    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
   </svg>
   <main>
@@ -70,6 +67,7 @@
               <div><dt>4–4:30 p.m.</dt><dd>Check in at the chalet. The Mansonville area is about 12 minutes from the base.</dd></div>
               <div><dt>6:30 p.m.</dt><dd>Dinner in Sutton village</dd></div>
             </dl>
+            <p class="overnight-budget"><strong>Chalet budget · Jan 14–15</strong><br>About $35 per person near Mansonville or $75 near Sutton, split eight ways. USD estimates from Dec 6.</p>
             <figure class="day-photo">
               <a href="assets/owls-head-slopes.webp" aria-label="Open the full Owl’s Head photograph"><img src="assets/owls-head-slopes.webp" width="450" height="1000" alt="A snow-covered run and evergreens above the lake at Owl’s Head." loading="lazy"></a>
               <figcaption>Looking out from the slopes at Owl’s Head. <small><a href="https://commons.wikimedia.org/wiki/File:Mont_Owl%27s_Head.jpg">Chabotibodo</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Resized and cropped for display.</small></figcaption>
@@ -168,27 +166,7 @@
         <div id="crossing-guide" class="crossing-guide" aria-label="Driving route comparison"></div>
       </div>
     </section>
-    <section class="stays-section" id="stays" aria-labelledby="stays-title">
-      <div class="section-wrap">
-        <div class="section-intro">
-          <h2 id="stays-title">Where to stay</h2>
-          <p>Choose a chalet for Thursday after skiing. The Le Moyne loft covers Friday and Saturday in Old Montréal.</p>
-        </div>
-        <div id="stay-cards" class="stay-grid"></div>
-        <div class="costs" id="trip-costs"></div>
-        <p class="estimate-note">Estimates checked December 6, 2026, in USD. Photos are from the linked listings.</p>
-      </div>
-    </section>
-    <section class="picks-section" id="picks" aria-labelledby="picks-title">
-      <div class="section-wrap picks-layout">
-        <div>
-          <h2 id="picks-title">Group picks</h2>
-          <p>Choose what works for you, then copy your picks into the group chat. Selections stay in this tab.</p>
-        </div>
-        <div id="pick-controls"></div>
-      </div>
-    </section>
-    <noscript><p class="section-wrap">Enable JavaScript for the map, photo galleries and group picks. The daily itinerary and downloadable route are available above.</p></noscript>
+    <noscript><p class="section-wrap">Enable JavaScript for the scrolling map. The daily itinerary and downloadable route are available above.</p></noscript>
   </main>
   <footer><div class="section-wrap"><a href="#overview">Back to the map</a><small>Owl’s Head photograph by Nicolebel444, cropped. <a href="https://commons.wikimedia.org/wiki/File:Owl%27s_Head_15_f%C3%A9vrier_2025.jpg">Original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></div></footer>
 </body>
