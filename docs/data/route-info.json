@@ -74,6 +74,22 @@
       ],
       "description": "Jacques-Cartier Pier in the Old Port.",
       "source": "https://igloofest.ca/en/infos-festivaliers/location-and-transportation"
+    },
+    "quay": {
+      "name": "Grand Quay waterfront",
+      "coordinates": [
+        -73.552853,
+        45.502198
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Grand_Quai_du_Port_de_Montreal_-_002.jpg"
+    },
+    "saintPaul": {
+      "name": "Rue Saint-Paul at Saint-Vincent",
+      "coordinates": [
+        -73.55275,
+        45.50692
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Rue_Saint-Paul_%26_Saint-Vincent,_Montr%C3%A9al_(29295808223).jpg"
     }
   },
   "comparisons": {

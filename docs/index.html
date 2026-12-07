@@ -30,6 +30,11 @@
         <canvas id="atlas-backup" aria-hidden="true"></canvas>
         <div id="map" aria-hidden="true"></div>
         <div id="map-pins" aria-hidden="true"></div>
+        <svg class="photo-leader" aria-hidden="true" width="100%" height="100%"><line id="photo-line" /></svg>
+        <button type="button" id="map-photo" class="map-photo" hidden aria-describedby="move-photo-help">
+          <span class="map-photo-images"></span><span class="photo-caption"></span>
+        </button>
+        <span id="move-photo-help" class="sr-only">Drag to move this photo. With keyboard focus, use the arrow keys to move it and Home to reset.</span>
         <div class="map-legend">
           <strong id="map-caption">Planned route</strong>
           <span><i class="line north"></i>Outbound</span>
@@ -47,6 +52,7 @@
             </div>
             <div class="cover-content">
               <p>Thursday on the slopes above Lake Memphremagog. Friday night with James Hype at the Old Port. Saturday and Sunday morning to explore Montréal on foot.</p>
+              <p class="map-hint">Select a marked itinerary stop to see it on the map. Drag the photo to move it.</p>
               <nav class="cover-links" aria-label="Trip guide">
                 <a class="action" href="#thursday"><svg class="icon"><use href="#i-book"/></svg>Follow the itinerary</a>
                 <a class="text-link" href="#drive-time">Drive times &amp; stops</a>
@@ -60,18 +66,14 @@
             <h2 id="thu-title">North to the slopes</h2>
             <p class="day-intro">Meet at Berlin station for an early start. Drive straight to MTN Haus, then head to the chalet after skiing.</p>
             <dl class="times" aria-label="Thursday planning times, Eastern">
-              <div><dt>4:30 a.m.</dt><dd>Leave Berlin station</dd></div>
+              <div><dt>4:30 a.m.</dt><dd><button type="button" class="stop-link" data-stop="start" aria-pressed="false">Leave Berlin station</button></dd></div>
               <div><dt>~8:05 a.m.</dt><dd>Breakfast and fuel in Fairlee, Vermont · 45 minutes</dd></div>
               <div><dt>~11:40 a.m.</dt><dd>Arrive at Owl’s Head. Pick up rentals and have a quick lunch.</dd></div>
-              <div><dt>12:30–3:30 p.m.</dt><dd>Ski Owl’s Head, conditions permitting</dd></div>
+              <div><dt>12:30–3:30 p.m.</dt><dd><button type="button" class="stop-link" data-stop="ski" data-default aria-pressed="false">Ski Owl’s Head, conditions permitting</button></dd></div>
               <div><dt>4–4:30 p.m.</dt><dd>Check in at the chalet. The Mansonville area is about 12 minutes from the base.</dd></div>
               <div><dt>6:30 p.m.</dt><dd>Dinner near the chalet in Mansonville</dd></div>
             </dl>
             <p class="overnight-budget"><strong>Chalet budget · Jan 14–15</strong><br>About $35 per person near Mansonville or $75 near Sutton, split eight ways. USD estimates from Dec 6.</p>
-            <figure class="day-photo">
-              <a href="assets/owls-head-slopes.webp" aria-label="Open the full Owl’s Head photograph"><img src="assets/owls-head-slopes.webp" width="450" height="1000" alt="A snow-covered run and evergreens above the lake at Owl’s Head." loading="lazy"></a>
-              <figcaption>Looking out from the slopes at Owl’s Head. <small><a href="https://commons.wikimedia.org/wiki/File:Mont_Owl%27s_Head.jpg">Chabotibodo</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Resized and cropped for display.</small></figcaption>
-            </figure>
             <a class="utility" id="device-directions" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;waypoints=45.074091%2C-72.300759%7C45.063967%2C-72.360847%7C45.500972%2C-73.557449&amp;destination=Berlin+Train+Station%2C+Berlin%2C+CT" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-directions"/></svg>Directions from my location</a>
             <p class="card-foot">Google Maps uses your device location for the main loop. The chalet pin is approximate. <a href="https://owlshead.com/en/ski-conditions/">Check lift status before leaving</a>.</p>
           </article>
@@ -85,16 +87,12 @@
               <div><dt>9 a.m.</dt><dd>Breakfast and pack up</dd></div>
               <div><dt>10 a.m.</dt><dd>Check out and leave for Montréal</dd></div>
               <div><dt>~Noon</dt><dd>Park and have lunch near rue Le Moyne</dd></div>
-              <div><dt>1:30 p.m.</dt><dd>Walk rue Saint-Paul and browse the galleries</dd></div>
+              <div><dt>1:30 p.m.</dt><dd><button type="button" class="stop-link" data-stop="saintPaul" aria-pressed="false">Walk rue Saint-Paul and browse the galleries</button></dd></div>
               <div><dt>4 p.m.</dt><dd>Target loft check-in, subject to host timing</dd></div>
               <div><dt>6 p.m.</dt><dd>Dinner near the Old Port</dd></div>
-              <div><dt>7:30 p.m.</dt><dd>Igloofest gates at Jacques-Cartier Pier</dd></div>
-              <div><dt>11 p.m.</dt><dd>James Hype on the Sapporo Stage</dd></div>
+              <div><dt>7:30 p.m.</dt><dd><button type="button" class="stop-link" data-stop="festival" data-default aria-pressed="false">Igloofest gates at Jacques-Cartier Pier</button></dd></div>
+              <div><dt>11 p.m.</dt><dd><button type="button" class="stop-link" data-stop="festival" aria-pressed="false">James Hype on the Sapporo Stage</button></dd></div>
             </dl>
-            <figure class="day-photo">
-              <a href="assets/igloofest-montreal.webp" aria-label="Open the full Igloofest photograph"><img src="assets/igloofest-montreal.webp" width="690" height="1000" alt="A nighttime crowd faces the blue and purple lights at Igloofest in Montréal." loading="lazy"></a>
-              <figcaption>Igloofest Montréal at New Year 2025. <small><a href="https://commons.wikimedia.org/wiki/File:Photo_Igloofest_Montr%C3%A9al-_Nouvel_an_2025.jpg">Juliabazin</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></small></figcaption>
-            </figure>
             <div class="card-links"><a href="https://igloofest.ca/en/events/2027-vendredi-15-janvier" target="_blank" rel="noopener noreferrer">Friday lineup</a></div>
             <details class="city-day"><summary>Hear the Friday headliner</summary><p>James Hype’s four-deck mixing is part of the show. He led the three weekend headliners in worldwide Spotify monthly listeners on Dec 6, with 10.3 million. <a href="https://www.youtube.com/watch?v=emQhYGUWl_s" target="_blank" rel="noopener noreferrer">Watch his Tomorrowland set</a> · <a href="https://open.spotify.com/artist/43BxCL6t4c73BQnIJtry5v" target="_blank" rel="noopener noreferrer">Spotify</a></p></details>
           </article>
@@ -104,12 +102,12 @@
             <div class="day-date"><svg class="icon"><use href="#i-city"/></svg>Saturday, Jan 16<small>Eastern time</small></div>
             <h2 id="sat-title">Old Montréal on foot</h2>
             <dl class="times" aria-label="Saturday planning times, Eastern">
-              <div><dt>10 a.m.</dt><dd>Meet at Place d’Armes for Notre-Dame and the streets of Old Montréal</dd></div>
+              <div><dt>10 a.m.</dt><dd><button type="button" class="stop-link" data-stop="basilica" data-default aria-pressed="false">Meet at Place d’Armes for Notre-Dame and the streets of Old Montréal</button></dd></div>
               <div><dt>Noon</dt><dd>Lunch in the old town</dd></div>
-              <div><dt>1:30 p.m.</dt><dd>Walk the Old Port or visit the Montréal Auto Show</dd></div>
+              <div><dt>1:30 p.m.</dt><dd><button type="button" class="stop-link" data-stop="quay" aria-pressed="false">Walk the Old Port</button> or visit the Montréal Auto Show</dd></div>
               <div><dt>6 p.m.</dt><dd>Dinner in Old Montréal</dd></div>
               <div><dt>7:30 p.m.</dt><dd>Optional second Igloofest night, or drinks in town</dd></div>
-              <div><dt>10:30 p.m.</dt><dd>Chris Lorenzo at Jacques-Cartier Pier if you go</dd></div>
+              <div><dt>10:30 p.m.</dt><dd><button type="button" class="stop-link" data-stop="festival" aria-pressed="false">Chris Lorenzo at Jacques-Cartier Pier if you go</button></dd></div>
             </dl>
             <div class="card-links"><a href="https://igloofest.ca/en/events/2027-samedi-16-janvier" target="_blank" rel="noopener noreferrer">Saturday lineup</a><a href="https://www.salonautomontreal.com/en/information/faq/">Auto Show times</a></div>
           </article>
@@ -122,9 +120,9 @@
             <dl class="times" aria-label="Sunday planning times, Eastern">
               <div><dt>9 a.m.</dt><dd>Brunch in Old Montréal</dd></div>
               <div><dt>10 a.m.</dt><dd>Check out and load the cars</dd></div>
-              <div><dt>10:15 a.m.</dt><dd>Walk the waterfront near the Grand Quay</dd></div>
-              <div><dt>11:30 a.m.</dt><dd>Leave Montréal via Highgate Springs</dd></div>
-              <div><dt>~7:30 p.m.</dt><dd>Arrive at Berlin station, including a meal, fuel and time at the border</dd></div>
+              <div><dt>10:15 a.m.</dt><dd><button type="button" class="stop-link" data-stop="quay" aria-pressed="false">Walk the waterfront near the Grand Quay</button></dd></div>
+              <div><dt>11:30 a.m.</dt><dd><button type="button" class="stop-link" data-stop="return" data-default aria-pressed="false">Leave Montréal via Highgate Springs</button></dd></div>
+              <div><dt>~7:30 p.m.</dt><dd><button type="button" class="stop-link" data-stop="finish" aria-pressed="false">Arrive at Berlin station, including a meal, fuel and time at the border</button></dd></div>
             </dl>
             <p class="card-foot">Want lunch in Montréal too? A 1 p.m. departure puts you in Berlin around 9 p.m. Weather and border queues can shift either arrival.</p>
           </article>
@@ -166,6 +164,6 @@
     </section>
     <noscript><p class="section-wrap">Enable JavaScript for the scrolling map. The daily itinerary and downloadable route are available above.</p></noscript>
   </main>
-  <footer><div class="section-wrap"><a href="#overview">Back to the map</a><small>Owl’s Head photograph by Nicolebel444, cropped. <a href="https://commons.wikimedia.org/wiki/File:Owl%27s_Head_15_f%C3%A9vrier_2025.jpg">Original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></div></footer>
+  <footer><div class="section-wrap"><a href="#overview">Back to the map</a><details class="photo-credits"><summary>Photo credits</summary><p>Photos have been resized and cropped for display.</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Mont_Owl%27s_Head.jpg">Ski slope</a> · Chabotibodo · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Owl%27s_Head_15_f%C3%A9vrier_2025.jpg">Owl’s Head panorama</a> · Nicolebel444 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Photo_Igloofest_Montr%C3%A9al-_Nouvel_an_2025.jpg">Igloofest at New Year 2025</a> · Juliabazin · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Looking_north_at_Berlin_station,_October_2020.jpg">Berlin station</a> · Pi.1415926535 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Caleche_Vieux-Montreal_Hiver.JPG">Place d’Armes</a> · Jean Gagnon · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Rue_Saint-Paul_%26_Saint-Vincent,_Montr%C3%A9al_(29295808223).jpg">Rue Saint-Paul</a> · Heather Cowper · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Grand_Quai_du_Port_de_Montreal_-_002.jpg">Grand Quay</a> · Jeangagnon · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Highgate_Springs-St._Armand_Phillipsburg_Border_Crossing_(29774769570).jpg">Highgate Springs</a> · Ken Lund · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li></ul></details></div></footer>
 </body>
 </html>
