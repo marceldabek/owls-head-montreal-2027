@@ -277,13 +277,28 @@
   }
 
   const photoCaptions = {
-    "berlin-station":"Berlin station", "owls-head-slopes":"Owl’s Head", "igloofest-crowd":"Igloofest Montréal · 2014",
+    "berlin-station":"Berlin station", "owls-head-slopes":"Owl’s Head", "owls-head-winter":"Lake Memphremagog from Owl’s Head", "igloofest-dj":"Igloofest DJ booth", "igloofest-crowd":"Igloofest Montréal · 2014",
     "place-armes":"Place d’Armes", "saint-paul":"Rue Saint-Paul", "grand-quay":"Grand Quay", highgate:"Highgate Springs"
   };
   function draggablePhoto() {
     const box = $("map-photo"), line = $("photo-line");
     const images = box.querySelector(".map-photo-images"), caption = box.querySelector(".photo-caption");
-    let key, drag, position, offsets = new Map();
+    const viewer = $("photo-viewer"), fullSize = viewer.querySelector(".viewer-images");
+    let key, drag, position, moved = false;
+    const offsets = new Map();
+    box.addEventListener("click", event => {
+      if (moved && event.detail) return;
+      $("viewer-title").textContent = caption.textContent;
+      fullSize.replaceChildren(...Array.from(images.children, image => image.cloneNode()));
+      viewer.showModal();
+    });
+    $("close-viewer").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", event => {
+      if (event.target === viewer) {
+        const rect = viewer.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+      }
+    });
     function paint() {
       if (!position) return;
       const {px,py,dims} = position, w = box.offsetWidth, h = box.offsetHeight;
@@ -307,12 +322,15 @@
     }
     box.addEventListener("pointerdown", event => {
       if (event.button !== 0 || !event.isPrimary) return;
+      moved = false;
       drag = {id:event.pointerId,x:event.clientX,y:event.clientY};
       box.setPointerCapture(event.pointerId);
       box.classList.add("dragging");
     });
     box.addEventListener("pointermove", event => {
       if (drag?.id !== event.pointerId) return;
+      if (!moved && Math.hypot(event.clientX-drag.x,event.clientY-drag.y) < 5) return;
+      moved = true;
       move(event.clientX-drag.x,event.clientY-drag.y);
       drag.x=event.clientX; drag.y=event.clientY;
     });
@@ -332,10 +350,10 @@
         key=cam.anchor;
         const title=photoCaptions[cam.photos[0]];
         caption.textContent=title;
-        box.setAttribute("aria-label","Move photo · "+title);
+        box.setAttribute("aria-label","Enlarge photo · "+title);
         images.replaceChildren(...cam.photos.map(photo => {
           const img = new Image();
-          img.src="assets/"+photo+".webp"; img.alt=""; img.draggable=false;
+          img.src="assets/"+photo+".webp"; img.alt=photoCaptions[photo] || title; img.draggable=false;
           return img;
         }));
       }
