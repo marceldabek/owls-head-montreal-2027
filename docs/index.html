@@ -9,10 +9,11 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23173d44'/%3E%3Cpath d='m6 30 10-18 5 8 4-11 10 21z' fill='none' stroke='%23fffaf0' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/type/gloock-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script defer src="vendor/maplibre-gl.js"></script>
-  <script defer src="map.js"></script>
-  <script defer src="budget.js"></script>
+  <script defer src="data/map-itinerary.js"></script>
+  <script defer src="map.js?v=4"></script>
+  <script defer src="budget.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#thursday">Skip to the itinerary</a>
@@ -53,7 +54,7 @@
               <a class="cover-photo-link" href="assets/owls-head-winter.webp" aria-label="View the full Owl’s Head mountain photo">View full photo ↗</a>
             </div>
             <div class="cover-content">
-              <p>Thursday on the slopes above Lake Memphremagog. Friday night with James Hype at the Old Port. Saturday at the Oratory and Mount Royal, then racing and mini-golf downtown.</p>
+              <p>Thursday on the slopes above Lake Memphremagog. Friday night with James Hype at the Old Port. Saturday at the Oratory and Mount Royal.</p>
               <section aria-labelledby="confirmed-title">
                 <h2 id="confirmed-title">Confirmed attendees</h2>
                 <ul class="attendees">
@@ -65,23 +66,7 @@
                   <li>Sam</li>
                 </ul>
               </section>
-              <p class="map-hint">Scroll to drive the route. In Montréal, follow the walking and taxi routes. Tap a photo to enlarge it.</p>
-              <nav class="cover-links" aria-label="Trip guide">
-                <a class="action" href="calendar.html">Four-day calendar</a> <a class="text-link" href="#thursday"><svg class="icon"><use href="#i-book"/></svg>Follow the itinerary</a>
-                <a class="text-link" href="#drive-time">Drive times &amp; stops</a>
-                <a class="text-link" href="#budget">Trip budget</a>
-              </nav>
-              <section id="activities" class="activity-guide" aria-labelledby="activities-title">
-                <h2 id="activities-title">Montréal activities</h2>
-                <p><strong>Friday</strong> · <a href="#oasis">OASIS immersion</a>, <a href="#place-jacques-cartier">Place Jacques-Cartier</a> and <a href="#bonsecours">Bonsecours Market</a>.</p>
-                <p><strong>Saturday</strong> · <a href="#oratory">Saint Joseph’s Oratory</a>, <a href="#kondiaronk">Kondiaronk Belvedere</a>, <a href="#racing">Horizon GT</a> and <a href="#putt">Les Trois Monkeys</a>.</p>
-                <p><strong>Sunday</strong> · <a href="#sunday">ÉTS campus or Grand Quay</a>.</p>
-                <h3>Saturday alternatives</h3>
-                <ul><li><a href="https://espacepourlavie.ca/en/biodome">Montréal Biodôme</a> · Explore the indoor ecosystems near Viau métro in place of Mount Royal.</li>
-                <li><a href="https://botabota.ca/en/">Bota Bota</a> · Spend the afternoon on the floating spa in the Old Port.</li>
-                <li><a href="https://www.northstarpinball.com/">North Star Machines à Piastres</a> · Drop in for pinball on Saint-Laurent after dinner.</li>
-                <li><a href="https://www.northstarpinball.com/">Arcade Mile-X Arcade</a> · Reserve a private arcade for the group instead of mini-golf.</li></ul>
-              </section>
+              <nav class="day-nav" aria-label="Jump to a day"><a href="#thursday">Thursday</a><a href="#friday">Friday</a><a href="#saturday">Saturday</a><a href="#sunday">Sunday</a></nav>
             </div>
           </header>
         </div>
@@ -95,6 +80,7 @@
         </section>
         <section class="step" id="fairlee" data-scene="lunch" aria-labelledby="fairlee-title">
           <article class="day-card" data-card>
+            <span class="commute-pill">Drive · 2 hr 50 min</span>
             <div class="day-date"><svg class="icon"><use href="#i-mountain"/></svg>Thursday, Jan 14<small>~7:20 a.m.</small></div>
             <h2 id="fairlee-title">Breakfast in Fairlee</h2>
             <p class="day-intro">Leave I-91 at Exit 15 for breakfast and fuel. Allow 45 minutes before the drive through northern Vermont and the crossing at North Troy / Highwater.</p>
@@ -102,6 +88,7 @@
         </section>
         <section class="step" id="owls-head" data-scene="ski" aria-labelledby="owls-head-title">
           <article class="day-card" data-card>
+            <span class="commute-pill">Commute · 2 hr 17 min including border</span>
             <div class="day-date"><svg class="icon"><use href="#i-mountain"/></svg>Thursday, Jan 14<small>~10:22 a.m.</small></div>
             <h2 id="owls-head-title">Ski Owl’s Head</h2>
             <p class="day-intro">Aim to be on the slopes around 10:30 a.m. Break for lunch from noon to 12:30 p.m., then ski until 3:30 p.m.</p>
@@ -110,16 +97,18 @@
         </section>
         <section class="step" id="chalet" data-scene="chalet" aria-labelledby="chalet-title">
           <article class="day-card" data-card>
+            <span class="commute-pill">Drive · 12 min</span>
             <div class="day-date"><svg class="icon"><use href="#i-mountain"/></svg>Thursday, Jan 14<small>4–4:30 p.m.</small></div>
-            <h2 id="chalet-title">An evening in Mansonville</h2>
-            <p class="day-intro">The chalet area is about 12 minutes from the ski base. Check in, dry the gear, then head to dinner nearby around 6:30 p.m. The map marks the approximate lodging area.</p>
+            <h2 id="chalet-title">Mansonville lodging</h2>
+            <p class="day-intro">Check in, dry the gear, then head to dinner nearby around 6:30 p.m. The map marks the approximate lodging area.</p>
           </article>
         </section>
         <section class="step" id="friday" data-scene="loft" aria-labelledby="friday-title">
           <article class="day-card" data-card>
+            <span class="commute-pill">Drive · about 2 hr</span>
             <div class="day-date"><svg class="icon"><use href="#i-city"/></svg>Friday, Jan 15<small>~Noon</small></div>
             <h2 id="friday-title">Arrive in Old Montréal</h2>
-            <p class="day-intro">Have breakfast at 9 a.m. and leave the chalet by 10. The drive to rue Le Moyne takes about two hours. Park near rue Le Moyne and grab lunch.</p>
+            <p class="day-intro">Have breakfast at 9 a.m. and leave the chalet by 10. Park near rue Le Moyne and grab lunch.</p>
           </article>
         </section>
         <section class="step" id="oasis" data-scene="oasis" aria-labelledby="oasis-title">
@@ -146,7 +135,7 @@
         <section class="step" id="bonsecours" data-scene="market" aria-labelledby="bonsecours-title">
           <article class="day-card" data-card>
             <div class="day-date"><svg class="icon"><use href="#i-city"/></svg>Friday, Jan 15<small>Afternoon</small></div>
-            <h2 id="bonsecours-title">Under the Bonsecours dome</h2>
+            <h2 id="bonsecours-title">Bonsecours Market</h2>
             <p class="day-intro">Continue east to Marché Bonsecours and browse the shops inside. The loft check-in target is 4 p.m., subject to the host’s timing. Meet again near the Old Port for dinner at 6.</p>
           </article>
         </section>
@@ -162,23 +151,20 @@
         <section class="step" id="saturday" data-scene="crew" aria-labelledby="saturday-title">
           <article class="day-card" data-card>
             <div class="day-date"><svg class="icon"><use href="#i-city"/></svg>Saturday, Jan 16<small>9 a.m.</small></div>
-            <h2 id="saturday-title">Coffee in the old bank</h2>
+            <h2 id="saturday-title">Crew Collective &amp; Café</h2>
             <p class="day-intro">Meet at 9 a.m. at Crew Collective &amp; Café, 360 rue Saint-Jacques. Order coffee at the counter, then look up at the former banking hall’s vaulted ceiling.</p>
           </article>
         </section>
         <section class="step" id="oratory" data-scene="oratory" aria-labelledby="oratory-title">
           <article class="day-card" data-card>
+            <span class="commute-pill">Taxi from Crew</span>
             <div class="day-date">Saturday, Jan 16<small>Late morning</small></div>
             <h2 id="oratory-title">Saint Joseph’s Oratory</h2>
-            <p class="day-intro">Take a taxi from Crew to the Oratory. Visit the basilica, then have lunch in Côte-des-Neiges. <a href="https://www.saint-joseph.org/en/">Plan the visit</a>.</p>
+            <p class="day-intro">Visit the basilica, then have lunch in Côte-des-Neiges. <a href="https://www.saint-joseph.org/en/">Plan the visit</a>.</p>
           </article>
         </section>
         <section class="step" id="transfer" data-scene="transfer" aria-labelledby="transfer-title">
-          <article class="day-card" data-card>
-            <div class="day-date">Saturday, Jan 16<small>1 p.m.</small></div>
-            <h2 id="transfer-title">Ride to Beaver Lake</h2>
-            <p class="day-intro">Meet after lunch and take a taxi to the Lac aux Castors drop-off. The walk starts here.</p>
-          </article>
+          <h2 id="transfer-title" class="commute-pill" data-card>Taxi to Beaver Lake</h2>
         </section>
         <section class="step" id="beaver-lake" data-scene="lake" aria-labelledby="beaver-lake-title">
           <article class="day-card" data-card>
@@ -190,23 +176,9 @@
         <section class="step" id="kondiaronk" data-scene="lookout" aria-labelledby="kondiaronk-title">
           <article class="day-card" data-card>
             <div class="day-date"><svg class="icon"><use href="#i-city"/></svg>Saturday, Jan 16<small>Afternoon</small></div>
-            <h2 id="kondiaronk-title">The skyline from Kondiaronk</h2>
+            <h2 id="kondiaronk-title">Kondiaronk Belvedere</h2>
             <p class="day-intro">Leave the lake for a roughly 1.2 km walk to the terrace in front of the Mount Royal Chalet. From the railing, downtown opens up below you, with the St. Lawrence beyond.</p>
-            <p class="card-foot">Follow the downhill walking route toward rue de la Montagne. Allow extra time for snow and steps. <a href="https://www.lemontroyal.qc.ca/en/conditions-et-travaux-dans-le-parc-du-mont-royal-1">Trail conditions</a>.</p>
-          </article>
-        </section>
-        <section class="step" id="racing" data-scene="racing" aria-labelledby="racing-title">
-          <article class="day-card" data-card>
-            <div class="day-date">Saturday, Jan 16<small>5:15 p.m.</small></div>
-            <h2 id="racing-title">Race at Horizon GT</h2>
-            <p class="day-intro">Meet at 2151 rue de la Montagne for a 30-minute motion-rig session. Compare lap times, then grab dinner downtown. <a href="https://horizongt.ca/reservation">Sessions and booking</a>.</p>
-          </article>
-        </section>
-        <section class="step" id="putt" data-scene="putt" aria-labelledby="putt-title">
-          <article class="day-card" data-card>
-            <div class="day-date">Saturday, Jan 16<small>7:30 p.m.</small></div>
-            <h2 id="putt-title">Lucky Putt at Les Trois Monkeys</h2>
-            <p class="day-intro">Walk to 1455 rue Peel for ten holes of mini-golf. Split into two groups if more than six play. <a href="https://lestroismonkeys.com/golf/">Lucky Putt</a> · <a href="#activities">Other afternoon and evening options</a> · <a href="https://igloofest.ca/en/events/2027-samedi-16-janvier">Saturday festival alternative</a>.</p>
+            <p class="card-foot">Return to the loft after the lookout. Allow extra time for snow and steps. <a href="https://www.lemontroyal.qc.ca/en/conditions-et-travaux-dans-le-parc-du-mont-royal-1">Trail conditions</a>.</p>
           </article>
         </section>
         <section class="step" id="sunday" data-scene="ets" aria-labelledby="sunday-title">
@@ -224,14 +196,11 @@
           </article>
         </section>
         <section class="step" id="highgate" data-scene="return" aria-labelledby="highgate-title">
-          <article class="day-card" data-card>
-            <div class="day-date"><svg class="icon"><use href="#i-route"/></svg>Sunday, Jan 17<small>11:30 a.m. departure</small></div>
-            <h2 id="highgate-title">South through Highgate</h2>
-            <p class="day-intro">Leave Montréal over the Samuel De Champlain Bridge and cross into Vermont at Philipsburg / Highgate Springs. Pick up I-89 for the drive south.</p>
-          </article>
+          <h2 id="highgate-title" class="commute-pill" data-card>Commute · Montréal to Berlin</h2>
         </section>
         <section class="step" id="berlin" data-scene="finish" aria-labelledby="berlin-title">
           <article class="day-card" data-card>
+            <span class="commute-pill">Return drive · about 8 hr including stops</span>
             <div class="day-date"><svg class="icon"><use href="#i-route"/></svg>Sunday, Jan 17<small>~7:30 p.m.</small></div>
             <h2 id="berlin-title">Back to Berlin station</h2>
             <p class="day-intro">Join I-91 near White River Junction and follow the Connecticut River valley home. The arrival estimate includes a meal, fuel and time at the border.</p>
@@ -243,7 +212,7 @@
             <div class="day-date"><svg class="icon"><use href="#i-route"/></svg>Sunday, Jan 17<small>Four-day route</small></div>
             <h2 id="trip-loop-title">The whole trip</h2>
             <p class="day-intro">Berlin to the Eastern Townships, two nights in Montréal, then home through Vermont. The solid line follows the trip north and into the city. The dashed line traces Sunday’s return.</p>
-            <div class="card-links"><a href="#drive-time">Drive times &amp; stops</a><a href="data/route.geojson" download>Download route</a></div>
+            <div class="card-links"><a href="data/route.geojson" download>Download route</a></div>
     <section class="card-budget" id="budget" aria-labelledby="budget-title">
       <div>
         <h3 id="budget-title">Trip budget</h3>
@@ -257,42 +226,74 @@
             <tr><th scope="row">Owl’s Head · one day pass each</th><td>$77</td><td>$616</td></tr>
           </tbody>
         </table>
-        <p class="drive-note">The Mansonville chalet estimate is from Dec 6. The Sutton alternative was about $74 per person. The group budget allows $1,200 total for both city nights and $77 per ski pass. Per-person amounts are rounded after splitting.</p>
+        <p class="drive-note">The Mansonville chalet estimate is from Dec 6. The Sutton alternative was about $74 per person. The group budget allows $1,200 total for both city nights and $77 per ski pass. The total per person is rounded to the nearest cent.</p>
         <details class="budget-extras" id="budget-extras" hidden>
           <summary>Add other trip costs</summary>
-          <p>Enter whole-dollar estimates for the weekend. Personal amounts apply to each of the eight travelers. Shared driving costs are split once. Changes stay in this tab.</p>
+          <p>Enter USD estimates for the weekend. Personal amounts apply to each of the eight travelers. Shared driving costs are split once. Changes stay in this tab.</p>
           <div class="extra-inputs">
-            <label>Igloofest tickets per person<input id="budget-tickets" type="number" inputmode="numeric" min="0" step="1" placeholder="$0"></label>
-            <label>Meals and drinks per person<input id="budget-food" type="number" inputmode="numeric" min="0" step="1" placeholder="$0"></label>
-            <label>Fuel, tolls and parking for all cars<input id="budget-driving" type="number" inputmode="numeric" min="0" step="1" placeholder="$0"></label>
+            <label>Igloofest tickets per person<input id="budget-tickets" type="number" inputmode="decimal" min="0" step="0.01" placeholder="$0"></label>
+            <label>Meals and drinks per person<input id="budget-food" type="number" inputmode="decimal" min="0" step="0.01" placeholder="$0"></label>
+            <label>Fuel, tolls and parking for all cars<input id="budget-driving" type="number" inputmode="decimal" min="0" step="0.01" placeholder="$0"></label>
           </div>
         </details>
         <div class="budget-total" aria-live="polite" aria-atomic="true">
           <div><h3>Estimated trip total</h3><p id="budget-basis">Lodging and eight day passes. Tickets, meals and driving costs are extra.</p></div>
-          <p><strong id="budget-each">$263</strong> per person</p>
+          <p><strong id="budget-each">$263.38</strong> per person</p>
           <p><strong id="budget-all">$2,107</strong> for eight</p>
         </div>
       </div>
     </section>
           </article>
+          <section id="calendar" class="trip-calendar" aria-labelledby="calendar-title">
+            <h2 id="calendar-title">Four-day calendar</h2>
+            <p>January 14–17, 2027 · Eastern time</p>
+            <div class="calendar">
+<section><h2 class="head">Thu <b>14</b></h2><div class="hours">
+<article class="road"><time>4:30a–7:20a</time> <strong>Drive from Berlin to Fairlee</strong></article>
+<article class="meal"><time>7:20a–8:05a</time> <strong>Breakfast &amp; fuel</strong></article>
+<article class="road"><time>8:05a–10:22a</time> <strong>Fairlee to Owl’s Head</strong><small>Includes 30 min for the Highwater crossing</small></article>
+<article class="out"><time>10:30a–12p</time> <strong>Ski Owl’s Head</strong></article>
+<article class="meal"><time>12p–12:30p</time> <strong>Lunch</strong></article>
+<article class="out"><time>12:30p–3:30p</time> <strong>Ski Owl’s Head</strong></article>
+<article class="stay"><time>3:30p–4:30p</time> <strong>Pack up · drive to chalet &amp; check in</strong></article>
+<article class="meal"><time>6:30p–8p</time> <strong>Dinner near Mansonville</strong></article>
+</div></section>
+<section><h2 class="head">Fri <b>15</b></h2><div class="hours">
+<article class="meal"><time>9a–10a</time> <strong>Chalet breakfast</strong></article>
+<article class="road"><time>10a–12p</time> <strong>Drive to Old Montréal</strong></article>
+<article class="meal"><time>12p–1p</time> <strong>Park near rue Le Moyne &amp; lunch</strong></article>
+<article class="out"><time>1p–2:30p</time> <strong>OASIS immersion</strong></article>
+<article class="out"><time>2:30p–4p</time> <strong>Rue Saint-Paul walk</strong><small>Place Jacques-Cartier → Marché Bonsecours</small></article>
+<article class="stay"><time>4p–5p</time> <strong>Loft check-in · host timing</strong></article>
+<article class="meal"><time>6p–7:30p</time> <strong>Dinner near the Old Port</strong></article>
+<article class="music"><time>7:30p–12a</time> <strong>Igloofest · Jacques-Cartier Pier</strong><small>11 PM · James Hype, Sapporo Stage</small></article>
+</div></section>
+<section><h2 class="head">Sat <b>16</b></h2><div class="hours">
+<article class="meal"><time>9a–9:45a</time> <strong>Crew Collective &amp; Café</strong></article>
+<article class="out"><time>9:45a–12p</time> <strong>Travel to Saint Joseph’s Oratory &amp; visit basilica</strong></article>
+<article class="meal"><time>12p–1p</time> <strong>Lunch in Côte-des-Neiges</strong></article>
+<article class="road"><time>1p–2p</time> <strong>Transfer to Beaver Lake</strong></article>
+<article class="out"><time>2p–4p</time> <strong>Beaver Lake → Kondiaronk lookout</strong><small>Walk 1.2 km to the terrace</small></article>
+
+
+<article class="meal"><time>6p–7:30p</time> <strong>Dinner downtown</strong></article>
+
+</div></section>
+<section><h2 class="head">Sun <b>17</b></h2><div class="hours">
+<article class="meal"><time>9a–10:15a</time> <strong>Brunch · check out &amp; load cars at 10</strong></article>
+<article class="out"><time>10:15a–11:30a</time> <strong>ÉTS campus or Grand Quay walk</strong></article>
+<article class="road"><time>11:30a–7:30p</time> <strong>Montréal to Berlin station</strong><small>Via Highgate Springs, I-89 &amp; I-91. Includes border, meal and fuel. Arrive around 7:30 PM.</small></article>
+</div></section></div>
+            <div class="calendar-alternatives"><h3>Saturday alternatives</h3>
+                <ul><li><a href="https://espacepourlavie.ca/en/biodome">Montréal Biodôme</a> · Explore the indoor ecosystems near Viau métro in place of Mount Royal.</li>
+                <li><a href="https://botabota.ca/en/">Bota Bota</a> · Spend the afternoon on the floating spa in the Old Port.</li>
+                <li><a href="https://www.northstarpinball.com/">North Star Machines à Piastres</a> · Drop in for pinball on Saint-Laurent after dinner.</li>
+                <li><a href="https://www.northstarpinball.com/">Arcade Mile-X Arcade</a> · Reserve a private arcade for the group after dinner.</li></ul></div>
+          </section>
         </section>
       </div>
     </section>
-    <section class="drive-time" id="drive-time" aria-labelledby="drive-title">
-      <div class="section-wrap">
-        <div class="drive-heading"><h2 id="drive-title">Drive times &amp; stops</h2>
-          <p>Google Maps shows <strong>4 hr 37 min via I‑91 N (282 miles)</strong> from home. Using that estimate for the Berlin station departure, allow 45 minutes in Fairlee and 30 minutes for the border. Target arrival is 10:22 a.m.</p></div>
-        <table class="drive-table"><caption>Mapped drives from the Mansonville chalet area itinerary</caption>
-          <thead><tr><th scope="col">Drive</th><th scope="col">Behind the wheel</th><th scope="col">Time to allow</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Thu · Berlin to Owl’s Head</th><td>~4 hr 37 min</td><td>~5 hr 52 min with stops</td></tr>
-            <tr><th scope="row">Thu · Base to chalet</th><td>12 min</td><td>After skiing</td></tr>
-            <tr><th scope="row">Fri · Chalet to Old Montréal</th><td>2 hr 1 min</td><td>Lunch on arrival</td></tr>
-            <tr><th scope="row">Sun · Old Montréal to Berlin</th><td>6 hr 46 min</td><td>8 hr 1 min with stops</td></tr>
-          </tbody></table>
-        <p class="drive-note">The weekend totals about <strong>13 hr 36 min driving</strong>, or <strong>16 hr 6 min</strong> with 45 minutes for food and fuel and 30 minutes for the border each way. Allow extra time for snow, traffic and longer queues. Dinner is near the chalet. Allow extra time for any local dinner drive, meals and time on the mountain. All times are Eastern planning estimates. <a href="data/drive-comparison.json">View the routed times</a></p>
-      </div>
-    </section>
+
 
 
     <noscript><p class="section-wrap">Enable JavaScript for the scrolling map. The daily itinerary and downloadable route are available above.</p></noscript>

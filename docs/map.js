@@ -24,11 +24,7 @@
   }
   const origin = mercator([-73, 44]);
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
-  async function read(path) {
-    const response = await fetch(path);
-    if (!response.ok) throw Error(path);
-    return response.json();
-  }
+
   function prepareRoute(collection) {
     const bounds = {left:1, right:0, top:1, bottom:0};
     const paths = collection.features.map(feature => {
@@ -219,8 +215,8 @@
     metro:["metro","Métro Mont-Royal",null,15], bus:["bus","Bus 11 · Parc du Mont-Royal",null,15],
     lake:["lake","Beaver Lake","beaver-lake",15], lookout:["lookout","Kondiaronk lookout","mount-royal-lookout",15],
     oasis:["oasis","OASIS immersion",null,16], oratory:["oratory","Saint Joseph’s Oratory",null,15],
-    transfer:["transfer","Beaver Lake drop-off",null,15], racing:["racing","Horizon GT",null,16],
-    putt:["putt","Les Trois Monkeys",null,16], ets:["ets","ÉTS campus",null,16],
+    transfer:["transfer","Beaver Lake drop-off",null,15],
+    ets:["ets","ÉTS campus",null,16],
     cars:["loft","Back to the cars",null,16],
     quay:["quay","Grand Quay","grand-quay",15], return:["south-border","Highgate Springs","highgate",10],
     finish:["berlin","Berlin station","berlin-station",12], recap:["berlin","The complete trip",null]
@@ -416,7 +412,7 @@
   }
 
   async function start() {
-    const [info, collection, atlas, city, credits] = await Promise.all([read("data/route-info.json"),read("data/route.geojson"),read("data/map-plates.json"),read("data/city-legs.json"),read("data/photo-credits.json")]);
+    const [info, collection, atlas, city, credits] = window.tripMapData;
 
     const {bounds,paths} = prepareRoute(collection);
     const legs = journeyLegs(collection,info,city);
@@ -619,7 +615,7 @@
     new ResizeObserver(measure).observe(document.querySelector(".steps"));
     document.fonts.ready.then(measure);
 
-    if (!window.maplibregl || !navigator.onLine) return;
+    if (location.protocol === "file:" || !window.maplibregl || !navigator.onLine) return;
     try {
       const initialCenter = geographic({x:lastView.x-(dims.cx-dims.width/2)/lastView.world,y:lastView.y-(dims.cy-dims.height/2)/lastView.world});
       map = new maplibregl.Map({container:"map",style:"data/basemap.json",center:initialCenter,zoom:lastView.zoom,

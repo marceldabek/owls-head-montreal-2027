@@ -266,3 +266,20 @@ footer a,footer small{font-size:.81rem}
 .attendees{margin:.25rem 0 .8rem;padding-left:1.25rem}
 
 .activity-guide{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}.activity-guide h2{font-size:1.55rem}.activity-guide h3,.card-budget h3{margin:1rem 0 .4rem}.activity-guide ul{padding-left:1.25rem}.activity-guide li{margin:.5rem 0}.card-budget{margin-top:1.4rem;border-top:1px solid var(--line)}.card-budget .extra-inputs{grid-template-columns:1fr}.card-budget .drive-table{margin-top:1rem}.card-budget .budget-total{gap:.75rem 1.25rem}
+
+.day-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+.day-nav a,.commute-pill{display:inline-block;padding:.35rem .8rem;border-radius:2rem;background:#dfedeb;color:#174d56;font:650 .9rem/1.45 "DM Sans",Arial,sans-serif}
+.day-nav a{text-decoration:none;border:1px solid #b9d0ce}.day-nav a:hover{background:#c9e0db}
+.commute-pill{margin-bottom:.7rem;background:#d6e9f2;color:#164b65}
+#trip-loop{display:grid;grid-template-columns:minmax(16rem,var(--card)) minmax(0,1fr);align-items:start;gap:clamp(1rem,2.5vw,3rem);background:#e4ebe5}
+#trip-loop .day-card{width:100%;max-width:none}
+.trip-calendar{pointer-events:auto;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:clamp(1rem,2vw,2rem);min-width:0}
+.trip-calendar>h2{font-size:clamp(2rem,3vw,3rem);line-height:1.1}.trip-calendar>p{color:var(--muted);margin:.45rem 0 1.2rem}
+.calendar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+.calendar .head{font-size:1.45rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+.calendar article{padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.94rem}.calendar time,.calendar small{display:block;color:var(--muted);font-size:.82rem}
+.calendar .road strong{display:inline-block;background:#d6e9f2;color:#164b65;border-radius:1rem;padding:.15rem .6rem}
+.calendar-alternatives{margin-top:1.5rem}.calendar-alternatives h3{font:1.4rem var(--serif)}.calendar-alternatives ul{padding-left:1.25rem}
+@media(min-width:1600px){.calendar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:840px){#trip-loop{display:flex;flex-direction:column;align-items:stretch}#trip-loop .day-card,.trip-calendar{max-width:none}.trip-calendar{scroll-margin-top:var(--map-height)}}
+@media(max-width:520px){.calendar{grid-template-columns:1fr}}
