@@ -492,8 +492,10 @@
         const location = along(leg,fraction);
         const departure = ease(clamp(t/.12,0,1));
         const arrival = ease(clamp((t-.88)/.12,0,1));
-        const cruiseZoom = Math.min(source.zoom,destination.zoom,
+        const followZoom = Math.min(source.zoom,destination.zoom,
           Math.log2(Math.max(120,Math.min(dims.width-dims.left,dims.height)) / (tileSize*leg.length))+2.3);
+        // One zoom level shows twice the road distance across the viewport.
+        const cruiseZoom = leg.mode === "car" ? followZoom - 1 : followZoom;
         cam.x = mix(mix(source.x,location.x,departure),destination.x,arrival);
         cam.y = mix(mix(source.y,location.y,departure),destination.y,arrival);
         cam.zoom = mix(mix(source.zoom,cruiseZoom,ease(clamp(t/.22,0,1))),destination.zoom,ease(clamp((t-.78)/.22,0,1)));
