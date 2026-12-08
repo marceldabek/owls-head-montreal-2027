@@ -9,12 +9,13 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23173d44'/%3E%3Cpath d='m6 30 10-18 5 8 4-11 10 21z' fill='none' stroke='%23fffaf0' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/type/gloock-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="data/map-itinerary.js"></script>
   <script defer src="data/stays.js"></script>
   <script defer src="stays.js"></script>
   <script defer src="map.js?v=5"></script>
+  <script defer src="calendar.js"></script>
   <script defer src="budget.js?v=4"></script>
 </head>
 <body>
@@ -224,25 +225,21 @@
           </article>
         </section>
         <section class="step" id="trip-loop" data-scene="recap" aria-labelledby="trip-loop-title">
-          <article class="day-card" data-card>
-            <div class="day-date"><svg class="icon"><use href="#i-route"/></svg>Sunday, Jan 17<small>Four-day route</small></div>
-            <h2 id="trip-loop-title">The whole trip</h2>
-            <p class="day-intro">Berlin to the Eastern Townships, two nights in Montréal, then home through Vermont. The solid line follows the trip north and into the city. The dashed line traces Sunday’s return.</p>
-            <div class="card-links"><a href="data/route.geojson" download>Download route</a></div>
+          <div class="trip-overview" data-card>
+          <article class="trip-summary">
+            <h2 id="trip-loop-title">Summary</h2>
     <section class="card-budget" id="budget" aria-labelledby="budget-title">
       <div>
         <h3 id="budget-title">Trip budget</h3>
-        <p class="budget-intro">One night near Owl’s Head, two in Old Montréal and one ski day. Estimates in USD, split eight ways.</p>
         <table class="drive-table budget-table">
           <thead><tr><th scope="col">Expense</th><th scope="col">Per person</th><th scope="col">Group of eight</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Mansonville chalet · Jan 14–15</th><td>$36</td><td>$291</td></tr>
-            <tr><th scope="row">Old Montréal · Jan 15–17</th><td>$150</td><td>$1,200</td></tr>
+            <tr><th scope="row">Mansonville chalet</th><td>$36</td><td>$291</td></tr>
+            <tr><th scope="row">Old Montréal</th><td>$150</td><td>$1,200</td></tr>
             <tr class="lodging-subtotal"><th scope="row">All three nights</th><td>$186</td><td>$1,491</td></tr>
-            <tr><th scope="row">Owl’s Head · one day pass each</th><td>$77</td><td>$616</td></tr>
+            <tr><th scope="row">Owl’s Head day pass</th><td>$77</td><td>$616</td></tr>
           </tbody>
         </table>
-        <p class="drive-note">The Mansonville chalet estimate is from Dec 6. The Sutton alternative was about $74 per person. The group budget allows $1,200 total for both city nights and $77 per ski pass. The total per person is rounded to the nearest cent.</p>
         <details class="budget-extras" id="budget-extras" hidden>
           <summary>Add other trip costs</summary>
           <p>Enter USD estimates for the weekend. Personal amounts apply to each of the eight travelers. Shared driving costs are split once. Changes stay in this tab.</p>
@@ -263,49 +260,50 @@
           <section id="calendar" class="trip-calendar" aria-labelledby="calendar-title">
             <h2 id="calendar-title">Four-day calendar</h2>
             <p>January 14–17, 2027 · Eastern time</p>
-            <div class="calendar">
-<section><h2 class="head">Thu <b>14</b></h2><div class="hours">
-<article class="road"><time>4:30a–7:20a</time> <strong>Drive from Berlin to Fairlee</strong></article>
+            <div class="calendar-scroll"><div class="calendar">
+<section><h3 class="head">Thu <b>14</b></h3><div class="hours">
+<article class="road"><time>4:30a–7:20a</time> <strong data-label="Berlin to Fairlee">Drive from Berlin to Fairlee</strong></article>
 <article class="meal"><time>7:20a–8:05a</time> <strong>Breakfast &amp; fuel</strong></article>
 <article class="road"><time>8:05a–10:22a</time> <strong>Fairlee to Owl’s Head</strong><small>Includes 30 min for the Highwater crossing</small></article>
 <article class="out"><time>10:30a–12p</time> <strong>Ski Owl’s Head</strong></article>
 <article class="meal"><time>12p–12:30p</time> <strong>Lunch</strong></article>
 <article class="out"><time>12:30p–3:30p</time> <strong>Ski Owl’s Head</strong></article>
-<article class="stay"><time>3:30p–4:30p</time> <strong>Pack up · drive to chalet &amp; check in</strong></article>
+<article class="stay"><time>3:30p–4:30p</time> <strong data-label="Chalet check-in">Pack up · drive to chalet &amp; check in</strong></article>
 <article class="meal"><time>6:30p–8p</time> <strong>Dinner near Mansonville</strong></article>
 </div></section>
-<section><h2 class="head">Fri <b>15</b></h2><div class="hours">
+<section><h3 class="head">Fri <b>15</b></h3><div class="hours">
 <article class="meal"><time>9a–10a</time> <strong>Chalet breakfast</strong></article>
 <article class="road"><time>10a–12p</time> <strong>Drive to Old Montréal</strong></article>
-<article class="meal"><time>12p–1p</time> <strong>Park near rue Le Moyne &amp; lunch</strong></article>
+<article class="meal"><time>12p–1p</time> <strong data-label="Park &amp; lunch">Park near rue Le Moyne &amp; lunch</strong></article>
 <article class="out"><time>1p–2:30p</time> <strong>OASIS immersion</strong></article>
 <article class="out"><time>2:30p–4p</time> <strong>Rue Saint-Paul walk</strong><small>Place Jacques-Cartier → Marché Bonsecours</small></article>
-<article class="stay"><time>4p–5p</time> <strong>Loft check-in · host timing</strong></article>
+<article class="stay"><time>4p–5p</time> <strong data-label="Loft check-in">Loft check-in · host timing</strong></article>
 <article class="meal"><time>6p–7:30p</time> <strong>Dinner near the Old Port</strong></article>
 <article class="music"><time>7:30p–12a</time> <strong>Igloofest · Jacques-Cartier Pier</strong><small>11 PM · James Hype, Sapporo Stage</small></article>
 </div></section>
-<section><h2 class="head">Sat <b>16</b></h2><div class="hours">
+<section><h3 class="head">Sat <b>16</b></h3><div class="hours">
 <article class="meal"><time>9a–9:45a</time> <strong>Crew Collective &amp; Café</strong></article>
-<article class="out"><time>9:45a–12p</time> <strong>Travel to Saint Joseph’s Oratory &amp; visit basilica</strong></article>
+<article class="out"><time>9:45a–12p</time> <strong data-label="Saint Joseph’s Oratory">Travel to Saint Joseph’s Oratory &amp; visit basilica</strong></article>
 <article class="meal"><time>12p–1p</time> <strong>Lunch in Côte-des-Neiges</strong></article>
-<article class="road"><time>1p–2p</time> <strong>Transfer to Beaver Lake</strong></article>
+<article class="road"><time>1p–2p</time> <strong data-label="To Beaver Lake">Transfer to Beaver Lake</strong></article>
 <article class="out"><time>2p–4p</time> <strong>Beaver Lake → Kondiaronk lookout</strong><small>Walk 1.2 km to the terrace</small></article>
 
 
 <article class="meal"><time>6p–7:30p</time> <strong>Dinner downtown</strong></article>
 
 </div></section>
-<section><h2 class="head">Sun <b>17</b></h2><div class="hours">
-<article class="meal"><time>9a–10:15a</time> <strong>Brunch · check out &amp; load cars at 10</strong></article>
-<article class="out"><time>10:15a–11:30a</time> <strong>ÉTS campus or Grand Quay walk</strong></article>
+<section><h3 class="head">Sun <b>17</b></h3><div class="hours">
+<article class="meal"><time>9a–10:15a</time> <strong data-label="Brunch &amp; check-out">Brunch · check out &amp; load cars at 10</strong></article>
+<article class="out"><time>10:15a–11:30a</time> <strong data-label="ÉTS or Grand Quay">ÉTS campus or Grand Quay walk</strong></article>
 <article class="road"><time>11:30a–7:30p</time> <strong>Montréal to Berlin station</strong><small>Via Highgate Springs, I-89 &amp; I-91. Includes border, meal and fuel. Arrive around 7:30 PM.</small></article>
-</div></section></div>
-            <div class="calendar-alternatives"><h3>Saturday alternatives</h3>
+</div></section></div></div>
+            <details class="calendar-alternatives"><summary>Saturday alternatives</summary>
                 <ul><li><a href="https://espacepourlavie.ca/en/biodome">Montréal Biodôme</a> · Explore the indoor ecosystems near Viau métro in place of Mount Royal.</li>
                 <li><a href="https://botabota.ca/en/">Bota Bota</a> · Spend the afternoon on the floating spa in the Old Port.</li>
                 <li><a href="https://www.northstarpinball.com/">North Star Machines à Piastres</a> · Drop in for pinball on Saint-Laurent after dinner.</li>
-                <li><a href="https://www.northstarpinball.com/">Arcade Mile-X Arcade</a> · Reserve a private arcade for the group after dinner.</li></ul></div>
+                <li><a href="https://www.northstarpinball.com/">Arcade Mile-X Arcade</a> · Reserve a private arcade for the group after dinner.</li></ul></details>
           </section>
+          </div>
         </section>
       </div>
     </section>
@@ -314,6 +312,12 @@
 
     <noscript><p class="section-wrap">Enable JavaScript for the scrolling map. The daily itinerary and downloadable route are available above.</p></noscript>
   </main>
+  <dialog id="calendar-event" aria-labelledby="event-title">
+    <p class="event-time"></p>
+    <h2 id="event-title"></h2>
+    <p class="event-note"></p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
   <dialog id="photo-viewer" aria-labelledby="viewer-title">
     <div class="viewer-bar"><h2 id="viewer-title">Trip photos</h2><button type="button" id="close-viewer" autofocus>Close</button></div>
     <div class="viewer-frame"><div class="viewer-images"></div><button type="button" class="gallery-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="gallery-arrow next" aria-label="Next photo">›</button></div>
