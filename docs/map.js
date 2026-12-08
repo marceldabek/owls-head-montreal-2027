@@ -29,61 +29,6 @@
     if (!response.ok) throw Error(path);
     return response.json();
   }
-  const miles = meters => Math.round(meters / 1609.344);
-  function duration(seconds) {
-    const minutes = Math.round(seconds / 60);
-    return Math.floor(minutes / 60) + " hr " + (minutes % 60) + " min";
-  }
-
-  function showComparisons(info) {
-    const target = $("crossing-guide");
-    const routes = [
-      {key:"outbound", title:"Berlin to Owl’s Head", line:"north"},
-      {key:"return", title:"Old Montréal to Berlin", line:"south"}
-    ];
-    for (const route of routes) {
-      const group = document.createElement("div");
-      group.className = "crossing-group";
-      const header = document.createElement("h3");
-      const swatch = document.createElement("i");
-      swatch.className = "line " + route.line;
-      header.append(swatch, route.title);
-      group.append(header);
-      const comparison = info.comparisons[route.key];
-      for (const choice of comparison) {
-        const row = document.createElement("div");
-        row.className = "crossing-row";
-        const role = document.createElement("p");
-        role.className = "road-type";
-        role.textContent = choice.planned ? "On the map" : "Alternative crossing";
-        const crossing = document.createElement("strong");
-        crossing.textContent = choice.crossing;
-        const time = document.createElement("p");
-        time.className = "road-measures";
-        time.textContent = miles(choice.distance_m) + " mi · " + duration(choice.duration_s);
-        const explanation = document.createElement("p");
-        explanation.textContent = choice.note;
-        row.append(role, crossing, time, explanation);
-        if (!choice.planned) {
-          const delta = document.createElement("p");
-          delta.className = "road-delta";
-          delta.textContent = miles(choice.distance_m - comparison[0].distance_m) + " mi and " +
-            Math.round((choice.duration_s - comparison[0].duration_s) / 60) + " min longer.";
-          row.append(delta);
-        }
-        const details = document.createElement("details");
-        const summary = document.createElement("summary");
-        summary.textContent = "Highways on this drive";
-        const roads = document.createElement("p");
-        roads.textContent = choice.roads.join(" · ");
-        details.append(summary, roads);
-        row.append(details);
-        group.append(row);
-      }
-      target.append(group);
-    }
-  }
-
   function prepareRoute(collection) {
     const bounds = {left:1, right:0, top:1, bottom:0};
     const paths = collection.features.map(feature => {
@@ -273,6 +218,10 @@
     crew:["crew","Crew Collective & Café","crew-cafe",16], basilica:["basilica","Place d’Armes","place-armes",16],
     metro:["metro","Métro Mont-Royal",null,15], bus:["bus","Bus 11 · Parc du Mont-Royal",null,15],
     lake:["lake","Beaver Lake","beaver-lake",15], lookout:["lookout","Kondiaronk lookout","mount-royal-lookout",15],
+    oasis:["oasis","OASIS immersion",null,16], oratory:["oratory","Saint Joseph’s Oratory",null,15],
+    transfer:["transfer","Beaver Lake drop-off",null,15], racing:["racing","Horizon GT",null,16],
+    putt:["putt","Les Trois Monkeys",null,16], ets:["ets","ÉTS campus",null,16],
+    cars:["loft","Back to the cars",null,16],
     quay:["quay","Grand Quay","grand-quay",15], return:["south-border","Highgate Springs","highgate",10],
     finish:["berlin","Berlin station","berlin-station",12], recap:["berlin","The complete trip",null]
   };
@@ -468,10 +417,11 @@
 
   async function start() {
     const [info, collection, atlas, city, credits] = await Promise.all([read("data/route-info.json"),read("data/route.geojson"),read("data/map-plates.json"),read("data/city-legs.json"),read("data/photo-credits.json")]);
-    showComparisons(info);
+
     const {bounds,paths} = prepareRoute(collection);
     const legs = journeyLegs(collection,info,city);
     const pins = createPins(info,city);
+    const walkStops = steps.map(step => step.dataset.scene).filter(key => legs[key]?.mode === "walk");
     const overlay = document.createElement("canvas");
     overlay.className = "journey-overlay";
     overlay.setAttribute("aria-hidden","true");
@@ -572,6 +522,23 @@
       if (ink) {
         ink.setTransform(dims.ratio,0,0,dims.ratio,0,0);
         ink.clearRect(0,0,dims.width,dims.height);
+        // Keep the connected walking itinerary visible while exploring city stops.
+        if (cam.zoom >= 13 && (city[from] || city[to])) {
+          ink.beginPath();
+          for (const key of walkStops) {
+            legs[key].points.forEach((point,index) => {
+              const x = dims.cx + (point.x-cam.x)*cam.world;
+              const y = dims.cy + (point.y-cam.y)*cam.world;
+              if (index) ink.lineTo(x,y); else ink.moveTo(x,y);
+            });
+          }
+          ink.lineCap = "round";
+          ink.setLineDash([2,5]);
+          ink.lineWidth = 2;
+          ink.strokeStyle = "#427879";
+          ink.stroke();
+          ink.setLineDash([]);
+        }
         if (vehicle && leg.mode === "car" && moving) {
           // Keep a visible trail through turns even where the return road overlaps I-91.
           ink.beginPath();

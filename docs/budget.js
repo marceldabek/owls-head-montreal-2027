@@ -17,12 +17,12 @@
       return;
     }
     const amount = id => Number(document.getElementById("budget-" + id).value);
-    const personal = amount("tickets") + amount("rentals") + amount("food");
+    const personal = amount("tickets") + amount("food");
     const added = personal * people + amount("driving");
     const total = lodging + passes + added;
     each.textContent = dollars.format(total / people);
     all.textContent = dollars.format(total);
-    basis.textContent = added ? "Lodging, eight day passes and "+dollars.format(added)+" in added group expenses." : "Lodging and eight day passes. Add tickets, rentals, meals and driving costs above.";
+    basis.textContent = added ? "Lodging, eight day passes and "+dollars.format(added)+" in added group expenses." : "Lodging and eight day passes. Add tickets, meals and driving costs above.";
   }
   extras.hidden = false;
   extras.addEventListener("input",update);

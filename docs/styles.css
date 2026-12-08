@@ -264,3 +264,5 @@ footer a,footer small{font-size:.81rem}
 @media(max-width:840px){.step[data-scene]{min-height:calc(100svh - var(--map-height) + 4rem)}}
 #confirmed-title{font:650 1rem/1.4 "DM Sans",sans-serif;margin-top:1rem}
 .attendees{margin:.25rem 0 .8rem;padding-left:1.25rem}
+
+.activity-guide{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}.activity-guide h2{font-size:1.55rem}.activity-guide h3,.card-budget h3{margin:1rem 0 .4rem}.activity-guide ul{padding-left:1.25rem}.activity-guide li{margin:.5rem 0}.card-budget{margin-top:1.4rem;border-top:1px solid var(--line)}.card-budget .extra-inputs{grid-template-columns:1fr}.card-budget .drive-table{margin-top:1rem}.card-budget .budget-total{gap:.75rem 1.25rem}
