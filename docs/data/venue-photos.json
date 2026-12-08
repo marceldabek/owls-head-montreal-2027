@@ -1,0 +1,160 @@
+{
+  "berlin-5": {
+    "file": "assets/venues/berlin-5.webp",
+    "alt": "Amtrak train at Berlin station, May 1980",
+    "author": "Hikki Nagasaki",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Amtrak_train_at_Berlin_station,_May_1980.jpg"
+  },
+  "chalet-0": {
+    "file": "assets/venues/chalet-0.webp",
+    "alt": "Grange ronde de Mansonville (Potton)",
+    "author": "Jean-Pierre Guillet",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Grange_ronde_de_Mansonville_(Potton).JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "chalet-2": {
+    "file": "assets/venues/chalet-2.webp",
+    "alt": "Holy Transfiguration skete in Mansonville (summer)",
+    "author": "Dominic Labbe",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Holy_Transfiguration_skete_in_Mansonville_(summer).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "oasis-0": {
+    "file": "assets/venues/oasis-0.webp",
+    "alt": "Projection gallery at OASIS immersion",
+    "author": "OASIS immersion",
+    "source": "https://www.mtl.org/en/what-to-do/culture-arts-heritage/oasis-immersion-montreal"
+  },
+  "oasis-1": {
+    "file": "assets/venues/oasis-1.webp",
+    "alt": "Projection gallery at OASIS immersion",
+    "author": "C. Pomerleau / GRIDSPACE",
+    "source": "https://www.mtl.org/en/what-to-do/culture-arts-heritage/oasis-immersion-montreal"
+  },
+  "oasis-2": {
+    "file": "assets/venues/oasis-2.webp",
+    "alt": "Projection gallery at OASIS immersion",
+    "author": "C. Pomerleau / GRIDSPACE",
+    "source": "https://www.mtl.org/en/what-to-do/culture-arts-heritage/oasis-immersion-montreal"
+  },
+  "oasis-3": {
+    "file": "assets/venues/oasis-3.webp",
+    "alt": "Projection gallery at OASIS immersion",
+    "author": "C. Pomerleau / GRIDSPACE",
+    "source": "https://www.mtl.org/en/what-to-do/culture-arts-heritage/oasis-immersion-montreal"
+  },
+  "saintPaul-0": {
+    "file": "assets/venues/saintPaul-0.webp",
+    "alt": "Montreal, Canada (29659162631)",
+    "author": "Pedro Szekely from Los Angeles, USA",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Montreal,_Canada_(29659162631).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "square-0": {
+    "file": "assets/venues/square-0.webp",
+    "alt": "A Ben & Jerry's ice cream shop in Place Jacques-Cartier, Montreal, Canada 03",
+    "author": "Harrison Keely",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Ben_%26_Jerry%27s_ice_cream_shop_in_Place_Jacques-Cartier,_Montreal,_Canada_03.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "square-5": {
+    "file": "assets/venues/square-5.webp",
+    "alt": "Place Jacques-Cartier, Montreal Quebec Old Postcard",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Place_Jacques-Cartier,_Montreal_Quebec_Old_Postcard.jpg"
+  },
+  "market-0": {
+    "file": "assets/venues/market-0.webp",
+    "alt": "Bonsecours Market - Montreal, Canada - DSC07369",
+    "author": "Daderot",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bonsecours_Market_-_Montreal,_Canada_-_DSC07369.jpg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "crew-0": {
+    "file": "assets/venues/crew-0.webp",
+    "alt": "Crew Collective and Café, Montréal, Canada (Unsplash ZNog43hBeE8)",
+    "author": "Jade Wulfraat jadew",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Crew_Collective_and_Caf%C3%A9,_Montr%C3%A9al,_Canada_(Unsplash_ZNog43hBeE8).jpg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "oratory-0": {
+    "file": "assets/venues/oratory-0.webp",
+    "alt": "Montreal - QC - St.-Josephs-Oratorium (frontal)",
+    "author": "Wladyslaw (talk)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Montreal_-_QC_-_St.-Josephs-Oratorium_(frontal).jpg",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "oratory-2": {
+    "file": "assets/venues/oratory-2.webp",
+    "alt": "Saint Joseph's Oratory Montreal April 2017 003",
+    "author": "King of Hearts",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Joseph%27s_Oratory_Montreal_April_2017_003.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "lake-0": {
+    "file": "assets/venues/lake-0.webp",
+    "alt": "Beaver Lake - Montreal, Quebec 2019-05-11",
+    "author": "Ryan Hodnett",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beaver_Lake_-_Montreal,_Quebec_2019-05-11.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "lookout-2": {
+    "file": "assets/venues/lookout-2.webp",
+    "alt": "Visitors on the snowy Kondiaronk Belvedere, Montreal, black and white",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Visitors_on_the_snowy_Kondiaronk_Belvedere,_Montreal,_black_and_white.jpg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "ets-0": {
+    "file": "assets/venues/ets-0.webp",
+    "alt": "École de technologie supérieure, Montréal, Canada (Unsplash)",
+    "author": "Stephen Di Donato sdidonato",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:%C3%89cole_de_technologie_sup%C3%A9rieure,_Montr%C3%A9al,_Canada_(Unsplash).jpg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "ets-2": {
+    "file": "assets/venues/ets-2.webp",
+    "alt": "Rue Peel, Montréal, Québec (29774352760)",
+    "author": "Ken Lund from Reno, Nevada, USA",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rue_Peel,_Montr%C3%A9al,_Qu%C3%A9bec_(29774352760).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "return-0": {
+    "file": "assets/venues/return-0.webp",
+    "alt": "Highgate Springs Border Station - panoramio",
+    "author": "wbaron",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Highgate_Springs_Border_Station_-_panoramio.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "lunch-0": {
+    "file": "assets/venues/lunch-0.webp",
+    "alt": "Hulbert Outdoor Center view from main building in autumn",
+    "author": "Sdkb",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hulbert_Outdoor_Center_view_from_main_building_in_autumn.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "lunch-1": {
+    "file": "assets/venues/lunch-1.webp",
+    "alt": "Hulbert Outdoor Center main building in autumn 01",
+    "author": "Sdkb",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hulbert_Outdoor_Center_main_building_in_autumn_01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+}

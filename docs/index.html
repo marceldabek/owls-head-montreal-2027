@@ -9,10 +9,12 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23173d44'/%3E%3Cpath d='m6 30 10-18 5 8 4-11 10 21z' fill='none' stroke='%23fffaf0' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/type/gloock-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="data/map-itinerary.js"></script>
-  <script defer src="map.js?v=4"></script>
+  <script defer src="data/stays.js"></script>
+  <script defer src="stays.js"></script>
+  <script defer src="map.js?v=5"></script>
   <script defer src="budget.js?v=4"></script>
 </head>
 <body>
@@ -33,9 +35,7 @@
         <div id="map" aria-hidden="true"></div>
         <div id="map-pins" aria-hidden="true"></div>
         <svg class="photo-leader" aria-hidden="true" width="100%" height="100%"><line id="photo-line" /></svg>
-        <button type="button" id="map-photo" class="map-photo" hidden aria-haspopup="dialog" aria-controls="photo-viewer" aria-describedby="move-photo-help">
-          <span class="map-photo-images"></span><span class="photo-caption"></span>
-        </button>
+        <div id="map-photo" class="map-photo" hidden><button type="button" class="photo-open" aria-haspopup="dialog" aria-controls="photo-viewer" aria-describedby="move-photo-help"><span class="map-photo-images"></span><span class="photo-caption"></span></button><button type="button" class="gallery-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="gallery-arrow next" aria-label="Next photo">›</button></div>
         <span id="move-photo-help" class="sr-only">Select to enlarge. Drag or use the arrow keys to move the photo. Home resets its position.</span>
         <div class="map-legend">
           <strong id="map-caption">Planned route</strong>
@@ -148,6 +148,14 @@
             <details class="city-day"><summary>Hear the Friday headliner</summary><p>James Hype’s four-deck mixing is part of the show. He led the three weekend headliners in worldwide Spotify monthly listeners on Dec 6, with 10.3 million. <a href="https://www.youtube.com/watch?v=emQhYGUWl_s" target="_blank" rel="noopener noreferrer">Watch his Tomorrowland set</a> · <a href="https://open.spotify.com/artist/43BxCL6t4c73BQnIJtry5v" target="_blank" rel="noopener noreferrer">Spotify</a></p></details>
           </article>
         </section>
+        <section class="step" id="friday-stays" data-scene="friday-stays" aria-labelledby="friday-stays-title">
+          <article class="day-card" data-card>
+            <div class="day-date">Friday night<small>Jan 15–17 · 2 nights</small></div>
+            <h2 id="friday-stays-title">Places to stay</h2>
+            <p>Five saved apartments for eight guests. Pins show approximate locations. Prices are the two-night totals saved in Airbnb.</p>
+            <div class="stay-picker"></div>
+          </article>
+        </section>
         <section class="step" id="saturday" data-scene="crew" aria-labelledby="saturday-title">
           <article class="day-card" data-card>
             <div class="day-date"><svg class="icon"><use href="#i-city"/></svg>Saturday, Jan 16<small>9 a.m.</small></div>
@@ -179,6 +187,14 @@
             <h2 id="kondiaronk-title">Kondiaronk Belvedere</h2>
             <p class="day-intro">Leave the lake for a roughly 1.2 km walk to the terrace in front of the Mount Royal Chalet. From the railing, downtown opens up below you, with the St. Lawrence beyond.</p>
             <p class="card-foot">Return to the loft after the lookout. Allow extra time for snow and steps. <a href="https://www.lemontroyal.qc.ca/en/conditions-et-travaux-dans-le-parc-du-mont-royal-1">Trail conditions</a>.</p>
+          </article>
+        </section>
+        <section class="step" id="saturday-stays" data-scene="saturday-stays" aria-labelledby="saturday-stays-title">
+          <article class="day-card" data-card>
+            <div class="day-date">Saturday night<small>Jan 15–17 · 2 nights</small></div>
+            <h2 id="saturday-stays-title">Places to stay</h2>
+            <p>Five saved apartments for eight guests. Pins show approximate locations. Prices are the two-night totals saved in Airbnb.</p>
+            <div class="stay-picker"></div>
           </article>
         </section>
         <section class="step" id="sunday" data-scene="ets" aria-labelledby="sunday-title">
@@ -300,8 +316,8 @@
   </main>
   <dialog id="photo-viewer" aria-labelledby="viewer-title">
     <div class="viewer-bar"><h2 id="viewer-title">Trip photos</h2><button type="button" id="close-viewer" autofocus>Close</button></div>
-    <div class="viewer-images"></div>
+    <div class="viewer-frame"><div class="viewer-images"></div><button type="button" class="gallery-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="gallery-arrow next" aria-label="Next photo">›</button></div>
   </dialog>
-  <footer><div class="section-wrap"><a href="#overview">Back to the map</a><details class="photo-credits"><summary>Photo and film credits</summary><p>Festival loop from <a href="https://igloofest.ca/en">Igloofest Montréal</a>.</p><p>Photos have been resized and cropped for display.</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Mont_Owl%27s_Head.jpg">Ski slope</a> · Chabotibodo · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Owl%27s_Head_15_f%C3%A9vrier_2025.jpg">Owl’s Head panorama</a> · Nicolebel444 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li>Igloofest Montréal, 2014 · <a href="https://www.flickr.com/photos/9304567@N08/12442929654">Crowd</a> and <a href="https://www.flickr.com/photos/9304567@N08/12442928114">DJ booth</a> · orangemania · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Photo_Igloofest_Montr%C3%A9al-_Nouvel_an_2025.jpg">Igloofest at New Year 2025</a> · Juliabazin · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Looking_north_at_Berlin_station,_October_2020.jpg">Berlin station</a> · Pi.1415926535 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="data/photo-credits.json">Montréal and Mount Royal photos · photographers, sources and licenses</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Rue_Saint-Paul_%26_Saint-Vincent,_Montr%C3%A9al_(29295808223).jpg">Rue Saint-Paul</a> · Heather Cowper · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Grand_Quai_du_Port_de_Montreal_-_002.jpg">Grand Quay</a> · Jeangagnon · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Highgate_Springs-St._Armand_Phillipsburg_Border_Crossing_(29774769570).jpg">Highgate Springs</a> · Ken Lund · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li></ul></details></div></footer>
+  <footer><div class="section-wrap"><a href="#overview">Back to the map</a><details class="photo-credits"><summary>Photo and film credits</summary><p>Festival loop from <a href="https://igloofest.ca/en">Igloofest Montréal</a>.</p><p>Photos have been resized and cropped for display.</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Mont_Owl%27s_Head.jpg">Ski slope</a> · Chabotibodo · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Owl%27s_Head_15_f%C3%A9vrier_2025.jpg">Owl’s Head panorama</a> · Nicolebel444 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li>Igloofest Montréal, 2014 · <a href="https://www.flickr.com/photos/9304567@N08/12442929654">Crowd</a> and <a href="https://www.flickr.com/photos/9304567@N08/12442928114">DJ booth</a> · orangemania · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Photo_Igloofest_Montr%C3%A9al-_Nouvel_an_2025.jpg">Igloofest at New Year 2025</a> · Juliabazin · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Looking_north_at_Berlin_station,_October_2020.jpg">Berlin station</a> · Pi.1415926535 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="data/venue-photos.json">Additional venue photographs and credits</a></li><li>Apartment photographs courtesy of their respective Airbnb listing hosts. Open each listing for its full details.</li><li><a href="data/photo-credits.json">Montréal and Mount Royal photos · photographers, sources and licenses</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Rue_Saint-Paul_%26_Saint-Vincent,_Montr%C3%A9al_(29295808223).jpg">Rue Saint-Paul</a> · Heather Cowper · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Grand_Quai_du_Port_de_Montreal_-_002.jpg">Grand Quay</a> · Jeangagnon · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Highgate_Springs-St._Armand_Phillipsburg_Border_Crossing_(29774769570).jpg">Highgate Springs</a> · Ken Lund · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li></ul></details></div></footer>
 </body>
 </html>

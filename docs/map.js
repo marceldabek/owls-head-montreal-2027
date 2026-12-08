@@ -81,6 +81,7 @@
       ["i91","I-91",[-72.473251,43.018827],"regional","highway","right",false],
       ["i89","I-89",[-72.589975,44.247466],"regional","highway","left",false]
     ];
+    for (const stay of window.tripStays) definitions.push(["stay-"+stay.id,stay.area+" · $"+stay.price,stay.xy,"local","place","right",true]);
     for (const [key, leg] of Object.entries(city)) {
       const [id, label] = sceneInfo[key];
       if (!definitions.some(pin => pin[0] === id)) {
@@ -218,17 +219,93 @@
     transfer:["transfer","Beaver Lake drop-off",null,15],
     ets:["ets","ÉTS campus",null,16],
     cars:["loft","Back to the cars",null,16],
+    "friday-stays":["loft","Montréal lodging options",null,12], "saturday-stays":["loft","Montréal lodging options",null,12],
     quay:["quay","Grand Quay","grand-quay",15], return:["south-border","Highgate Springs","highgate",10],
     finish:["berlin","Berlin station","berlin-station",12], recap:["berlin","The complete trip",null]
   };
+
+  const galleries = {
+  "start": [
+    "berlin-station",
+    "berlin-5"
+  ],
+  "finish": [
+    "berlin-station",
+    "berlin-5"
+  ],
+  "lunch": [
+    "lunch-0",
+    "lunch-1"
+  ],
+  "ski": [
+    "owls-head-winter",
+    "owls-head-slopes"
+  ],
+  "chalet": [
+    "chalet-0",
+    "chalet-2"
+  ],
+  "loft": [
+    "saint-paul",
+    "grand-quay"
+  ],
+  "saintPaul": [
+    "saint-paul",
+    "saintPaul-0"
+  ],
+  "square": [
+    "square-0",
+    "square-5"
+  ],
+  "market": [
+    "bonsecours-market",
+    "market-0"
+  ],
+  "crew": [
+    "crew-cafe",
+    "crew-0"
+  ],
+  "oratory": [
+    "oratory-0",
+    "oratory-2"
+  ],
+  "oasis": [
+    "oasis-0",
+    "oasis-1",
+    "oasis-2",
+    "oasis-3"
+  ],
+  "lake": [
+    "beaver-lake",
+    "lake-0"
+  ],
+  "lookout": [
+    "mount-royal-lookout",
+    "lookout-2"
+  ],
+  "ets": [
+    "ets-0",
+    "ets-2"
+  ],
+  "return": [
+    "highgate",
+    "return-0"
+  ]
+};
 
   function stopViews(bounds, dims, pins) {
     const region = fit(bounds,dims);
     const regionalPins = ["berlin","city","mountain","north-border","south-border","i91","i89","lunch"];
     return Object.fromEntries(Object.entries(sceneInfo).map(([key,[anchor,label,photo,zoom]]) => {
       const pin = pins.find(p => p.id === anchor);
+      if (key.endsWith("-stays")) {
+        const lodging = pins.filter(p => p.id.startsWith("stay-"));
+        const xs = lodging.map(p => p.pos.x), ys = lodging.map(p => p.pos.y);
+        const bounds = {left:Math.min(...xs),right:Math.max(...xs),top:Math.min(...ys),bottom:Math.max(...ys)};
+        return [key,{...fit(bounds,dims,12.5),id:key,anchor,label,photos:[],pins:lodging.map(p=>p.id)}];
+      }
       const camera = zoom ? {...pin.pos, zoom} : region;
-      return [key,{...camera,id:key,anchor,label,photos:photo ? [photo] : [],
+      return [key,{...camera,id:key,anchor,label,photos:galleries[key] || (photo ? [photo] : []),
         pins:zoom ? [anchor] : regionalPins}];
     }));
   }
@@ -275,6 +352,22 @@
     const viewer = $("photo-viewer"), fullSize = viewer.querySelector(".viewer-images");
     let key, drag, position, moved = false;
     const offsets = new Map();
+    let slide = 0, currentCam, currentDims, currentAnchor;
+    function changeSlide(delta) {
+      if (!currentCam || currentCam.photos.length < 2) return;
+      slide = (slide + delta + currentCam.photos.length) % currentCam.photos.length;
+      images.dataset.slide = "";
+      update(currentCam,currentDims,currentAnchor);
+      if (viewer.open) {
+        fullSize.replaceChildren(...Array.from(images.children, image => image.cloneNode()));
+        $("viewer-title").textContent = caption.textContent;
+      }
+    }
+    for (const container of [box,viewer]) {
+      for (const [dir,delta] of [["prev",-1],["next",1]]) {
+        container.querySelector("."+dir).addEventListener("click", e => {e.stopPropagation();changeSlide(delta);});
+      }
+    }
     box.addEventListener("click", event => {
       if (moved && event.detail) return;
       $("viewer-title").textContent = caption.textContent;
@@ -310,7 +403,7 @@
       offsets.set(key,paint());
     }
     box.addEventListener("pointerdown", event => {
-      if (event.button !== 0 || !event.isPrimary) return;
+      if (event.button !== 0 || !event.isPrimary || event.target.closest(".gallery-arrow")) return;
       moved = false;
       drag = {id:event.pointerId,x:event.clientX,y:event.clientY};
       box.setPointerCapture(event.pointerId);
@@ -325,26 +418,34 @@
     });
     box.addEventListener("lostpointercapture", () => {drag=null;box.classList.remove("dragging");});
     box.addEventListener("keydown", event => {
+      if (event.target.closest(".gallery-arrow")) return;
       const dir = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
       if (dir) {event.preventDefault();move(dir[0]*12,dir[1]*12);}
       if (event.key === "Home") {event.preventDefault();offsets.delete(key);paint();}
     });
-    return (cam, dims, anchor) => {
+    return update;
+    function update(cam, dims, anchor) {
       const px = (anchor.pos.x-cam.x)*cam.world+dims.cx, py=(anchor.pos.y-cam.y)*cam.world+dims.cy;
       const visible = cam.photos.length > 0 && px>=dims.left && px<=dims.width && py>=0 && py<=dims.height-30;
-      box.hidden=!visible;
+      box.hidden=false;
+      box.classList.toggle("show-photo",visible);
+      box.inert = !visible;
       line.style.visibility=visible ? "visible" : "hidden";
       if (!visible) {
         images.querySelector("video")?.pause();
         return;
       }
-      if (key !== cam.anchor || images.dataset.reduced !== String(reduced.matches)) {
-        key=cam.anchor;
+      currentCam=cam; currentDims=dims; currentAnchor=anchor;
+      if (key !== cam.id) slide=0;
+      if (key !== cam.id || images.dataset.slide !== String(slide) || images.dataset.reduced !== String(reduced.matches)) {
+        images.dataset.slide=String(slide);
+        for (const container of [box,viewer]) container.querySelectorAll(".gallery-arrow").forEach(button => button.hidden = cam.photos.length < 2);
+        key=cam.id;
         images.dataset.reduced = String(reduced.matches);
-        const title=photoCaptions[cam.photos[0]] || cam.label;
+        const title=cam.label + (cam.photos.length > 1 ? " · "+(slide+1)+" / "+cam.photos.length : "");
         caption.textContent=title;
-        box.setAttribute("aria-label","Enlarge photo · "+title);
-        images.replaceChildren(...cam.photos.map(photo => {
+        box.querySelector(".photo-open").setAttribute("aria-label","Enlarge photo · "+title);
+        images.replaceChildren(...[cam.photos[slide]].map(photo => {
           if (photo === "festival-loop" && !reduced.matches) {
             const video = document.createElement("video");
             video.muted = video.defaultMuted = video.loop = video.autoplay = video.playsInline = true;
@@ -363,7 +464,7 @@
           }
           if (photo === "festival-loop") photo = "igloofest-montreal";
           const img = new Image();
-          img.src="assets/"+photo+".webp"; img.alt=credits[photo]?.alt || photoCaptions[photo] || title; img.draggable=false;
+          img.src=credits[photo]?.file || "assets/"+photo+".webp"; img.alt=credits[photo]?.alt || photoCaptions[photo] || title; img.draggable=false;
           return img;
         }));
       }
