@@ -187,7 +187,11 @@ footer a,footer small{font-size:.81rem}
 .photo-leader{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .photo-leader line{stroke:#1a515c;stroke-width:2;filter:drop-shadow(0 1px 1px white)}
 .map-photo{position:absolute;left:0;top:0;z-index:1;display:block;width:clamp(15rem,26vw,36rem);margin:0;padding:4px;border:1px solid #789795;border-radius:6px;background:#fffefa;box-shadow:0 3px 10px #15383d33;touch-action:none;cursor:grab;user-select:none}
+.map-photo{opacity:0;visibility:hidden;transition:opacity 110ms ease-out,visibility 0s linear 110ms}
+.map-photo.show-photo{opacity:1;visibility:visible;transition-delay:0s}
+@media(prefers-reduced-motion:reduce){.map-photo{transition:none}}
 .map-photo.dragging{cursor:grabbing}
+.photo-open{display:block;width:100%;padding:0;background:none;border:0;text-align:left;cursor:inherit}
 .map-photo-images{display:flex;gap:2px;width:100%;height:min(16vw,21rem,31vh);overflow:hidden;border-radius:3px}
 .map-photo-images img{width:0;flex:1;min-width:0;height:100%;object-fit:cover;pointer-events:none}
 .photo-caption{display:flex;align-items:center;gap:5px;padding:4px 2px 1px;color:var(--ink);font-size:.75rem;font-weight:650;line-height:1.1;text-align:left}
@@ -227,6 +231,11 @@ footer a,footer small{font-size:.81rem}
 #photo-viewer::backdrop{background:#102e35de}
 .viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:.7rem}
 .viewer-bar h2{font-size:clamp(1.2rem,2vw,1.8rem)}.viewer-bar button{padding:.45rem .9rem;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+.viewer-frame{position:relative}
+:is(.map-photo,.viewer-frame) .gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:2.45rem;height:2.45rem;display:grid;place-content:center;padding:0;border:1px solid #ffffff99;border-radius:50%;background:#15383de8;color:white;font:1.8rem/1 Arial,sans-serif;cursor:pointer;z-index:2}
+:is(.map-photo,.viewer-frame) .gallery-arrow.prev{left:.45rem}
+:is(.map-photo,.viewer-frame) .gallery-arrow.next{right:.45rem}
+:is(.map-photo,.viewer-frame) .gallery-arrow:hover{background:#15383d}
 .viewer-images{display:flex;justify-content:center;gap:.5rem;background:#17363b}
 .viewer-images img{width:0;flex:1;object-fit:contain;height:min(72svh,54rem)}
 @media(max-width:700px) and (orientation:portrait){
