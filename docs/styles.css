@@ -340,7 +340,7 @@ footer a,footer small{font-size:.81rem}
 .map-pin[data-id^="stay-"].selected-pin { z-index: 1; }
 .map-pin[data-id^="stay-"].selected-pin .pin-label { border-color: var(--ink); background: var(--ink); color: white; }
 @media (max-width: 600px) and (orientation: portrait) {
-  .map-stage[data-scene$="-stays"] .map-photo { width: min(calc(50% - 1rem), 18rem); }
+  .map-stage[data-lodging] .map-photo { width: min(calc(50% - 1rem), 18rem); }
 }
 @media (max-width: 380px) {
   .stay-option { grid-template-columns: 2.7rem minmax(0, 1fr) auto; gap: .48rem; padding-inline: .38rem; }

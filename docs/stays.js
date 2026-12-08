@@ -1,18 +1,28 @@
+function tripStayPhoto(stay, index) {
+  const photo = stay.photos[index];
+  if (typeof photo === "object") return photo;
+  const cover = (stay.coverPhoto || 1) - 1;
+  return {
+    file: `assets/stays/${stay.id}/${index + 1}.jpg`,
+    alt: (index === cover && stay.coverAlt) || photo || `${stay.title}, photo ${index + 1}`
+  };
+}
+
 (() => {
-  const stays = window.tripStays;
   const guests = 8;
   const totalPrice = new Intl.NumberFormat("en-US", {
     style: "currency", currency: "USD", maximumFractionDigits: 0
   });
   const guestPrice = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"});
 
-  function createPicker(picker) {
-    const group = picker.closest(".step").id + "-apartment";
+  function createPicker(picker, period, chooseStay) {
+    const group = picker.closest(".step").id + "-lodging";
+    const duration = period.nights === 1 ? "one night" : "two nights";
     picker.innerHTML = `
       <fieldset class="stay-options">
-        <legend class="sr-only">Choose an apartment for both nights</legend>
+        <legend class="sr-only">Choose a stay for ${duration}</legend>
         <div class="stay-list-heading" aria-hidden="true">
-          <span>Saved on Airbnb</span><span>Two-night total</span>
+          <span>Saved on Airbnb</span><span>${period.nights === 1 ? "One-night" : "Two-night"} total</span>
         </div>
       </fieldset>
       <div class="stay-actions">
@@ -31,7 +41,7 @@
       </div>`;
 
     const options = picker.querySelector("fieldset");
-    for (const stay of stays) {
+    for (const stay of period.stays) {
       const label = document.createElement("label");
       label.className = "stay-option";
       label.innerHTML = `
@@ -43,9 +53,9 @@
       const perGuest = guestPrice.format(stay.price / guests);
       radio.name = group;
       radio.value = stay.id;
-      radio.setAttribute("aria-label", `${stay.title}, ${stay.area}, ${total} for two nights, ${perGuest} per guest`);
+      radio.setAttribute("aria-label", `${stay.title}, ${stay.area}, ${total} for ${duration}, ${perGuest} per guest`);
       radio.addEventListener("change", () => chooseStay(stay));
-      label.querySelector("img").src = `assets/stays/${stay.id}/${stay.coverPhoto || 1}.jpg`;
+      label.querySelector("img").src = tripStayPhoto(stay, (stay.coverPhoto || 1) - 1).file;
       label.querySelector(".stay-name strong").textContent = stay.title;
       label.querySelector(".stay-name small").textContent = stay.area;
       label.querySelector(".stay-cost strong").textContent = total;
@@ -66,7 +76,7 @@
     return function showStay(stay) {
       for (const radio of options.querySelectorAll("input")) radio.checked = radio.value === stay.id;
       toggle.setAttribute("aria-label", "Stay details for " + stay.title);
-      link.href = `https://www.airbnb.com/rooms/${stay.id}?adults=${guests}&check_in=2027-01-15&check_out=2027-01-17`;
+      link.href = `https://www.airbnb.com/rooms/${stay.id}?adults=${guests}&check_in=${period.checkIn}&check_out=${period.checkOut}&currency=USD`;
       link.setAttribute("aria-label", `View ${stay.title} on Airbnb (opens in a new tab)`);
       panel.querySelector("h3").textContent = stay.title;
       panel.querySelector(".stay-review").textContent = `★ ${stay.rating} (${stay.reviews} reviews)` + (stay.host ? " · Hosted by " + stay.host : "");
@@ -75,7 +85,7 @@
       photos.textContent = "View all " + stay.photos.length + " photos";
       const original = panel.querySelector(".stay-original");
       original.hidden = !stay.original;
-      original.textContent = stay.original ? "Originally " + totalPrice.format(stay.original) + " for both nights." : "";
+      original.textContent = stay.original ? `Originally ${totalPrice.format(stay.original)} for ${duration}.` : "";
 
       const rooms = panel.querySelector(".sleeping dl");
       rooms.replaceChildren();
@@ -95,10 +105,13 @@
     };
   }
 
-  const pickers = Array.from(document.querySelectorAll(".stay-picker"), createPicker);
-  function chooseStay(stay) {
-    for (const showStay of pickers) showStay(stay);
-    document.dispatchEvent(new CustomEvent("staychange", {detail: stay}));
+  for (const [key, period] of Object.entries(window.tripStayGroups)) {
+    const elements = document.querySelectorAll(`[data-stay-group="${key}"] .stay-picker`);
+    const pickers = Array.from(elements, picker => createPicker(picker, period, chooseStay));
+    function chooseStay(stay) {
+      for (const showStay of pickers) showStay(stay);
+      document.dispatchEvent(new CustomEvent("staychange", {detail: {group: key, stay}}));
+    }
+    chooseStay(period.stays[0]);
   }
-  chooseStay(stays[0]);
 })();

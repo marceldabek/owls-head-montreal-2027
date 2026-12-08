@@ -11,6 +11,8 @@
   const pathUnits = 2 ** 20;
   const color = {outbound:"#126581", return:"#90405f", outline:"#fffff7"};
   const steps = Array.from(document.querySelectorAll(".step"));
+  const stayGroupsByScene = Object.fromEntries(steps.filter(step => step.dataset.stayGroup)
+    .map(step => [step.dataset.scene, step.dataset.stayGroup]));
   const scaleEl = stage.querySelector(".map-scale");
   const scaleLabel = document.createTextNode("");
   scaleEl.prepend(scaleLabel);
@@ -81,7 +83,7 @@
       ["i91","I-91",[-72.473251,43.018827],"regional","highway","right",false],
       ["i89","I-89",[-72.589975,44.247466],"regional","highway","left",false]
     ];
-    for (const stay of window.tripStays) {
+    for (const stay of Object.values(window.tripStayGroups).flatMap(group => group.stays)) {
       definitions.push(["stay-"+stay.id, "$"+stay.price.toLocaleString("en-US"), stay.xy,"local","place","right",false]);
     }
     for (const [key, leg] of Object.entries(city)) {
@@ -243,10 +245,6 @@
     "owls-head-winter",
     "owls-head-slopes"
   ],
-  "chalet": [
-    "chalet-0",
-    "chalet-2"
-  ],
   "loft": [
     "saint-paul",
     "grand-quay"
@@ -299,10 +297,7 @@
 
   function lodgingView(stay) {
     const cover = (stay.coverPhoto || 1) - 1;
-    const photos = stay.photos.map((caption, index) => ({
-      file: `assets/stays/${stay.id}/${index + 1}.jpg`,
-      alt: (index === cover && stay.coverAlt) || caption || `${stay.title}, photo ${index + 1}`
-    }));
+    const photos = stay.photos.map((_, index) => tripStayPhoto(stay, index));
     // Match the picker thumbnail, then follow the listing's original photo order.
     const lead = photos.splice(cover, 1);
     return {anchor:"stay-" + stay.id, label:stay.area, photoTitle:stay.title, photos:lead.concat(photos)};
@@ -319,9 +314,10 @@
     const regionalPins = ["berlin","city","mountain","north-border","south-border","i91","i89","lunch"];
     return Object.fromEntries(Object.entries(sceneInfo).map(([key,[anchor,label,photo,zoom]]) => {
       const pin = pins.find(p => p.id === anchor);
-      if (key.endsWith("-stays")) {
-        const lodging = pins.filter(p => p.id.startsWith("stay-"));
-        return [key,{...fitPins(lodging,dims,12.5),id:key,...selectedLodging}];
+      const stayGroup = stayGroupsByScene[key];
+      if (stayGroup) {
+        const lodging = window.tripStayGroups[stayGroup].stays.map(stay => pins.find(p => p.id === "stay-" + stay.id));
+        return [key,{...fitPins(lodging,dims,12.5),id:key,stayGroup,...selectedLodging[stayGroup]}];
       }
       if (key === "ets") {
         const photoPins = {ets:pin, quay:pins.find(p => p.id === "quay")};
@@ -342,7 +338,7 @@
         const box = step.getBoundingClientRect();
         const key = step.dataset.scene || "overview";
         // The lodging gallery stays put while the reader moves through the choices and details.
-        const hold = key.endsWith("-stays") ? box.height / 2 : 0;
+        const hold = step.dataset.stayGroup ? box.height / 2 : 0;
         return {key, at:scrollY+box.top+box.height/2-focus, hold};
       });
       anchors[0].at = 0;
@@ -419,7 +415,7 @@
       const maxY = dims.height-h-(compact.matches ? 54 : 46);
       // For a group of apartments, put the photo toward the outer edge to leave the other prices visible.
       const leftOfCenter = px < dims.cx;
-      const lodging = currentCam.id.endsWith("-stays");
+      const lodging = currentCam.stayGroup;
       const placeRight = lodging ? !leftOfCenter : leftOfCenter;
       let baseX = placeRight ? px+34 : px-w-34;
       if ((key === "ski" || key === "port") && compact.matches && innerHeight >= dims.width) baseX = px - w/2;
@@ -477,7 +473,7 @@
         return;
       }
       currentCam=cam; currentDims=dims; currentAnchor=anchor;
-      const galleryKey = cam.id.endsWith("-stays") ? cam.anchor : cam.id;
+      const galleryKey = cam.stayGroup ? cam.anchor : cam.id;
       if (key !== galleryKey) slide=0;
       let photo = cam.photos[slide];
       if (photo === "festival-loop" && reduced.matches) photo = "igloofest-montreal";
@@ -590,7 +586,8 @@
     $("device-directions").href = directions.href;
     let map, vectorReady = false, vectorFailed = false;
     let dims, views, lastView, lastFrame;
-    let selectedLodging = lodgingView(window.tripStays[0]);
+    const selectedLodging = Object.fromEntries(Object.entries(window.tripStayGroups)
+      .map(([key, group]) => [key, lodgingView(group.stays[0])]));
     const photoGallery = draggablePhoto(credits);
     const itinerary = itinerarySelection();
     let queued = false, forcePaint = true;
@@ -669,6 +666,7 @@
       const same = previous && cam.x === previous.x && cam.y === previous.y && cam.zoom === previous.zoom;
       lastView = cam;
       stage.dataset.scene = cam.id;
+      stage.toggleAttribute("data-lodging", Boolean(cam.stayGroup));
       stage.dataset.stop = cam.id;
       if (ink) {
         ink.setTransform(dims.ratio,0,0,dims.ratio,0,0);
@@ -765,7 +763,8 @@
     window.addEventListener("scroll", () => schedule(), {passive:true});
     window.addEventListener("resize", measure, {passive:true});
     document.addEventListener("staychange", event => {
-      selectedLodging = lodgingView(event.detail);
+      const {group, stay} = event.detail;
+      selectedLodging[group] = lodgingView(stay);
       views = stopViews(bounds,dims,pins,selectedLodging);
       schedule(true);
     });

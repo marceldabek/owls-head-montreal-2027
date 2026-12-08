@@ -622,3 +622,47 @@ window.tripStays = [
     ]
   }
 ];
+
+window.tripStayGroups = {
+  montreal: {checkIn: "2027-01-15", checkOut: "2027-01-17", nights: 2, stays: window.tripStays},
+  mountain: {
+    checkIn: "2027-01-14", checkOut: "2027-01-15", nights: 1,
+    // One-night USD totals for eight from the trip's December 6 Airbnb snapshot.
+    stays: [
+      {
+        id: "51344935", title: "Le Chamalow Grillé", area: "Mansonville", price: 291,
+        xy: [-72.380, 45.057], rating: "4.75", reviews: 51, host: "Gabrielle",
+        rooms: "8 guests · 3 bedrooms · 5 beds · 2 baths",
+        description: "Between Mansonville village and Owl’s Head, with mountain views from a private rooftop terrace.",
+        sleep: [
+          ["Main-floor bedroom", "1 queen bed"], ["Basement bedroom 1", "1 queen bed"],
+          ["Basement bedroom 2", "2 single beds"], ["Family room", "1 double sofa bed"]
+        ],
+        amenities: ["Kitchen", "Wifi", "Free parking", "Dedicated workspace", "Private rooftop terrace", "Outdoor dining area", "Fire pit", "Shared beach access"],
+        photos: [
+          {file: "assets/stays/chamalow1.webp", alt: "Chalet exterior and lawn"},
+          {file: "assets/stays/chamalow3.webp", alt: "Living room with windows facing the mountains"},
+          {file: "assets/stays/chamalow4.webp", alt: "Dining area"},
+          {file: "assets/stays/chamalow2.webp", alt: "Aerial view of the chalet and grounds"}
+        ]
+      },
+      {
+        id: "27361052", title: "Le Champêytr", area: "Sutton", price: 588,
+        xy: [-72.588, 45.105], rating: "4.69", reviews: 16, host: "Maxime",
+        rooms: "12 guests · 3 bedrooms · 4 beds plus 2 sofa beds · 2 baths",
+        description: "Between Sutton village and Mont Sutton, with a fireplace and a shared year-round hot tub. The host collects a separate deposit at check-in.",
+        sleep: [
+          ["Bedroom 1", "2 queen beds"], ["Other two bedrooms", "1 queen and 1 double, in separate rooms"],
+          ["Living room", "2 queen sofa beds"]
+        ],
+        amenities: ["Kitchen", "Dishwasher", "Wifi", "Free parking", "Fireplace", "Shared hot tub", "Pool table in the shared lounge", "Trail access"],
+        photos: [
+          {file: "assets/stays/champ1.webp", alt: "Living room fireplace"},
+          {file: "assets/stays/champ2.webp", alt: "Dining room"},
+          {file: "assets/stays/champ3.webp", alt: "Chalet bedroom"},
+          {file: "assets/stays/champ4.webp", alt: "Chalet bathroom"}
+        ]
+      }
+    ]
+  }
+};
