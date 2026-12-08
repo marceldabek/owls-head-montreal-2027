@@ -9,7 +9,8 @@
   const defaultBasis = basis.textContent;
   const people = 8;
   const usdPerCanadianDollar = 0.75;
-  const lodging = 291 + 1200;
+  const cityLodging = 1200;
+  let mountainStay = window.tripStayGroups.mountain.stays[0];
   const passes = 77 * people;
   const dollars = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD", minimumFractionDigits:0, maximumFractionDigits:2});
   function showExpense(id, total, valid) {
@@ -22,6 +23,10 @@
     const all = document.getElementById("budget-all");
     const taxiTotal = Number(taxis.value);
     const museumTotal = (Number(museumTicket.value) * people + Number(museumParking.value)) * usdPerCanadianDollar;
+    const lodging = mountainStay.price + cityLodging;
+    document.getElementById("mountain-name").textContent = mountainStay.title;
+    showExpense("mountain", mountainStay.price, true);
+    showExpense("lodging", lodging, true);
     showExpense("taxi", taxiTotal, taxis.validity.valid);
     showExpense("museum", museumTotal, museumTicket.validity.valid && museumParking.validity.valid);
     if (invalid) {
@@ -40,6 +45,12 @@
   extras.hidden = false;
   extras.addEventListener("input",update);
   extras.addEventListener("change",update);
+  document.addEventListener("staychange", event => {
+    if (event.detail.group === "mountain") {
+      mountainStay = event.detail.stay;
+      update();
+    }
+  });
   window.addEventListener("pageshow",update);
   update();
 })();

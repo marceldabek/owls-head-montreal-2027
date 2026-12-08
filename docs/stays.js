@@ -25,6 +25,7 @@ function tripStayPhoto(stay, index) {
           <span>Saved on Airbnb</span><span>${period.nights === 1 ? "One-night" : "Two-night"} total</span>
         </div>
       </fieldset>
+      ${period.priceNote ? `<p class="stay-review">${period.priceNote}</p>` : ""}
       <div class="stay-actions">
         <button type="button" class="stay-details-toggle" aria-expanded="false" aria-controls="${group}-details">Stay details</button>
         <a class="action stay-link" target="_blank" rel="noopener">View on Airbnb <span aria-hidden="true">↗</span></a>
@@ -34,6 +35,7 @@ function tripStayPhoto(stay, index) {
         <p class="stay-review"></p>
         <p class="stay-rooms"></p>
         <p class="stay-description"></p>
+        <p class="stay-description stay-drive" hidden></p>
         <p class="stay-original" hidden></p>
         <button type="button" class="stay-photos" aria-haspopup="dialog" aria-controls="photo-viewer"></button>
         <details class="sleeping"><summary>Sleeping arrangements</summary><dl></dl></details>
@@ -49,7 +51,7 @@ function tripStayPhoto(stay, index) {
         <span class="stay-name"><strong></strong><small></small></span>
         <span class="stay-cost"><strong></strong><small></small></span>`;
       const radio = label.querySelector("input");
-      const total = totalPrice.format(stay.price);
+      const total = (Number.isInteger(stay.price) ? totalPrice : guestPrice).format(stay.price);
       const perGuest = guestPrice.format(stay.price / guests);
       radio.name = group;
       radio.value = stay.id;
@@ -82,7 +84,10 @@ function tripStayPhoto(stay, index) {
       panel.querySelector(".stay-review").textContent = `★ ${stay.rating} (${stay.reviews} reviews)` + (stay.host ? " · Hosted by " + stay.host : "");
       panel.querySelector(".stay-rooms").textContent = stay.rooms;
       panel.querySelector(".stay-description").textContent = stay.description;
-      photos.textContent = "View all " + stay.photos.length + " photos";
+      const drive = panel.querySelector(".stay-drive");
+      drive.hidden = !stay.drive;
+      drive.textContent = stay.drive || "";
+      photos.textContent = "View " + stay.photos.length + " photos";
       const original = panel.querySelector(".stay-original");
       original.hidden = !stay.original;
       original.textContent = stay.original ? `Originally ${totalPrice.format(stay.original)} for ${duration}.` : "";

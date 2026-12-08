@@ -9,34 +9,41 @@
     },
     {
       "day": "Thursday",
-      "name": "Owl’s Head to the Mansonville lodging area",
-      "distance_m": 7761.5,
-      "duration_s": 726.3,
-      "source": "https://router.project-osrm.org/route/v1/driving/-72.300759,45.074091;-72.360847,45.063967?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false"
+      "name": "Owl’s Head to the Le Chamalow Grillé area",
+      "distance_m": 9806.3,
+      "duration_s": 910.3,
+      "source": "https://router.project-osrm.org/route/v1/driving/-72.300759,45.074091;-72.380073,45.056891?steps=true&geometries=geojson&overview=full&generate_hints=false"
     },
     {
       "day": "Friday",
-      "name": "Mansonville lodging area to Old Montréal",
-      "distance_m": 141536.4,
-      "duration_s": 7257.4,
-      "source": "https://router.project-osrm.org/route/v1/driving/-72.360847,45.063967;-73.557449,45.500972?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false&continue_straight=false"
+      "name": "Le Chamalow Grillé area to Old Montréal",
+      "distance_m": 139491.5,
+      "duration_s": 7073.4,
+      "source": "https://router.project-osrm.org/route/v1/driving/-72.380073,45.056891;-73.557449,45.500972?steps=true&geometries=geojson&overview=full&generate_hints=false"
     },
     {
       "day": "Sunday",
-      "name": "Old Montréal to the Biodôme visitor parking lot",
-      "distance_m": 8921.7,
-      "duration_s": 911,
-      "source": "https://router.project-osrm.org/route/v1/driving/-73.557449,45.500972;-73.549285,45.562707?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false"
+      "name": "Old Montréal to ÉTS campus",
+      "distance_m": 1113.9,
+      "duration_s": 188.1,
+      "source": "https://router.project-osrm.org/route/v1/driving/-73.557449,45.500972;-73.5617024,45.4942521?steps=true&geometries=geojson&overview=full&generate_hints=false"
     },
     {
       "day": "Sunday",
-      "name": "Biodôme visitor parking to Berlin station",
-      "distance_m": 551202.5,
-      "duration_s": 25034.4,
-      "source": "https://router.project-osrm.org/route/v1/driving/-73.549285,45.562707;-72.765136,41.635637?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false"
+      "name": "ÉTS campus to Olympic Park",
+      "distance_m": 10030.4,
+      "duration_s": 957.2,
+      "source": "https://router.project-osrm.org/route/v1/driving/-73.5617024,45.4942521;-73.549285,45.562707?steps=true&geometries=geojson&overview=full&generate_hints=false"
+    },
+    {
+      "day": "Sunday",
+      "name": "Olympic Park to Berlin, Connecticut",
+      "distance_m": 549366.4,
+      "duration_s": 24881.4,
+      "source": "https://router.project-osrm.org/route/v1/driving/-73.549285,45.562707;-73.084852,45.01547;-72.745752,41.621508?steps=true&geometries=geojson&overview=full&generate_hints=false&continue_straight=true"
     }
   ],
-  "driving_seconds": 55056.7,
+  "driving_seconds": 55138,
   "stop_allowance_minutes": {
     "Thursday": 75,
     "Sunday": 75

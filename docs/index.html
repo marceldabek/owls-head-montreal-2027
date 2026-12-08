@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173d44">
-  <meta name="description" content="A January road trip for eight to Owl’s Head, Grand Quay, Igloofest, Old Montréal’s winter lights, Casino de Montréal and the Biodôme.">
+  <meta name="description" content="A January road trip for eight to Owl’s Head and Montréal, with sightseeing maps for the Old Port, Mount Royal and Olympic Park.">
   <title>Owl’s Head &amp; Montréal · Winter roadbook</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23173d44'/%3E%3Cpath d='m6 30 10-18 5 8 4-11 10 21z' fill='none' stroke='%23fffaf0' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/type/gloock-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="styles.css?v=6ef665141920">
+  <link rel="stylesheet" href="styles.css?v=cf324a9b6b98">
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="assets/atlas/road-context.js?v=4e6930f6e35a"></script>
-  <script defer src="data/map-itinerary.js?v=352d21d416eb"></script>
-  <script defer src="data/stays.js?v=4"></script>
-  <script defer src="stays.js?v=4"></script>
-  <script defer src="map.js?v=ad87d13d4d7a"></script>
+  <script defer src="data/map-itinerary.js?v=ba3f03dc8b5c"></script>
+  <script defer src="data/stays.js?v=ed97efe1b18a"></script>
+  <script defer src="stays.js?v=7a56b49a7cd6"></script>
+  <script defer src="map.js?v=8fb4a2323e70"></script>
   <script defer src="calendar.js"></script>
-  <script defer src="budget.js?v=79c8b952a6ac"></script>
+  <script defer src="budget.js?v=0bfc4f21b1a2"></script>
 </head>
 <body>
   <a class="skip" href="#thursday">Skip to the itinerary</a>
@@ -32,7 +32,7 @@
   </svg>
   <main>
     <section class="story" id="trip" aria-label="Planned road trip and daily itinerary">
-      <div class="map-stage" id="map-stage" role="group" aria-label="Trip map from Berlin to Owl’s Head and Montréal, including Grand Quay, the Old Montréal Light Path, Casino de Montréal and the Biodôme">
+      <div class="map-stage" id="map-stage" role="group" aria-label="Trip map from Berlin to Owl’s Head and Montréal, including Old Montréal, Mount Royal, Casino de Montréal and Olympic Park">
         <canvas id="atlas-backup" aria-hidden="true"></canvas>
         <div id="map" aria-hidden="true"></div>
         <div id="map-pins" aria-hidden="true"></div>
@@ -56,7 +56,7 @@
               <a class="cover-photo-link" href="assets/owls-head-winter.webp" aria-label="View the full Owl’s Head mountain photo">View full photo ↗</a>
             </div>
             <div class="cover-content">
-              <p>Ski Owl’s Head on Thursday. Walk Grand Quay and catch James Hype at the Old Port on Friday. Saturday brings Mount Royal, Eva’s winter lights walk and Casino de Montréal. Visit the Biodôme on Sunday before the drive home.</p>
+              <p>Ski Owl’s Head on Thursday. Walk Grand Quay and catch James Hype at the Old Port on Friday. Saturday brings Mount Royal, Eva’s winter lights walk and Casino de Montréal. On Sunday, drive to ÉTS and Olympic Park for the Biodôme and stadium before heading home to Berlin.</p>
               <section aria-labelledby="confirmed-title">
                 <h2 id="confirmed-title">Confirmed attendees</h2>
                 <ul class="attendees">
@@ -75,36 +75,37 @@
         </div>
         <section class="step" id="thursday" data-scene="start" aria-labelledby="thursday-title">
           <article class="day-card" data-card>
-            <div class="day-date"><svg class="icon"><use href="#i-mountain"/></svg>Thursday, Jan 14<small>Depart 4:30 a.m.</small></div>
+            <div class="day-date"><svg class="icon"><use href="#i-mountain"/></svg>Thursday, Jan 14<small>Depart 4 a.m.</small></div>
             <h2 id="thursday-title">Meet at Berlin station</h2>
             <p class="day-intro">Meet in the station parking area off Depot Road. Load up the skis and head north on I-91 while it’s still dark.</p>
-            <a class="utility" id="device-directions" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;waypoints=43.904463%2C-72.150161%7C45.074091%2C-72.300759%7C45.063967%2C-72.360847&amp;destination=45.500972%2C-73.557449" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-directions"/></svg>Outbound driving directions</a>
+            <a class="utility" id="device-directions" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=41.635637%2C-72.765136&amp;waypoints=43.904463%2C-72.150161%7C45.074091%2C-72.300759%7C45.056891%2C-72.380073&amp;destination=45.500972%2C-73.557449" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-directions"/></svg>Outbound driving directions</a>
           </article>
         </section>
         <section class="step" id="fairlee" data-scene="lunch" aria-labelledby="fairlee-title">
           <article class="day-card" data-card>
             <span class="commute-pill">Drive · 2 hr 50 min</span>
-            <div class="day-date"><svg class="icon"><use href="#i-mountain"/></svg>Thursday, Jan 14<small>~7:20 a.m.</small></div>
+            <div class="day-date"><svg class="icon"><use href="#i-mountain"/></svg>Thursday, Jan 14<small>~6:50 a.m.</small></div>
             <h2 id="fairlee-title">Breakfast in Fairlee</h2>
-            <p class="day-intro">Leave I-91 at Exit 15 for breakfast and fuel. Allow 45 minutes before the drive through northern Vermont and the crossing at North Troy / Highwater.</p>
+            <p class="day-intro">Leave I-91 at Exit 15 for breakfast and fuel. Get back on the road at 7:35 a.m. for the drive through northern Vermont and the border crossing at North Troy / Highwater.</p>
           </article>
         </section>
         <section class="step" id="owls-head" data-scene="ski" aria-labelledby="owls-head-title">
           <article class="day-card" data-card>
             <span class="commute-pill">Commute · 2 hr 17 min including border</span>
-            <div class="day-date"><svg class="icon"><use href="#i-mountain"/></svg>Thursday, Jan 14<small>~10:22 a.m.</small></div>
+            <div class="day-date"><svg class="icon"><use href="#i-mountain"/></svg>Thursday, Jan 14<small>Arrive ~9:52 a.m.</small></div>
             <h2 id="owls-head-title">Ski Owl’s Head</h2>
-            <p class="day-intro">Aim to be on the slopes around 10:30 a.m. Break for lunch from noon to 12:30 p.m., then ski until 3:30 p.m.</p>
-            <p class="card-foot">Day pass estimate · $77 USD per skier. <a href="https://owlshead.com/en/ski-conditions/">Check lift status</a></p>
+            <p class="day-intro">With gear and passes ready, aim for a first run at 10 a.m. Ski until noon, break for lunch, then head back out from 12:30 to 3:30 p.m. That gives the group up to five hours on the slopes.</p>
+            <p class="card-foot"><strong>Opening time</strong> · Guest services opens at 8:30 a.m. Owl’s Head says lifts follow 30 minutes later, so plan on about 9 a.m. The January 14 lift schedule is still pending. <a href="https://owlshead.com/en/contact-information/">Resort hours</a> · <a href="https://owlshead.com/en/ski-conditions/">Daily lift status</a></p>
+            <p class="card-foot">Day pass estimate · $77 USD per skier.</p>
           </article>
         </section>
         <section class="step" id="chalet" data-scene="chalet" data-stay-group="mountain" aria-labelledby="chalet-title">
           <article class="day-card" data-card>
             <div class="day-date"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg>Thursday night<small>Jan 14–15 · 1 night</small></div>
-            <h2 id="chalet-title">Chalets near Owl’s Head</h2>
-            <p class="day-intro">Compare two chalets for eight guests after skiing. Map pins show approximate locations.</p>
+            <h2 id="chalet-title">Stays near Owl’s Head</h2>
+            <p class="day-intro">Compare Le Chamalow Grillé and Duo Owl’s Head pour 14! for the group’s night in Mansonville. The pins show each listing’s approximate location.</p>
             <div class="stay-picker"></div>
-            <p class="card-foot">Plan to check in around 4–4:30 p.m. and head to dinner around 6:30. The mapped drive to the Mansonville area takes about 12 minutes.</p>
+            <p class="card-foot">Allow about 15 minutes from the ski base to either stay. Check in around 4–4:30 p.m. and head to dinner around 6:30.</p>
           </article>
         </section>
         <section class="step" id="friday" data-scene="loft" aria-labelledby="friday-title">
@@ -112,7 +113,20 @@
             <span class="commute-pill">Drive · about 2 hr</span>
             <div class="day-date"><svg class="icon"><use href="#i-city"/></svg>Friday, Jan 15<small>~Noon</small></div>
             <h2 id="friday-title">Arrive in Old Montréal</h2>
-            <p class="day-intro">Have breakfast at 9 a.m. and leave the chalet by 10. Park near rue Le Moyne and grab lunch.</p>
+            <p class="day-intro">Have breakfast at 9 a.m. and leave Mansonville around 10. Park near rue Le Moyne for lunch. From here, Friday’s sights are all on foot.</p>
+            <fieldset class="city-map-views" hidden>
+              <legend>Montréal sightseeing map</legend>
+              <button type="button" data-city-view="all" aria-pressed="true">All stops</button>
+              <button type="button" data-city-view="friday" aria-pressed="false">Friday</button>
+              <button type="button" data-city-view="saturday" aria-pressed="false">Saturday</button>
+              <button type="button" data-city-view="sunday" aria-pressed="false">Sunday</button>
+            </fieldset>
+            <p class="city-route-key"><span><i class="line walk" aria-hidden="true"></i> Walk</span><span><i class="line drive" aria-hidden="true"></i> Drive or taxi</span></p>
+            <dl class="arrival-days">
+              <div><dt>Friday</dt><dd><a href="#oasis">OASIS immersion</a>, <a href="#grand-quay">Grand Quay</a>, <a href="#saint-paul">rue Saint-Paul</a>, <a href="#place-jacques-cartier">Place Jacques-Cartier</a> and <a href="#bonsecours">Bonsecours Market</a>. Check in, then head back out for dinner and <a href="#igloofest">Igloofest</a>.</dd></div>
+              <div><dt>Saturday</dt><dd><a href="#saturday">Crew Café</a>, <a href="#oratory">Saint Joseph’s Oratory</a> and <a href="#beaver-lake">Beaver Lake</a>. Walk from <a href="#kondiaronk">Kondiaronk lookout</a> to <a href="#winter-lights">the winter lights</a> before dinner and <a href="#casino">the casino</a>.</dd></div>
+              <div><dt>Sunday</dt><dd>Drive to <a href="#sunday">ÉTS</a> and <a href="#biodome">Olympic Park</a> for the Biodôme, stadium and tower exteriors.</dd></div>
+            </dl>
           </article>
         </section>
         <section class="step" id="oasis" data-scene="oasis" aria-labelledby="oasis-title">
@@ -240,25 +254,19 @@
         </section>
         <section class="step" id="sunday" data-scene="ets" aria-labelledby="sunday-title">
           <article class="day-card" data-card>
-            <div class="day-date"><svg class="icon"><use href="#i-route"/></svg>Sunday, Jan 17<small>8:45 a.m.</small></div>
-            <h2 id="sunday-title">Walk to ÉTS</h2>
-            <p class="day-intro">Meet for breakfast at 8 a.m., check out and load the cars. At 8:45, walk from rue Le Moyne to the École de technologie supérieure. Look for the red ÉTS sign on Pavilion A at 1100 rue Notre-Dame Ouest. Turn back by 9:10. <a href="https://www.etsmtl.ca/Nous-joindre">Campus map</a></p>
-          </article>
-        </section>
-        <section class="step" id="cars" data-scene="cars" aria-labelledby="cars-title">
-          <article class="day-card" data-card>
-            <div class="day-date">Sunday, Jan 17<small>By 9:25 a.m.</small></div>
-            <h2 id="cars-title">Walk back to rue Le Moyne</h2>
-            <p class="day-intro">Regroup at the parked cars and drive east to the Biodôme. Use the P6 entrance at 3000 rue Viau. Allow 35 minutes for the drive, parking and the walk to the museum.</p>
+            <div class="day-date"><svg class="icon"><use href="#i-route"/></svg>Sunday, Jan 17<small>8:45–9:15 a.m.</small></div>
+            <h2 id="sunday-title">Drive to ÉTS</h2>
+            <p class="day-intro">Have breakfast at 8 a.m., check out and load the cars. Leave at 8:45 for École de technologie supérieure and park near campus. Look for the red ÉTS sign at Pavilion A, 1100 rue Notre-Dame Ouest. Leave campus at 9:15 for Olympic Park.</p>
+            <div class="card-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=45.500972%2C-73.557449&amp;destination=45.494252%2C-73.561702&amp;travelmode=driving">Drive to ÉTS</a><a href="https://www.etsmtl.ca/en/contact/parking">Campus parking map</a></div>
           </article>
         </section>
         <section class="step" id="biodome" data-scene="biodome" aria-labelledby="biodome-title">
           <article class="day-card" data-card>
-            <div class="day-date"><svg class="icon"><use href="#i-city"/></svg>Sunday, Jan 17<small>10–11:45 a.m.</small></div>
-            <h2 id="biodome-title">Montréal Biodôme</h2>
-            <p class="day-intro">Walk about eight minutes from P6 to the entrance at 4777 avenue Pierre-De Coubertin. Follow the paths through five ecosystems, from the tropical rainforest to the penguins of the Sub-Antarctic Islands.</p>
-            <p class="card-foot">Aim for 10 a.m. admission. Meet at the exit at 11:45 and return to the cars for a noon departure via Highgate Springs.</p>
-            <div class="card-links"><a href="https://www.mtl.org/en/what-to-do/activities/biodome-de-montreal">Visitor information</a><a href="https://calendrier.espacepourlavie.ca/en/opening-hours">Hours &amp; ticketing</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=45.500972%2C-73.557449&amp;destination=Stationnement+P6%2C+3000+rue+Viau%2C+Montr%C3%A9al&amp;travelmode=driving">Directions to P6</a></div>
+            <div class="day-date"><svg class="icon"><use href="#i-city"/></svg>Sunday, Jan 17<small>9:45 a.m.–noon</small></div>
+            <h2 id="biodome-title">Biodôme &amp; Olympic Stadium</h2>
+            <p class="day-intro">Drive from ÉTS and park near Olympic Park. At 9:45, start at the Olympic rings on Place Nadia-Comaneci. Look up from the Biodôme’s curved former velodrome roof to the inclined tower and the stadium beside it.</p>
+            <p class="card-foot">Enter the Biodôme at 10 a.m. for the five ecosystems, from rainforest to penguins. Meet at the exit at 11:45 and head home at noon. The tower observatory is scheduled to reopen in spring 2027. <a href="https://parcolympique.qc.ca/en/facilities/olympic-park-tower/">Tower access</a></p>
+            <div class="card-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=45.494252%2C-73.561702&amp;destination=Stationnement+P6%2C+3000+rue+Viau%2C+Montr%C3%A9al&amp;travelmode=driving">Drive to Olympic Park</a><a href="https://parcolympique.qc.ca/en/plan-your-visit/site-map/">Park map</a><a href="https://calendrier.espacepourlavie.ca/en/opening-hours">Biodôme hours &amp; tickets</a></div>
           </article>
         </section>
         <section class="step" id="highgate" data-scene="return" aria-labelledby="highgate-title">
@@ -266,12 +274,12 @@
         </section>
         <section class="step" id="berlin" data-scene="finish" aria-labelledby="berlin-title">
           <article class="day-card" data-card>
-            <span class="commute-pill">Return drive · about 8 hr 15 min including stops</span>
-            <div class="day-date"><svg class="icon"><use href="#i-route"/></svg>Sunday, Jan 17<small>~8:15 p.m.</small></div>
-            <h2 id="berlin-title">Back to Berlin station</h2>
+            <span class="commute-pill">Return drive · about 8 hr 10 min including stops</span>
+            <div class="day-date"><svg class="icon"><use href="#i-route"/></svg>Sunday, Jan 17<small>~8:10 p.m.</small></div>
+            <h2 id="berlin-title">Back to Berlin, Connecticut</h2>
             <p class="day-intro">Join I-91 near White River Junction and follow the Connecticut River valley home. The arrival estimate includes a meal, fuel and time at the border.</p>
-            <p class="card-foot">Staying for lunch? A 1 p.m. departure puts the group in Berlin around 9:15 p.m. Weather and border queues can shift either arrival.</p>
-            <div class="card-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=45.562707%2C-73.549285&amp;destination=Berlin+Train+Station%2C+Berlin%2C+CT&amp;waypoints=45.015474%2C-73.084850&amp;travelmode=driving">Return driving directions</a><a href="data/route.geojson" download>Download all driving legs</a></div>
+            <p class="card-foot">The map ends on Worthington Ridge in the center of town. Staying for lunch in Montréal? A 1 p.m. departure puts the group in Berlin around 9:10 p.m.</p>
+            <div class="card-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=45.562707%2C-73.549285&amp;destination=Berlin%2C+CT&amp;waypoints=45.015474%2C-73.084850&amp;travelmode=driving">Return driving directions</a><a id="download-route" href="data/route.geojson" download="route.geojson">Download driving route</a></div>
           </article>
         </section>
         <section class="step" id="trip-loop" data-scene="recap" aria-labelledby="trip-loop-title">
@@ -284,31 +292,31 @@
         <table class="drive-table budget-table">
           <thead><tr><th scope="col">Expense</th><th scope="col">Per person</th><th scope="col">Group of eight</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Mansonville chalet</th><td>$36</td><td>$291</td></tr>
+            <tr><th scope="row" id="mountain-name">Le Chamalow Grillé</th><td id="mountain-each">$37.49</td><td id="mountain-all">$299.94</td></tr>
             <tr><th scope="row">Old Montréal</th><td>$150</td><td>$1,200</td></tr>
-            <tr class="lodging-subtotal"><th scope="row">All three nights</th><td>$186</td><td>$1,491</td></tr>
+            <tr class="lodging-subtotal"><th scope="row">All three nights</th><td id="lodging-each">$187.49</td><td id="lodging-all">$1,499.94</td></tr>
             <tr><th scope="row">Owl’s Head day pass</th><td>$77</td><td>$616</td></tr>
             <tr><th scope="row">Casino taxis · round trip</th><td id="taxi-each">$10</td><td id="taxi-all">$80</td></tr>
-            <tr><th scope="row">Biodôme tickets &amp; P6 parking</th><td id="museum-each">$21.89</td><td id="museum-all">$175.13</td></tr>
+            <tr><th scope="row">Biodôme tickets &amp; parking</th><td id="museum-each">$21.89</td><td id="museum-all">$175.13</td></tr>
           </tbody>
         </table>
         <details class="budget-extras" id="budget-extras" hidden>
           <summary>Edit estimates &amp; add other costs</summary>
-          <p>Totals are in USD for eight travelers. The lodging estimate allows $291 for the chalet and $1,200 for the two nights in Montréal. The casino allowance covers two cabs each way at $20 per ride. Any gaming is a personal expense. <a href="https://taxichamplain.qc.ca/rates">Montréal taxi rates</a></p>
+          <p>Totals are in USD for eight travelers. Lodging includes the selected Mansonville stay with taxes and a $1,200 allowance for two nights in Montréal. The casino allowance covers two cabs each way at $20 per ride. Any gaming is a personal expense. <a href="https://taxichamplain.qc.ca/rates">Montréal taxi rates</a></p>
           <p>The Biodôme estimate uses 2026 rates of C$25.50 per adult visitor and C$14.75 for each of two cars. The student rate is C$19 with ID. Enter updated January amounts in CAD. The planning rate is US$0.75 per C$1. Other inputs are in USD. <a href="https://montreal.ca/reglements-municipaux/recherche/697b910e60b48cbd015d9cde">City fee schedule</a> · <a href="https://www.mtl.org/en/what-to-do/activities/biodome-de-montreal">Museum and parking access</a></p>
           <div class="extra-inputs">
             <label>Casino taxis for the group, round trip (USD)<input id="budget-taxis" type="number" inputmode="decimal" min="0" step="0.01" value="80"></label>
             <label>Biodôme ticket per person (CAD)<input id="budget-museum-ticket" type="number" inputmode="decimal" min="0" step="0.01" value="25.50"></label>
-            <label>P6 parking for all cars (CAD)<input id="budget-museum-parking" type="number" inputmode="decimal" min="0" step="0.01" value="29.50"></label>
+            <label>Olympic Park parking for all cars (CAD)<input id="budget-museum-parking" type="number" inputmode="decimal" min="0" step="0.01" value="29.50"></label>
             <label>OASIS and Igloofest tickets per person<input id="budget-tickets" type="number" inputmode="decimal" min="0" step="0.01" placeholder="$0"></label>
             <label>Meals and drinks per person<input id="budget-food" type="number" inputmode="decimal" min="0" step="0.01" placeholder="$0"></label>
             <label>Fuel, tolls, other parking and local fares for the group<input id="budget-driving" type="number" inputmode="decimal" min="0" step="0.01" placeholder="$0"></label>
           </div>
         </details>
         <div class="budget-total" aria-live="polite" aria-atomic="true">
-          <div><h3>Estimated trip total</h3><p id="budget-basis">Includes lodging, ski passes, casino taxis, Biodôme tickets and P6 parking. OASIS, Igloofest, meals and other transportation are extra.</p></div>
-          <p><strong id="budget-each">$295.27</strong> per person</p>
-          <p><strong id="budget-all">$2,362.13</strong> for eight</p>
+          <div><h3>Estimated trip total</h3><p id="budget-basis">Includes lodging, ski passes, casino taxis, Biodôme tickets and Olympic Park parking. OASIS, Igloofest, meals and other transportation are extra.</p></div>
+          <p><strong id="budget-each">$296.38</strong> per person</p>
+          <p><strong id="budget-all">$2,371.07</strong> for eight</p>
         </div>
       </div>
     </section>
@@ -318,17 +326,17 @@
             <p>January 14–17, 2027 · Eastern time</p>
             <div class="calendar-scroll"><div class="calendar">
 <section><h3 class="head">Thu <b>14</b></h3><div class="hours">
-<article class="road"><time>4:30a–7:20a</time> <strong data-label="Berlin to Fairlee">Drive from Berlin to Fairlee</strong></article>
-<article class="meal"><time>7:20a–8:05a</time> <strong>Breakfast &amp; fuel</strong></article>
-<article class="road"><time>8:05a–10:22a</time> <strong>Fairlee to Owl’s Head</strong><small>Includes 30 min for the Highwater crossing</small></article>
-<article class="out"><time>10:30a–12p</time> <strong>Ski Owl’s Head</strong></article>
+<article class="road"><time>4a–6:50a</time> <strong data-label="Berlin to Fairlee">Drive from Berlin station to Fairlee</strong></article>
+<article class="meal"><time>6:50a–7:35a</time> <strong>Breakfast &amp; fuel</strong></article>
+<article class="road"><time>7:35a–9:52a</time> <strong>Fairlee to Owl’s Head</strong><small>Includes 30 minutes for the Highwater crossing. Arrive around 9:52 and get ready for the first run.</small></article>
+<article class="out"><time>10a–12p</time> <strong>Ski Owl’s Head</strong><small>Target first run at 10 a.m. Estimated lift opening is 9 a.m., pending the resort’s January 14 schedule.</small></article>
 <article class="meal"><time>12p–12:30p</time> <strong>Lunch</strong></article>
 <article class="out"><time>12:30p–3:30p</time> <strong>Ski Owl’s Head</strong></article>
-<article class="stay"><time>3:30p–4:30p</time> <strong data-label="Chalet check-in">Pack up · drive to chalet &amp; check in</strong></article>
+<article class="stay"><time>3:30p–4:30p</time> <strong data-label="Mansonville check-in">Pack up, drive to the Mansonville stay and check in</strong></article>
 <article class="meal"><time>6:30p–8p</time> <strong>Dinner near Mansonville</strong></article>
 </div></section>
 <section><h3 class="head">Fri <b>15</b></h3><div class="hours">
-<article class="meal"><time>9a–10a</time> <strong>Chalet breakfast</strong></article>
+<article class="meal"><time>9a–10a</time> <strong>Breakfast in Mansonville</strong></article>
 <article class="road"><time>10a–12p</time> <strong>Drive to Old Montréal</strong></article>
 <article class="meal"><time>12p–1p</time> <strong data-label="Park &amp; lunch">Park near rue Le Moyne &amp; lunch</strong></article>
 <article class="out"><time>1p–2:15p</time> <strong>OASIS immersion</strong></article>
@@ -353,10 +361,10 @@
 </div></section>
 <section><h3 class="head">Sun <b>17</b></h3><div class="hours">
 <article class="meal"><time>8a–8:45a</time> <strong data-label="Breakfast &amp; check-out">Breakfast, check out &amp; load the cars</strong></article>
-<article class="out"><time>8:45a–9:25a</time> <strong>ÉTS campus walk</strong><small>Turn back by 9:10. Meet at the cars on rue Le Moyne by 9:25.</small></article>
-<article class="road"><time>9:25a–10a</time> <strong data-label="Drive to Biodôme">Drive to P6 &amp; walk to the Biodôme</strong><small>Park at 3000 rue Viau and walk about eight minutes to the entrance.</small></article>
-<article class="out"><time>10a–11:45a</time> <strong>Montréal Biodôme</strong><small>Explore the five ecosystems. Meet at the exit at 11:45 and walk back to P6.</small></article>
-<article class="road"><time>12p–8:15p</time> <strong data-label="Biodôme to Berlin">Biodôme to Berlin station</strong><small>Leave P6 at noon via Highgate Springs, I-89 and I-91. Includes border, meal and fuel. Arrive around 8:15 p.m.</small></article>
+<article class="road"><time>8:45a–9:15a</time> <strong data-label="Drive to ÉTS &amp; visit">Drive to ÉTS and visit Pavilion A</strong><small>Park near campus and see the red ÉTS sign at 1100 rue Notre-Dame Ouest.</small></article>
+<article class="road"><time>9:15a–10a</time> <strong data-label="Drive &amp; stadium views">Drive to Olympic Park and see the stadium</strong><small>Drive directly from ÉTS and park near the Biodôme. At 9:45, stop at Place Nadia-Comaneci for the Olympic rings, the velodrome roof and the stadium and tower exteriors.</small></article>
+<article class="out"><time>10a–11:45a</time> <strong>Montréal Biodôme</strong><small>Explore the five ecosystems. Meet at the exit at 11:45, then head back to the cars.</small></article>
+<article class="road"><time>12p–8:10p</time> <strong data-label="Olympic Park to Berlin">Drive home to Berlin, Connecticut</strong><small>Leave Olympic Park at noon via Highgate Springs, I-89 and I-91. Allow time for the border, a meal and fuel. Arrive in town around 8:10 p.m.</small></article>
 </div></section></div></div>
             <details class="calendar-alternatives"><summary>Saturday alternatives &amp; Mirabel motorsports</summary>
                 <ul><li><a href="https://botabota.ca/en/">Bota Bota</a> · Spend the afternoon on the floating spa in the Old Port.</li>

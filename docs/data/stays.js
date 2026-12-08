@@ -627,13 +627,14 @@ window.tripStayGroups = {
   montreal: {checkIn: "2027-01-15", checkOut: "2027-01-17", nights: 2, stays: window.tripStays},
   mountain: {
     checkIn: "2027-01-14", checkOut: "2027-01-15", nights: 1,
-    // One-night USD totals for eight from the trip's December 6 Airbnb snapshot.
+    priceNote: "Airbnb checkout totals for eight adults include fees and taxes in USD. Prices checked December 7, 2026.",
     stays: [
       {
-        id: "51344935", title: "Le Chamalow Grillé", area: "Mansonville", price: 291,
-        xy: [-72.380, 45.057], rating: "4.75", reviews: 51, host: "Gabrielle",
+        id: "51344935", title: "Le Chamalow Grillé – Between Village and Mountain", area: "Mansonville, Québec", price: 299.94,
+        xy: [-72.37975, 45.0566], rating: "4.75", reviews: 51, host: "Gabrielle",
         rooms: "8 guests · 3 bedrooms · 5 beds · 2 baths",
-        description: "Between Mansonville village and Owl’s Head, with mountain views from a private rooftop terrace.",
+        description: "The chalet has a private rooftop terrace and mountain views. Check in after 4 p.m. and check out before noon.",
+        drive: "From the ski base, allow 15 minutes (9.8 km) to the listing area on Chemin de Vale Perkins. The Friday drive from there to rue Le Moyne in Old Montréal is about 1 hour 58 minutes.",
         sleep: [
           ["Main-floor bedroom", "1 queen bed"], ["Basement bedroom 1", "1 queen bed"],
           ["Basement bedroom 2", "2 single beds"], ["Family room", "1 double sofa bed"]
@@ -647,20 +648,23 @@ window.tripStayGroups = {
         ]
       },
       {
-        id: "27361052", title: "Le Champêytr", area: "Sutton", price: 588,
-        xy: [-72.588, 45.105], rating: "4.69", reviews: 16, host: "Maxime",
-        rooms: "12 guests · 3 bedrooms · 4 beds plus 2 sofa beds · 2 baths",
-        description: "Between Sutton village and Mont Sutton, with a fireplace and a shared year-round hot tub. The host collects a separate deposit at check-in.",
+        id: "1083495983838523064", title: "Duo Owl's Head pour 14!", area: "Mansonville, Québec", price: 780.74,
+        xy: [-72.34043, 45.07897], rating: "4.91", reviews: 47, host: "Jean-Sebastien",
+        rooms: "Up to 14 guests · 6 bedrooms · 9 beds listed · 3 baths",
+        description: "Both units of this duplex share an interior entry hall. Each has a full kitchen. The host asks the person booking to have positive reviews from past Airbnb stays. Check in after 4 p.m. and check out before 11 a.m.",
+        drive: "From the ski base, allow 14 minutes (7.8 km) to the listing area on Chemin de la Prairie. The Friday drive from there to rue Le Moyne in Old Montréal is about 2 hours 9 minutes.",
         sleep: [
-          ["Bedroom 1", "2 queen beds"], ["Other two bedrooms", "1 queen and 1 double, in separate rooms"],
-          ["Living room", "2 queen sofa beds"]
+          ["Upstairs bedrooms 1 and 2", "1 queen bed in each room"], ["Upstairs bedroom 3", "Single-over-double bunk bed"],
+          ["Ground-floor bedrooms 4 and 5", "1 queen bed in each room"], ["Basement bedroom 6", "1 queen bed"],
+          ["Basement living room", "1 double sofa bed"]
         ],
-        amenities: ["Kitchen", "Dishwasher", "Wifi", "Free parking", "Fireplace", "Shared hot tub", "Pool table in the shared lounge", "Trail access"],
+        amenities: ["Two full kitchens", "Wifi", "Free parking", "Washer and dryer", "Three living rooms", "Arcade games", "Outdoor fire pits", "Keypad entry"],
         photos: [
-          {file: "assets/stays/champ1.webp", alt: "Living room fireplace"},
-          {file: "assets/stays/champ2.webp", alt: "Dining room"},
-          {file: "assets/stays/champ3.webp", alt: "Chalet bedroom"},
-          {file: "assets/stays/champ4.webp", alt: "Chalet bathroom"}
+          {file: "assets/stays/duo-exterior.webp", alt: "The duplex surrounded by snow and trees"},
+          {file: "assets/stays/duo-kitchen.webp", alt: "Island and seating in the upstairs kitchen"},
+          {file: "assets/stays/duo-dining.webp", alt: "Long dining table and adjoining ground-floor living room"},
+          {file: "assets/stays/duo-bedroom.webp", alt: "Single-over-double bunk bed in the upstairs bedroom"},
+          {file: "assets/stays/duo-arcade.webp", alt: "Two arcade cabinets in the basement"}
         ]
       }
     ]

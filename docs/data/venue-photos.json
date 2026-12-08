@@ -1,4 +1,48 @@
 {
+  "olympic-park-aerial": {
+    "file": "assets/venues/olympic-park-aerial.webp",
+    "caption": "Olympic Stadium and the Biodôme · October 2026",
+    "alt": "Seen from the air, the open stadium bowl lies to the left of the inclined tower. The Biodôme’s ribbed white roof is at lower right.",
+    "title": "Stade olympique Montréal 2026",
+    "author": "Castor766",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Stade_olympique_Montr%C3%A9al_2026.jpg",
+    "changes": "Resized and converted to WebP."
+  },
+  "biodome-exterior": {
+    "file": "assets/venues/biodome-exterior.webp",
+    "caption": "Biodôme · roof of the 1976 Olympic velodrome",
+    "alt": "Seen from the Montréal Tower, rows of arched skylights run the length of the Biodôme’s white shell above its entrance plaza.",
+    "title": "Biodôme @ Observatory of Tour de Montreal @ Olympic Stadium @ Montreal",
+    "author": "Guilhem Vellut",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Biod%C3%B4me_@_Observatory_of_Tour_de_Montreal_@_Olympic_Stadium_@_Montreal_(30314859762).jpg",
+    "changes": "Resized and converted to WebP."
+  },
+  "olympic-stadium-grounds": {
+    "file": "assets/venues/olympic-stadium-grounds.webp",
+    "caption": "Olympic Stadium from the esplanade · 2016",
+    "alt": "Red seats and picnic tables line the esplanade in front of Olympic Stadium, with its white concrete ribs and tower.",
+    "title": "Olympic Stadium @ Montréal",
+    "author": "Guilhem Vellut",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Olympic_Stadium_@_Montr%C3%A9al_(30432011375).jpg",
+    "changes": "Resized and converted to WebP."
+  },
+  "olympic-park-rings": {
+    "file": "assets/venues/olympic-park-rings.webp",
+    "caption": "Olympic rings beside the Biodôme · January 2026",
+    "alt": "Metal Olympic rings stand on a low stone wall at Place Nadia-Comaneci, with snow on the plaza at the foot of the tower.",
+    "title": "Nadia-Comaneci Square",
+    "author": "BrokenSegue",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Nadia-Comaneci_Square.jpg",
+    "changes": "Resized and converted to WebP."
+  },
   "biodome-maple-forest": {
     "file": "assets/venues/biodome-maple-forest.webp",
     "caption": "Biodôme · Laurentian Maple Forest",
@@ -70,6 +114,16 @@
     "author": "Hikki Nagasaki",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Amtrak_train_at_Berlin_station,_May_1980.jpg"
+  },
+  "berlin-town": {
+    "file": "assets/venues/berlin-town.webp",
+    "caption": "Worthington Ridge, Berlin, Connecticut",
+    "alt": "An eagle-topped Civil War monument stands between two flagpoles on Worthington Ridge in Berlin, Connecticut.",
+    "title": "WorthingtonRidgeHistDist1.jpg",
+    "author": "Chrissypan",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:WorthingtonRidgeHistDist1.jpg",
+    "changes": "Resized and converted to WebP."
   },
   "chalet-0": {
     "file": "assets/venues/chalet-0.webp",

@@ -9,7 +9,7 @@
   const radians = Math.PI / 180;
   const tileSize = 512;
   const pathUnits = 2 ** 20;
-  const color = {outbound:"#126581", return:"#90405f", outline:"#fffff7"};
+  const color = {outbound:"#126581", walk:"#176c75", return:"#90405f", outline:"#fffff7"};
   const steps = Array.from(document.querySelectorAll(".step"));
   const stayGroupsByScene = Object.fromEntries(steps.filter(step => step.dataset.stayGroup)
     .map(step => [step.dataset.scene, step.dataset.stayGroup]));
@@ -68,9 +68,10 @@
     const border = info.comparisons;
     const definitions = [
       ["berlin","Berlin, CT",stops.berlin.coordinates,"regional","place","right",true],
+      ["berlinTown","Berlin, Connecticut",stops.berlinTown.coordinates,"local","place","right",true],
       ["city","Old Montréal",stops.montreal.coordinates,"regional","place","left",true],
       ["mountain","Owl’s Head",stops.ski.coordinates,"regional","place","right",true],
-      ["chalet","Mansonville chalet area",stops.chalet.coordinates,"local","place","right",true],
+      ["chalet","Le Chamalow Grillé area",stops.chalet.coordinates,"local","place","right",true],
       ["ski","Owl’s Head ski base",stops.ski.coordinates,"local","place","right",true],
       ["quay","Grand Quay",stops.quay.coordinates,"local","place","left",true],
       ["saintPaul","Rue Saint-Paul",stops.saintPaul.coordinates,"local","place","left",true],
@@ -80,6 +81,8 @@
       ["lights","Rue Saint-Amable",stops.lights.coordinates,"local","place","right",true],
       ["casino","Casino de Montréal",stops.casino.coordinates,"local","place","right",true],
       ["biodome","Montréal Biodôme",stops.biodome.coordinates,"local","place","right",true],
+      ["biodomeParking","P6 visitor parking",stops.biodomeParking.coordinates,"local","parking","right",false],
+      ["etsParking","ÉTS visitor parking",stops.etsParking.coordinates,"local","parking","right",false],
       ["north-border","North Troy / Highwater",border.outbound[0].coordinates,"all","border","right",false],
       ["south-border","Philipsburg / Highgate Springs",border.return[0].coordinates,"all","border","left",false],
       ["lunch","Fairlee · breakfast & fuel",stops.lunch.coordinates,"all","north","right",false],
@@ -92,7 +95,11 @@
     for (const [key, leg] of Object.entries(city)) {
       const [id, label] = sceneInfo[key];
       if (!definitions.some(pin => pin[0] === id)) {
-        definitions.push([id,label,leg.coordinates.at(-1),"local","place","right",true]);
+        const arrival = leg.parts?.at(-1) || leg;
+        definitions.push([id,label,arrival.coordinates.at(-1),"local","place","right",true]);
+      }
+      for (const landmark of leg.landmarks || []) {
+        definitions.push([landmark.id,landmark.label,landmark.coordinates,"local","place","left",true]);
       }
     }
     return definitions.map(([id, text, location, level, type, preferred, primary]) => {
@@ -114,17 +121,31 @@
   }
 
   function placePins(pins, camera, dims) {
-    const occupied = [];
+    const onScreen = pin => ({
+      x:(pin.pos.x-camera.x)*camera.world+dims.cx,
+      y:(pin.pos.y-camera.y)*camera.world+dims.cy
+    });
+    // Keep labels clear of the other dots in a group of nearby sights.
+    const occupied = camera.pins.length > 1 ? pins.filter(p => camera.pins.includes(p.id)).map(pin => {
+      const {x,y} = onScreen(pin);
+      return {l:x-4,r:x+4,t:y-4,b:y+4};
+    }) : [];
     const regional = camera.zoom < 8.9;
-    for (const pin of [pins.find(p => p.id === camera.anchor), ...pins.filter(p => p.id !== camera.anchor)]) {
-      const x = (pin.pos.x - camera.x) * camera.world + dims.cx;
-      const y = (pin.pos.y - camera.y) * camera.world + dims.cy;
+    const citywide = camera.id === "loft" && camera.cityScope === "all";
+    const priority = citywide ? citywideLabels : [camera.anchor];
+    const ordered = [...priority.map(id => pins.find(p => p.id === id)), ...pins.filter(p => !priority.includes(p.id))];
+    for (const pin of ordered) {
+      const {x,y} = onScreen(pin);
       const visible = camera.pins.includes(pin.id) && x > dims.left + 5 && x < dims.width - 5 && y > 5 && y < dims.height - 42 &&
-        (pin.id === camera.anchor || pin.level === "all" || pin.level === (regional ? "regional" : "local"));
+        (camera.cityScope || pin.id === camera.anchor || pin.level === "all" || pin.level === (regional ? "regional" : "local"));
       pin.node.hidden = !visible;
-      pin.node.classList.toggle("selected-pin",pin.id === camera.anchor);
+      pin.node.classList.toggle("selected-pin",pin.id === camera.anchor && camera.id !== "loft");
       if (!visible) continue;
       pin.node.style.transform = "translate(" + x + "px," + y + "px)";
+      if (citywide && !priority.slice(0,compact.matches ? 10 : priority.length).includes(pin.id)) {
+        pin.label.hidden = pin.leader.hidden = true;
+        continue;
+      }
       const w = pin.width, h = pin.height;
       const right = 13, left = -w - right;
       const first = pin.preferred === "left" ? left : right;
@@ -133,6 +154,9 @@
         [first,-h/2], [first,-h-8], [first,9], [second,-h/2], [second,9], [second,-h-8],
         [first,20], [first,-h-22], [-w/2,-h-13], [-w/2,14], [second,26], [second,-h-28]
       ];
+      if (camera.id === "loft") {
+        for (const offset of [38,62,86]) placements.push([first,offset],[second,offset],[first,-h-offset],[second,-h-offset]);
+      }
       const selected = placements.find(([dx,dy]) => {
         const l = x+dx, t = y+dy, r = l+w, b = t+h;
         return l > dims.left + 3 && r < dims.width - 4 && t > 4 && b < dims.height - 44 &&
@@ -154,8 +178,9 @@
     const width = stage.clientWidth, height = stage.clientHeight;
     const rightEdge = document.querySelector(".cover").getBoundingClientRect().right;
     const left = compact.matches ? 0 : rightEdge + 18;
-    const top = compact.matches ? 30 : Math.min(100, height*.115);
-    const bottom = compact.matches ? 63 : Math.min(112,height*.14);
+    const shortMap = compact.matches && height < 220;
+    const top = compact.matches ? (shortMap ? 10 : 30) : Math.min(100,height*.115);
+    const bottom = compact.matches ? (shortMap ? 46 : 63) : Math.min(112,height*.14);
     const side = compact.matches ? 26 : Math.max(35,(width-left)*.08);
     return {width, height, left, top, bottom, side,
       cx:(left+width)/2, cy:(top+height-bottom)/2, ratio:Math.min(devicePixelRatio || 1, 2)};
@@ -186,23 +211,23 @@
       chalet:roads["to-chalet"], loft:roads["to-montreal"], return:border, finish:home})) {
       legs[name] = {coordinates, mode:"car"};
     }
-    const museumWalk = city.biodome.coordinates;
-    legs.biodome = {mode:"car", parts:[
-      {mode:"car", coordinates:roads["to-biodome"]}, {mode:"walk", coordinates:museumWalk}
-    ]};
-    legs.return.parts = [
-      {mode:"walk", coordinates:museumWalk.slice().reverse()}, {mode:"car", coordinates:border}
-    ];
-    for (const leg of Object.values(legs)) {
+    function walkBackToParking(stop) {
+      return {mode:"walk", coordinates:city[stop].parts.at(-1).coordinates.slice().reverse()};
+    }
+    legs.biodome = {...city.biodome, parts:[walkBackToParking("ets"), ...city.biodome.parts]};
+    legs.return.parts = [walkBackToParking("biodome"), {mode:"car", coordinates:border}];
+    for (const [key, leg] of Object.entries(legs)) {
       let total = 0;
-      const pieces = leg.parts || [leg];
-      leg.points = pieces.flatMap(part => part.coordinates.map(coord => ({...mercator(coord),mode:part.mode}))).filter((p,i,points) =>
+      const parts = (leg.parts || [leg]).map(part => ({
+        mode:part.mode, points:(part.road ? roads[part.road] : part.coordinates).map(coordinate => ({...mercator(coordinate), mode:part.mode}))
+      }));
+      const points = parts.flatMap(part => part.points).filter((p,i,points) =>
         !i || p.x !== points[i-1].x || p.y !== points[i-1].y);
-      leg.points.forEach((p,i,points) => {
+      points.forEach((p,i) => {
         if (i) total += Math.hypot(p.x-points[i-1].x, p.y-points[i-1].y);
         p.distance = total;
       });
-      leg.length = total;
+      legs[key] = {mode:leg.mode, parts, points, length:total};
     }
     return legs;
   }
@@ -223,7 +248,7 @@
   const sceneInfo = {
     overview:["berlin","Full trip",null], start:["berlin","Berlin station","berlin-station",12],
     lunch:["lunch","Fairlee · breakfast and fuel",null,12], ski:["ski","Owl’s Head","owls-head-winter",14],
-    chalet:["chalet","Mansonville chalet area",null,12], loft:["loft","Old Montréal · rue Le Moyne",null,15],
+    chalet:["chalet","Lodging near Owl’s Head",null,12], loft:["loft","Montréal sightseeing",null,15],
     saintPaul:["saintPaul","Rue Saint-Paul","saint-paul",16], square:["square","Place Jacques-Cartier",null,16],
     market:["market","Marché Bonsecours","bonsecours-market",16], festival:["port","Igloofest · Jacques-Cartier Pier","festival-loop",16],
     crew:["crew","Crew Collective & Café","crew-cafe",16], basilica:["basilica","Place d’Armes","place-armes",16],
@@ -233,20 +258,27 @@
     transfer:["transfer","Beaver Lake drop-off",null,15],
     lights:["lights","Old Montréal winter lights",null,16], dinner:["loft","Dinner near rue Le Moyne",null,15],
     casino:["casino","Casino de Montréal",null,15],
-    biodome:["biodome","Montréal Biodôme",null,15],
-    ets:["ets","ÉTS campus",null,16],
-    cars:["loft","Back to the cars",null,16],
+    biodome:["biodome","Biodôme & Olympic Park",null,15],
+    ets:["ets","ÉTS · Pavilion A",null,16],
     "friday-stays":["loft","Montréal lodging options",null,12], "saturday-stays":["loft","Montréal lodging options",null,12],
     quay:["quay","Grand Quay","grand-quay",15], return:["south-border","Highgate Springs","highgate",10],
-    finish:["berlin","Berlin station","berlin-station",12], recap:["berlin","The complete trip",null]
+    finish:["berlinTown","Berlin, Connecticut","berlin-town",12], recap:["berlin","The complete trip",null]
   };
+
+  const cityDays = {
+    friday:["oasis","quay","saintPaul","square","market","festival","friday-stays"],
+    saturday:["crew","oratory","transfer","lake","lookout","lights","dinner","casino","saturday-stays"],
+    sunday:["ets","biodome"]
+  };
+  // At island scale the Old Montréal stops share a few pixels on a phone.
+  // Keep their dots in place; the day views have room for the individual names.
+  const citywideLabels = ["oratory","biodome","casino","lookout","ets","port","lake","oasis","stadium","quay",
+    "crew","lights","market","square","saintPaul","tower","loft"];
+  const dayForScene = Object.fromEntries(Object.entries(cityDays).flatMap(([day, scenes]) => scenes.map(scene => [scene,day])));
+  const cityCaptions = {all:"Montréal sightseeing",friday:"Friday · Old Montréal",saturday:"Saturday in Montréal",sunday:"Sunday · ÉTS & Olympic Park"};
 
   const galleries = {
   "start": [
-    "berlin-station",
-    "berlin-5"
-  ],
-  "finish": [
     "berlin-station",
     "berlin-5"
   ],
@@ -257,10 +289,6 @@
   "ski": [
     "owls-head-winter",
     "owls-head-slopes"
-  ],
-  "loft": [
-    "saint-paul",
-    "grand-quay"
   ],
   "quay": [
     "grand-quay-promenade",
@@ -313,6 +341,10 @@
     "ets-student-house"
   ],
   "biodome": [
+    "olympic-park-aerial",
+    "biodome-exterior",
+    "olympic-stadium-grounds",
+    "olympic-park-rings",
     "biodome-maple-forest",
     "biodome-penguins"
   ],
@@ -330,25 +362,65 @@
     return {anchor:"stay-" + stay.id, label:stay.area, photoTitle:stay.title, photos:lead.concat(photos)};
   }
 
-  function fitPins(pins, dims, maxZoom) {
-    const xs = pins.map(pin => pin.pos.x), ys = pins.map(pin => pin.pos.y);
-    const bounds = {left:Math.min(...xs),right:Math.max(...xs),top:Math.min(...ys),bottom:Math.max(...ys)};
-    return {...fit(bounds,dims,maxZoom),pins:pins.map(pin => pin.id)};
+  function boundsOf(points) {
+    const bounds = {left:Infinity,right:-Infinity,top:Infinity,bottom:-Infinity};
+    for (const {x,y} of points) {
+      bounds.left = Math.min(bounds.left,x);
+      bounds.right = Math.max(bounds.right,x);
+      bounds.top = Math.min(bounds.top,y);
+      bounds.bottom = Math.max(bounds.bottom,y);
+    }
+    return bounds;
   }
 
-  function stopViews(bounds, dims, pins, selectedLodging) {
+  function sightseeingMaps(legs, pins, city) {
+    const extra = {friday:[], saturday:["square"], sunday:["etsParking","biodomeParking",...city.biodome.landmarks.map(p => p.id)]};
+    function group(ids, parts) {
+      const pinIds = [...new Set(ids)];
+      const points = pins.filter(p => pinIds.includes(p.id)).map(p => p.pos);
+      const paths = {};
+      for (const part of parts) {
+        const path = paths[part.mode] ||= new Path2D();
+        part.points.forEach((point, index) => {
+          points.push(point);
+          const x = (point.x-origin.x)*pathUnits, y = (point.y-origin.y)*pathUnits;
+          if (index === 0) path.moveTo(x,y); else path.lineTo(x,y);
+        });
+      }
+      return {pins:pinIds, bounds:boundsOf(points), paths};
+    }
+    const maps = {};
+    for (const scope of ["all", ...Object.keys(cityDays)]) {
+      const days = scope === "all" ? Object.keys(cityDays) : [scope];
+      const scenes = days.flatMap(day => cityDays[day]);
+      const ids = ["loft", ...scenes.map(key => sceneInfo[key][0]), ...days.flatMap(day => extra[day])];
+      maps[scope] = group(ids, scenes.flatMap(key => legs[key].parts));
+    }
+    // Sunday stop photos accompany the visit at each parking area.
+    maps.ets = group(["ets","etsParking"], [legs.ets.parts.at(-1)]);
+    maps.biodome = group(["biodome","biodomeParking",...city.biodome.landmarks.map(p => p.id)], [legs.biodome.parts.at(-1)]);
+    return maps;
+  }
+
+  function stopViews(bounds, dims, pins, selectedLodging, cityMaps, scope) {
     const region = fit(bounds,dims);
     const regionalPins = ["berlin","city","mountain","north-border","south-border","i91","i89","lunch"];
     return Object.fromEntries(Object.entries(sceneInfo).map(([key,[anchor,label,photo,zoom]]) => {
       const pin = pins.find(p => p.id === anchor);
       const stayGroup = stayGroupsByScene[key];
+      if (key === "loft") {
+        const group = cityMaps[scope];
+        return [key,{...fit(group.bounds,dims,16),id:key,anchor,pins:group.pins,cityScope:scope,label:cityCaptions[scope],photos:[]}];
+      }
+      const cityScope = dayForScene[key];
       if (stayGroup) {
         const lodging = window.tripStayGroups[stayGroup].stays.map(stay => pins.find(p => p.id === "stay-" + stay.id));
-        return [key,{...fitPins(lodging,dims,12.5),id:key,stayGroup,...selectedLodging[stayGroup]}];
+        return [key,{...fit(boundsOf(lodging.map(p => p.pos)),dims,12.5),pins:lodging.map(p => p.id),id:key,stayGroup,cityScope,...selectedLodging[stayGroup]}];
       }
-      const camera = zoom ? {...pin.pos, zoom} : region;
-      return [key,{...camera,id:key,anchor,label,photos:galleries[key] || (photo ? [photo] : []),
-        pins:zoom ? [anchor] : regionalPins}];
+      const site = cityMaps[key];
+      const camera = site ? fit(site.bounds,dims,zoom) : zoom ? {...pin.pos, zoom} : region;
+      return [key,{...camera,id:key,anchor,label,cityScope,photos:galleries[key] || (photo ? [photo] : []),
+        pins:site ? site.pins : zoom ? [anchor] : regionalPins}];
     }));
   }
 
@@ -360,7 +432,8 @@
         const box = step.getBoundingClientRect();
         const key = step.dataset.scene || "overview";
         // The lodging gallery stays put while the reader moves through the choices and details.
-        const hold = step.dataset.stayGroup ? box.height / 2 : 0;
+        const readingHeight = compact.matches ? innerHeight-dims.height : innerHeight;
+        const hold = step.dataset.stayGroup ? box.height/2 : key === "loft" ? Math.max(box.height*.2,(box.height-readingHeight)/2+32) : 0;
         return {key, at:scrollY+box.top+box.height/2-focus, hold};
       });
       anchors[0].at = 0;
@@ -538,9 +611,35 @@
     };
   }
 
-  function showRoadLayers(map, returning) {
+  function showRoadLayers(map, cam) {
+    const returning = ["return","finish"].includes(cam.id);
+    const visible = cam.cityScope ? "none" : "visible";
+    map.setLayoutProperty("trip-road-casing", "visibility", visible);
+    map.setLayoutProperty("trip-return", "visibility", visible);
     map.setFilter("trip-road-casing", returning ? ["==",["get","id"],"return"] : null);
-    map.setLayoutProperty("trip-outbound", "visibility", returning ? "none" : "visible");
+    map.setLayoutProperty("trip-outbound", "visibility", returning ? "none" : visible);
+  }
+
+  function drawCityRoutes(ink, cam, dims, paths) {
+    const unit = cam.world/pathUnits;
+    ink.save();
+    ink.translate((origin.x-cam.x)*cam.world+dims.cx,(origin.y-cam.y)*cam.world+dims.cy);
+    ink.scale(unit,unit);
+    ink.lineJoin = ink.lineCap = "round";
+    // The same canvas sits above the live basemap and the offline atlas.
+    for (const mode of ["car","walk"]) {
+      const path = paths[mode];
+      if (!path) continue;
+      ink.setLineDash([]);
+      ink.strokeStyle = color.outline;
+      ink.lineWidth = (mode === "walk" ? 5.8 : 5.2)/unit;
+      ink.stroke(path);
+      ink.strokeStyle = mode === "walk" ? color.walk : color.outbound;
+      ink.lineWidth = (mode === "walk" ? 3.4 : 3)/unit;
+      if (mode === "walk") ink.setLineDash([1/unit,5.3/unit]);
+      ink.stroke(path);
+    }
+    ink.restore();
   }
 
   function visibleAtlasTiles(atlas, cam, dims) {
@@ -652,6 +751,7 @@
     if (!images.some(({x,y,w,h})=>x<=0 && y<=0 && x+w>=dims.width && y+h>=dims.height)) drawLocalGeography(cam,dims);
     images.sort((a,b)=>b.pixelScale-a.pixelScale);
     for (const {image,x,y,w,h} of images) ctx.drawImage(image,x,y,w,h);
+    if (cam.cityScope) return;
     const magnification = cam.world/pathUnits;
     ctx.translate((origin.x-cam.x)*cam.world+dims.cx,(origin.y-cam.y)*cam.world+dims.cy);
     ctx.scale(magnification,magnification);
@@ -673,10 +773,12 @@
   async function start() {
     const [info, collection, atlas, city, credits] = window.tripMapData;
 
-    const {bounds,paths} = prepareRoute(collection);
-    const legs = journeyLegs(collection,info,city);
+    let roadTrip = collection;
+    let {bounds,paths} = prepareRoute(roadTrip);
+    let legs = journeyLegs(roadTrip,info,city);
     const pins = createPins(info,city);
-    const walkStops = steps.map(step => step.dataset.scene).filter(key => legs[key]?.mode === "walk");
+    const cityMaps = sightseeingMaps(legs,pins,city);
+    let scope = "all";
     const overlay = document.createElement("canvas");
     overlay.className = "journey-overlay";
     overlay.setAttribute("aria-hidden","true");
@@ -692,10 +794,16 @@
       image.onload = () => schedule(true);
       return {...plate,image,pos:mercator(plate.center)};
     });
-    const points = ["lunch","ski","chalet"].map(id => info.stops[id].coordinates.slice().reverse().join(","));
-    const directions = new URL("https://www.google.com/maps/dir/");
-    directions.search = new URLSearchParams({api:"1", travelmode:"driving",waypoints:points.join("|"),destination:info.stops.montreal.coordinates.slice().reverse().join(",")});
-    $("device-directions").href = directions.href;
+    function setDirections(lodging) {
+      const directions = new URL("https://www.google.com/maps/dir/");
+      const latLng = ([lng,lat]) => [lat,lng].join(",");
+      const {berlin,lunch,ski,montreal} = info.stops;
+      directions.search = new URLSearchParams({api:"1", travelmode:"driving", origin:latLng(berlin.coordinates),
+        waypoints:[lunch.coordinates,ski.coordinates,lodging].map(latLng).join("|"), destination:latLng(montreal.coordinates)});
+      $("device-directions").href = directions.href;
+    }
+    setDirections(info.stops.chalet.coordinates);
+    let downloadUrl;
     let map, vectorReady = false;
     const loadedVectorTiles = new Set();
     let dims, views, lastView, lastFrame;
@@ -708,7 +816,7 @@
     function measure() {
       dims = getDimensions();
       lastView = null;
-      views = stopViews(bounds,dims,pins,selectedLodging);
+      views = stopViews(bounds,dims,pins,selectedLodging,cityMaps,scope);
       itinerary.measure(dims);
       overlay.width = Math.round(dims.width*dims.ratio);
       overlay.height = Math.round(dims.height*dims.ratio);
@@ -787,30 +895,14 @@
       if (ink) {
         ink.setTransform(dims.ratio,0,0,dims.ratio,0,0);
         ink.clearRect(0,0,dims.width,dims.height);
-        // Keep the connected walking itinerary visible while exploring city stops.
-        if (cam.zoom >= 13 && (city[from] || city[to])) {
-          ink.beginPath();
-          for (const key of walkStops) {
-            legs[key].points.forEach((point,index) => {
-              const x = dims.cx + (point.x-cam.x)*cam.world;
-              const y = dims.cy + (point.y-cam.y)*cam.world;
-              if (index) ink.lineTo(x,y); else ink.moveTo(x,y);
-            });
-          }
-          ink.lineCap = "round";
-          ink.setLineDash([2,5]);
-          ink.lineWidth = 2;
-          ink.strokeStyle = "#427879";
-          ink.stroke();
-          ink.setLineDash([]);
-        }
-        if (vehicle && leg.mode === "car" && moving) {
+        if (cam.cityScope) drawCityRoutes(ink,cam,dims,cityMaps[cam.cityScope].paths);
+        if (vehicle?.mode === "car" && moving) {
           // Keep a visible trail through turns even where the return road overlaps I-91.
           ink.beginPath();
           const trailLength = Math.min(dims.width-dims.left,dims.height)*.42;
           const end = leg.points[vehicle.index];
           let first = vehicle.index-1;
-          while (first > 0 && (end.distance-leg.points[first].distance)*cam.world < trailLength) first--;
+          while (first > 0 && leg.points[first].mode === "car" && (end.distance-leg.points[first].distance)*cam.world < trailLength) first--;
           for (let i = first; i < vehicle.index; i++) {
             const p = leg.points[i];
             const x = dims.cx+(p.x-cam.x)*cam.world, y = dims.cy+(p.y-cam.y)*cam.world;
@@ -821,19 +913,6 @@
           ink.lineCap = ink.lineJoin = "round";
           ink.strokeStyle = "#e99546";
           ink.lineWidth = 3;
-          ink.stroke();
-        } else if (leg && leg.mode !== "car" && t > 0) {
-          ink.beginPath();
-          leg.points.forEach((p,i) => {
-            const x = dims.cx+(p.x-cam.x)*cam.world, y = dims.cy+(p.y-cam.y)*cam.world;
-            if (i) ink.lineTo(x,y); else ink.moveTo(x,y);
-          });
-          ink.lineCap = ink.lineJoin = "round";
-          ink.setLineDash([]);
-          ink.strokeStyle = "#fffaf0"; ink.lineWidth = 6; ink.stroke();
-          ink.strokeStyle = leg.mode === "metro" ? "#d07116" : "#176c75";
-          ink.lineWidth = 3;
-          if (leg.mode === "walk") ink.setLineDash([2,5]);
           ink.stroke();
         }
       }
@@ -846,7 +925,7 @@
       }
       $("map-caption").textContent = cam.label;
       if (cam.id !== previous?.id) {
-        if (map?.getLayer("trip-return")) showRoadLayers(map,["return","finish"].includes(cam.id));
+        if (map?.getLayer("trip-return")) showRoadLayers(map,cam);
       }
       stage.dataset.zoom = cam.zoom.toFixed(3);
       if (map && !same) {
@@ -877,6 +956,18 @@
       vectorReady = ready;
       stage.classList.toggle("vector-ready",ready);
     }
+    const cityPicker = document.querySelector(".city-map-views");
+    for (const button of cityPicker.querySelectorAll("[data-city-view]")) {
+      button.addEventListener("click", () => {
+        scope = button.dataset.cityView;
+        for (const choice of cityPicker.querySelectorAll("[data-city-view]")) {
+          choice.setAttribute("aria-pressed",String(choice === button));
+        }
+        views = stopViews(bounds,dims,pins,selectedLodging,cityMaps,scope);
+        schedule(true);
+      });
+    }
+    cityPicker.hidden = false;
     measure();
     render();
     window.addEventListener("scroll", () => schedule(), {passive:true});
@@ -884,7 +975,28 @@
     document.addEventListener("staychange", event => {
       const {group, stay} = event.detail;
       selectedLodging[group] = lodgingView(stay);
-      views = stopViews(bounds,dims,pins,selectedLodging);
+      if (group === "mountain") {
+        const alternate = info.mountain_routes[stay.id];
+        roadTrip = collection;
+        if (alternate) {
+          const replacements = {"to-chalet":"toLodging","to-montreal":"toMontreal"};
+          const description = "Berlin station to Owl’s Head and Old Montréal via the selected Mansonville stay ("+stay.title+"). Sunday drives connect ÉTS, Olympic Park and Berlin town center.";
+          roadTrip = {...collection, description, features:collection.features.map(feature => {
+            const key = replacements[feature.properties.id];
+            return key ? {...feature,properties:alternate[key+"Properties"],geometry:{type:"LineString",coordinates:alternate[key]}} : feature;
+          })};
+        }
+        ({bounds,paths} = prepareRoute(roadTrip));
+        legs = journeyLegs(roadTrip,info,city);
+        map?.getSource("planned-road-trip")?.setData(roadTrip);
+        setDirections(alternate?.roadPoint || info.stops.chalet.coordinates);
+        if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+        downloadUrl = alternate && URL.createObjectURL(new Blob([JSON.stringify(roadTrip)],{type:"application/geo+json"}));
+        const download = $("download-route");
+        download.href = downloadUrl || "data/route.geojson";
+        download.download = alternate ? "route-duo-owls-head.geojson" : "route.geojson";
+      }
+      views = stopViews(bounds,dims,pins,selectedLodging,cityMaps,scope);
       schedule(true);
     });
     document.addEventListener("stayphotos", event => {
@@ -906,8 +1018,8 @@
           interactive:false,attributionControl:false,maplibreLogo:false,renderWorldCopies:false,
           pixelRatio:dims.ratio,maxCanvasSize:[8192,8192],fadeDuration:0,refreshExpiredTiles:false,canvasContextAttributes:{antialias:true}});
         map.on("style.load", () => {
-          if (!map.getLayer("trip-return")) addRouteLayers(map,collection);
-          showRoadLayers(map,["return","finish"].includes(lastView.id));
+          if (!map.getLayer("trip-return")) addRouteLayers(map,roadTrip);
+          showRoadLayers(map,lastView);
         });
         map.on("sourcedata", ({sourceId,coord,tile}) => {
           if (sourceId === "openmaptiles" && coord && tile?.state === "loaded") loadedVectorTiles.add(coord.canonical.key);
