@@ -117,21 +117,49 @@
     "source": "https://commons.wikimedia.org/wiki/File:Visitors_on_the_snowy_Kondiaronk_Belvedere,_Montreal,_black_and_white.jpg",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
-  "ets-0": {
-    "file": "assets/venues/ets-0.webp",
-    "alt": "École de technologie supérieure, Montréal, Canada (Unsplash)",
-    "author": "Stephen Di Donato sdidonato",
+  "ets-pavilion-a": {
+    "file": "assets/venues/ets-pavilion-a.webp",
+    "caption": "ÉTS · Pavilion A",
+    "alt": "The red ÉTS sign tops Pavilion A’s rounded entrance at rue Notre-Dame Ouest and rue Peel.",
+    "mapPin": "ets",
+    "author": "Daderot",
     "license": "CC0",
-    "source": "https://commons.wikimedia.org/wiki/File:%C3%89cole_de_technologie_sup%C3%A9rieure,_Montr%C3%A9al,_Canada_(Unsplash).jpg",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "source": "https://commons.wikimedia.org/wiki/File:%C3%89cole_de_technologie_sup%C3%A9rieure_-_Montreal,_Canada_-_DSC07688.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "Resized and converted to WebP."
   },
-  "ets-2": {
-    "file": "assets/venues/ets-2.webp",
-    "alt": "Rue Peel, Montréal, Québec (29774352760)",
-    "author": "Ken Lund from Reno, Nevada, USA",
-    "license": "CC BY-SA 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Rue_Peel,_Montr%C3%A9al,_Qu%C3%A9bec_(29774352760).jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  "ets-student-house": {
+    "file": "assets/venues/ets-student-house.webp",
+    "caption": "ÉTS · Maison des étudiants",
+    "alt": "A cyclist passes the glass façade of the ÉTS Maison des étudiants at rue Notre-Dame Ouest and rue Murray.",
+    "mapPin": "ets",
+    "author": "Jeangagnon",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Maison_des_etudiants_ETS_-_03.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized and converted to WebP."
+  },
+  "grand-quay-promenade": {
+    "file": "assets/venues/grand-quay-promenade.webp",
+    "caption": "Grand Quay · Promenade d’Iberville",
+    "alt": "A long wooden bench lines Grand Quay’s rooftop boardwalk, with the downtown Montréal skyline ahead.",
+    "mapPin": "quay",
+    "author": "Anne-Marie Dufour, Parcours riverain – Ville de Montréal",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vue_sur_le_centre-ville_depuis_le_Grand_Quai_(Ville-Marie)_(43589902092).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "changes": "Resized and converted to WebP."
+  },
+  "grand-quay-tower": {
+    "file": "assets/venues/grand-quay-tower.webp",
+    "caption": "Grand Quay · Port Tower",
+    "alt": "Seen from the river, the glass Port of Montréal Tower stands beside the lawn of Commencement Square at the end of Grand Quay.",
+    "mapPin": "quay",
+    "author": "Antony-22",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Montreal_from_the_water_2023e.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Resized and converted to WebP."
   },
   "return-0": {
     "file": "assets/venues/return-0.webp",

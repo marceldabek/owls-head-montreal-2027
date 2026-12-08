@@ -286,8 +286,10 @@
     "lookout-2"
   ],
   "ets": [
-    "ets-0",
-    "ets-2"
+    "ets-pavilion-a",
+    "grand-quay-promenade",
+    "ets-student-house",
+    "grand-quay-tower"
   ],
   "return": [
     "highgate",
@@ -306,6 +308,12 @@
     return {anchor:"stay-" + stay.id, label:stay.area, photoTitle:stay.title, photos:lead.concat(photos)};
   }
 
+  function fitPins(pins, dims, maxZoom) {
+    const xs = pins.map(pin => pin.pos.x), ys = pins.map(pin => pin.pos.y);
+    const bounds = {left:Math.min(...xs),right:Math.max(...xs),top:Math.min(...ys),bottom:Math.max(...ys)};
+    return {...fit(bounds,dims,maxZoom),pins:pins.map(pin => pin.id)};
+  }
+
   function stopViews(bounds, dims, pins, selectedLodging) {
     const region = fit(bounds,dims);
     const regionalPins = ["berlin","city","mountain","north-border","south-border","i91","i89","lunch"];
@@ -313,9 +321,12 @@
       const pin = pins.find(p => p.id === anchor);
       if (key.endsWith("-stays")) {
         const lodging = pins.filter(p => p.id.startsWith("stay-"));
-        const xs = lodging.map(p => p.pos.x), ys = lodging.map(p => p.pos.y);
-        const bounds = {left:Math.min(...xs),right:Math.max(...xs),top:Math.min(...ys),bottom:Math.max(...ys)};
-        return [key,{...fit(bounds,dims,12.5),id:key,...selectedLodging,pins:lodging.map(p=>p.id)}];
+        return [key,{...fitPins(lodging,dims,12.5),id:key,...selectedLodging}];
+      }
+      if (key === "ets") {
+        const photoPins = {ets:pin, quay:pins.find(p => p.id === "quay")};
+        return [key,{...fitPins(Object.values(photoPins),dims,zoom),id:key,anchor,
+          label:"ÉTS or Grand Quay",photos:galleries[key],photoPins}];
       }
       const camera = zoom ? {...pin.pos, zoom} : region;
       return [key,{...camera,id:key,anchor,label,photos:galleries[key] || (photo ? [photo] : []),
@@ -403,7 +414,7 @@
     });
     function paint() {
       if (!position) return;
-      const {px,py,dims} = position, w = box.offsetWidth, h = box.offsetHeight;
+      const {px,py,pinX,pinY,dims} = position, w = box.offsetWidth, h = box.offsetHeight;
       const minX = dims.left+8, maxX = dims.width-w-8;
       const maxY = dims.height-h-(compact.matches ? 54 : 46);
       // For a group of apartments, put the photo toward the outer edge to leave the other prices visible.
@@ -423,8 +434,8 @@
       const x = clamp(clamp(baseX,minX,maxX)+offset[0],minX,maxX);
       const y = clamp(clamp(baseY,8,maxY)+offset[1],8,maxY);
       box.style.transform = "translate("+x+"px,"+y+"px)";
-      line.setAttribute("x1",px); line.setAttribute("y1",py);
-      line.setAttribute("x2",clamp(px,x+2,x+w-2)); line.setAttribute("y2",clamp(py,y+2,y+h-2));
+      line.setAttribute("x1",pinX); line.setAttribute("y1",pinY);
+      line.setAttribute("x2",clamp(pinX,x+2,x+w-2)); line.setAttribute("y2",clamp(pinY,y+2,y+h-2));
       return [x-clamp(baseX,minX,maxX),y-clamp(baseY,8,maxY)];
     }
     function move(dx,dy) {
@@ -468,43 +479,47 @@
       currentCam=cam; currentDims=dims; currentAnchor=anchor;
       const galleryKey = cam.id.endsWith("-stays") ? cam.anchor : cam.id;
       if (key !== galleryKey) slide=0;
+      let photo = cam.photos[slide];
+      if (photo === "festival-loop" && reduced.matches) photo = "igloofest-montreal";
+      const source = typeof photo === "string" ? credits[photo] : photo;
       if (key !== galleryKey || images.dataset.slide !== String(slide) || images.dataset.reduced !== String(reduced.matches)) {
         images.dataset.slide=String(slide);
         for (const container of [box,viewer]) container.querySelectorAll(".gallery-arrow").forEach(button => button.hidden = cam.photos.length < 2);
         key=galleryKey;
         images.dataset.reduced = String(reduced.matches);
-        const title=(cam.photoTitle || cam.label) + (cam.photos.length > 1 ? " · "+(slide+1)+" / "+cam.photos.length : "");
+        const title=(source?.caption || cam.photoTitle || cam.label) + (cam.photos.length > 1 ? " · "+(slide+1)+" / "+cam.photos.length : "");
         caption.textContent=title;
         box.querySelector(".photo-open").setAttribute("aria-label","Enlarge photo · "+title);
-        images.replaceChildren(...[cam.photos[slide]].map(photo => {
-          if (photo === "festival-loop" && !reduced.matches) {
-            const video = document.createElement("video");
-            video.muted = video.defaultMuted = video.loop = video.autoplay = video.playsInline = true;
-            video.disablePictureInPicture = true;
-            video.controls = false;
-            video.addEventListener("error", () => {
-              const fallback = new Image();
-              fallback.src = video.poster;
-              fallback.alt = title;
-              video.replaceWith(fallback);
-            }, {once:true});
-            video.poster = "assets/igloofest-montreal.webp";
-            video.src = "https://customer-pgde60wufrmuwi28.cloudflarestream.com/81c189b3252734d22acfe86073f2d831/downloads/default.mp4";
-            video.setAttribute("aria-label",title);
-            return video;
-          }
-          if (photo === "festival-loop") photo = "igloofest-montreal";
+        if (photo === "festival-loop") {
+          const video = document.createElement("video");
+          video.muted = video.defaultMuted = video.loop = video.autoplay = video.playsInline = true;
+          video.disablePictureInPicture = true;
+          video.controls = false;
+          video.addEventListener("error", () => {
+            const fallback = new Image();
+            fallback.src = video.poster;
+            fallback.alt = title;
+            video.replaceWith(fallback);
+          }, {once:true});
+          video.poster = "assets/igloofest-montreal.webp";
+          video.src = "https://customer-pgde60wufrmuwi28.cloudflarestream.com/81c189b3252734d22acfe86073f2d831/downloads/default.mp4";
+          video.setAttribute("aria-label",title);
+          images.replaceChildren(video);
+        } else {
           const img = new Image();
-          const source = typeof photo === "string" ? credits[photo] : photo;
           img.src = source?.file || "assets/"+photo+".webp";
           img.alt = source?.alt || photoCaptions[photo] || title;
           img.draggable = false;
-          return img;
-        }));
+          images.replaceChildren(img);
+        }
       }
       const clip = images.querySelector("video");
       if (clip?.paused) clip.play().catch(() => {});
-      position={px,py,dims};
+      // Keep the gallery controls in place as the pointer switches between the two Sunday walks.
+      const photoPin = cam.photoPins?.[source?.mapPin] || anchor;
+      const pinX = (photoPin.pos.x-cam.x)*cam.world+dims.cx;
+      const pinY = (photoPin.pos.y-cam.y)*cam.world+dims.cy;
+      position={px,py,pinX,pinY,dims};
       paint();
     };
   }
