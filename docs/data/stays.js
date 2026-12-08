@@ -3,6 +3,8 @@ window.tripStays = [
     "id": "782264516192793551",
     "area": "Vieux-Montréal",
     "title": "Two-floor Old Montréal loft",
+    "coverPhoto": 7,
+    "coverAlt": "Pool table beside the loft’s open kitchen",
     "price": 1257,
     "original": null,
     "rating": "4.66",
@@ -110,12 +112,19 @@ window.tripStays = [
     ],
     "host": "Peter",
     "reviews": 134,
-    "sleep": "Bedroom 1 1 queen bed · Bedroom 2 1 queen bed · Bedroom 3 1 queen bed · Bedroom 4 1 queen bed"
+    "sleep": [
+      ["Bedroom 1", "1 queen bed"],
+      ["Bedroom 2", "1 queen bed"],
+      ["Bedroom 3", "1 queen bed"],
+      ["Bedroom 4", "1 queen bed"]
+    ]
   },
   {
     "id": "36720626",
     "area": "Plateau-Mont-Royal",
     "title": "Huge & Stylish",
+    "coverPhoto": 17,
+    "coverAlt": "Gray sectional sofa beneath hanging plants",
     "price": 1355,
     "original": 1994,
     "rating": "4.60",
@@ -217,12 +226,23 @@ window.tripStays = [
     ],
     "host": "Michael",
     "reviews": 260,
-    "sleep": "Bedroom 1 2 queen beds · Bedroom 2 2 queen beds · Bedroom 3 2 queen beds · Bedroom 4 1 couch · Bedroom 5 1 queen bed · Bedroom 6 1 queen bed · Bedroom 7 2 queen beds · Living room 1 couch"
+    "sleep": [
+      ["Bedroom 1", "2 queen beds"],
+      ["Bedroom 2", "2 queen beds"],
+      ["Bedroom 3", "2 queen beds"],
+      ["Bedroom 4", "1 couch"],
+      ["Bedroom 5", "1 queen bed"],
+      ["Bedroom 6", "1 queen bed"],
+      ["Bedroom 7", "2 queen beds"],
+      ["Living room", "1 couch"]
+    ]
   },
   {
     "id": "5809691",
     "area": "Mile End",
     "title": "MTLVR #14",
+    "coverPhoto": 12,
+    "coverAlt": "Sunlit living room with a sectional sofa and coffee table",
     "price": 937,
     "original": 1067,
     "rating": "4.89",
@@ -319,12 +339,18 @@ window.tripStays = [
     ],
     "host": "MTLVacationRentals",
     "reviews": 306,
-    "sleep": "Bedroom 1 1 queen bed · Bedroom 2 2 double beds · Bedroom 3 1 queen bed"
+    "sleep": [
+      ["Bedroom 1", "1 queen bed"],
+      ["Bedroom 2", "2 double beds"],
+      ["Bedroom 3", "1 queen bed"]
+    ]
   },
   {
     "id": "1463177071532554577",
     "area": "Plateau-Mont-Royal",
     "title": "Harmony on the Plateau",
+    "coverPhoto": 1,
+    "coverAlt": "Bedroom with a teal upholstered headboard",
     "price": 1086,
     "original": 1166,
     "rating": "4.83",
@@ -436,12 +462,19 @@ window.tripStays = [
     ],
     "host": "Robin",
     "reviews": 52,
-    "sleep": "Bedroom 1 1 king bed · Bedroom 2 1 king bed · Bedroom 3 1 bunk bed · Bedroom 4 1 queen bed"
+    "sleep": [
+      ["Bedroom 1", "1 king bed"],
+      ["Bedroom 2", "1 king bed"],
+      ["Bedroom 3", "1 bunk bed"],
+      ["Bedroom 4", "1 queen bed"]
+    ]
   },
   {
     "id": "1715462745903773302",
     "area": "Griffintown",
     "title": "Convenient Stay in MTL",
+    "coverPhoto": 1,
+    "coverAlt": "Bright bedroom with colorful artwork and a corner window",
     "price": 1007,
     "original": null,
     "rating": "5.00",
@@ -580,6 +613,12 @@ window.tripStays = [
     ],
     "host": "Ellen & Joe",
     "reviews": 25,
-    "sleep": "Bedroom 1 1 king bed · Bedroom 2 1 queen bed · Bedroom 3 1 queen bed · Bedroom 4 1 queen bed · Living room 2 sofa beds"
+    "sleep": [
+      ["Bedroom 1", "1 king bed"],
+      ["Bedroom 2", "1 queen bed"],
+      ["Bedroom 3", "1 queen bed"],
+      ["Bedroom 4", "1 queen bed"],
+      ["Living room", "2 sofa beds"]
+    ]
   }
 ];

@@ -1,40 +1,104 @@
-for (const picker of document.querySelectorAll(".stay-picker")) {
+(() => {
   const stays = window.tripStays;
-  const select = document.createElement("select");
-  select.setAttribute("aria-label", "Choose a saved apartment");
-  for (const stay of stays) select.add(new Option(stay.area + " · " + stay.title + " · $" + stay.price.toLocaleString("en-US"), stay.id));
-  const listing = document.createElement("div");
-  listing.innerHTML = '<div class="stay-frame"><img loading="lazy" alt=""><button type="button" class="gallery-arrow prev" aria-label="Previous apartment photo">‹</button><button type="button" class="gallery-arrow next" aria-label="Next apartment photo">›</button><span class="photo-count"></span></div><h3></h3><p class="stay-rooms"></p><p class="stay-description"></p><p class="stay-price"></p><details class="sleeping"><summary>Sleeping arrangements</summary><p></p></details><details class="amenities"><summary>Amenities</summary><p></p></details><a class="stay-link" target="_blank" rel="noopener">View dates, policies and reviews on Airbnb</a>';
-  picker.append(select, listing);
-  let stay, index;
-  function showPhoto() {
-    const img = listing.querySelector("img");
-    img.src = "assets/stays/" + stay.id + "/" + (index + 1) + ".jpg";
-    img.alt = stay.title + " · " + (stay.photos[index] || "listing photo " + (index + 1));
-    listing.querySelector(".photo-count").textContent = (index + 1) + " / " + stay.photos.length;
-  }
-  function showStay() {
-    stay = stays[select.selectedIndex];
-    index = 0;
-    listing.querySelector("h3").textContent = stay.title;
-    listing.querySelector(".stay-rooms").textContent = stay.rooms + " · ★ " + stay.rating + " (" + stay.reviews + " reviews)";
-    listing.querySelector(".stay-description").textContent = stay.description + (stay.host ? " Hosted by " + stay.host + "." : "");
-    listing.querySelector(".stay-price").textContent = "$" + stay.price.toLocaleString("en-US") + " for two nights · $" + (stay.price / 8).toFixed(2) + " per person" + (stay.original ? " (originally $" + stay.original.toLocaleString("en-US") + " total)" : "");
-    listing.querySelectorAll("details").forEach(detail => detail.open = false);
-    listing.querySelector(".sleeping p").textContent = stay.sleep || stay.rooms;
-    listing.querySelector(".amenities p").textContent = stay.amenities.join(" · ");
-    listing.querySelector("a").href = "https://www.airbnb.com/rooms/" + stay.id + "?adults=8&check_in=2027-01-15&check_out=2027-01-17";
-    showPhoto();
-  }
-  select.addEventListener("change", () => {
-    showStay();
-    document.querySelectorAll(".map-pin[data-id^=stay-]").forEach(pin => pin.classList.toggle("chosen-stay",pin.dataset.id === "stay-"+stay.id));
+  const guests = 8;
+  const totalPrice = new Intl.NumberFormat("en-US", {
+    style: "currency", currency: "USD", maximumFractionDigits: 0
   });
-  for (const [direction, delta] of [["prev",-1],["next",1]]) {
-    listing.querySelector("." + direction).addEventListener("click", () => {
-      index = (index + delta + stay.photos.length) % stay.photos.length;
-      showPhoto();
+  const guestPrice = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"});
+
+  function createPicker(picker) {
+    const group = picker.closest(".step").id + "-apartment";
+    picker.innerHTML = `
+      <fieldset class="stay-options">
+        <legend class="sr-only">Choose an apartment for both nights</legend>
+        <div class="stay-list-heading" aria-hidden="true">
+          <span>Saved on Airbnb</span><span>Two-night total</span>
+        </div>
+      </fieldset>
+      <div class="stay-actions">
+        <button type="button" class="stay-details-toggle" aria-expanded="false" aria-controls="${group}-details">Stay details</button>
+        <a class="action stay-link" target="_blank" rel="noopener">View on Airbnb <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="stay-details" id="${group}-details" hidden>
+        <h3></h3>
+        <p class="stay-review"></p>
+        <p class="stay-rooms"></p>
+        <p class="stay-description"></p>
+        <p class="stay-original" hidden></p>
+        <button type="button" class="stay-photos" aria-haspopup="dialog" aria-controls="photo-viewer"></button>
+        <details class="sleeping"><summary>Sleeping arrangements</summary><dl></dl></details>
+        <details class="amenities"><summary>Amenities</summary><ul></ul></details>
+      </div>`;
+
+    const options = picker.querySelector("fieldset");
+    for (const stay of stays) {
+      const label = document.createElement("label");
+      label.className = "stay-option";
+      label.innerHTML = `
+        <span class="stay-thumb"><img alt="" loading="lazy"><input type="radio"></span>
+        <span class="stay-name"><strong></strong><small></small></span>
+        <span class="stay-cost"><strong></strong><small></small></span>`;
+      const radio = label.querySelector("input");
+      const total = totalPrice.format(stay.price);
+      const perGuest = guestPrice.format(stay.price / guests);
+      radio.name = group;
+      radio.value = stay.id;
+      radio.setAttribute("aria-label", `${stay.title}, ${stay.area}, ${total} for two nights, ${perGuest} per guest`);
+      radio.addEventListener("change", () => chooseStay(stay));
+      label.querySelector("img").src = `assets/stays/${stay.id}/${stay.coverPhoto || 1}.jpg`;
+      label.querySelector(".stay-name strong").textContent = stay.title;
+      label.querySelector(".stay-name small").textContent = stay.area;
+      label.querySelector(".stay-cost strong").textContent = total;
+      label.querySelector(".stay-cost small").textContent = perGuest + " each";
+      options.append(label);
+    }
+
+    const panel = picker.querySelector(".stay-details");
+    const toggle = picker.querySelector(".stay-details-toggle");
+    const link = picker.querySelector(".stay-link");
+    const photos = panel.querySelector(".stay-photos");
+    photos.addEventListener("click", () => photos.dispatchEvent(new Event("stayphotos", {bubbles: true})));
+    toggle.addEventListener("click", () => {
+      panel.hidden = !panel.hidden;
+      toggle.setAttribute("aria-expanded", String(!panel.hidden));
     });
+
+    return function showStay(stay) {
+      for (const radio of options.querySelectorAll("input")) radio.checked = radio.value === stay.id;
+      toggle.setAttribute("aria-label", "Stay details for " + stay.title);
+      link.href = `https://www.airbnb.com/rooms/${stay.id}?adults=${guests}&check_in=2027-01-15&check_out=2027-01-17`;
+      link.setAttribute("aria-label", `View ${stay.title} on Airbnb (opens in a new tab)`);
+      panel.querySelector("h3").textContent = stay.title;
+      panel.querySelector(".stay-review").textContent = `★ ${stay.rating} (${stay.reviews} reviews)` + (stay.host ? " · Hosted by " + stay.host : "");
+      panel.querySelector(".stay-rooms").textContent = stay.rooms;
+      panel.querySelector(".stay-description").textContent = stay.description;
+      photos.textContent = "View all " + stay.photos.length + " photos";
+      const original = panel.querySelector(".stay-original");
+      original.hidden = !stay.original;
+      original.textContent = stay.original ? "Originally " + totalPrice.format(stay.original) + " for both nights." : "";
+
+      const rooms = panel.querySelector(".sleeping dl");
+      rooms.replaceChildren();
+      const arrangements = Array.isArray(stay.sleep) ? stay.sleep : [["Listing summary", stay.sleep || stay.rooms]];
+      for (const [room, beds] of arrangements) {
+        const label = document.createElement("dt");
+        label.textContent = room;
+        const value = document.createElement("dd");
+        value.textContent = beds;
+        rooms.append(label, value);
+      }
+      panel.querySelector(".amenities ul").replaceChildren(...stay.amenities.map(amenity => {
+        const item = document.createElement("li");
+        item.textContent = amenity;
+        return item;
+      }));
+    };
   }
-  showStay();
-}
+
+  const pickers = Array.from(document.querySelectorAll(".stay-picker"), createPicker);
+  function chooseStay(stay) {
+    for (const showStay of pickers) showStay(stay);
+    document.dispatchEvent(new CustomEvent("staychange", {detail: stay}));
+  }
+  chooseStay(stays[0]);
+})();

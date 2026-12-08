@@ -81,7 +81,9 @@
       ["i91","I-91",[-72.473251,43.018827],"regional","highway","right",false],
       ["i89","I-89",[-72.589975,44.247466],"regional","highway","left",false]
     ];
-    for (const stay of window.tripStays) definitions.push(["stay-"+stay.id,stay.area+" · $"+stay.price,stay.xy,"local","place","right",true]);
+    for (const stay of window.tripStays) {
+      definitions.push(["stay-"+stay.id, "$"+stay.price.toLocaleString("en-US"), stay.xy,"local","place","right",false]);
+    }
     for (const [key, leg] of Object.entries(city)) {
       const [id, label] = sceneInfo[key];
       if (!definitions.some(pin => pin[0] === id)) {
@@ -293,7 +295,18 @@
   ]
 };
 
-  function stopViews(bounds, dims, pins) {
+  function lodgingView(stay) {
+    const cover = (stay.coverPhoto || 1) - 1;
+    const photos = stay.photos.map((caption, index) => ({
+      file: `assets/stays/${stay.id}/${index + 1}.jpg`,
+      alt: (index === cover && stay.coverAlt) || caption || `${stay.title}, photo ${index + 1}`
+    }));
+    // Match the picker thumbnail, then follow the listing's original photo order.
+    const lead = photos.splice(cover, 1);
+    return {anchor:"stay-" + stay.id, label:stay.area, photoTitle:stay.title, photos:lead.concat(photos)};
+  }
+
+  function stopViews(bounds, dims, pins, selectedLodging) {
     const region = fit(bounds,dims);
     const regionalPins = ["berlin","city","mountain","north-border","south-border","i91","i89","lunch"];
     return Object.fromEntries(Object.entries(sceneInfo).map(([key,[anchor,label,photo,zoom]]) => {
@@ -302,7 +315,7 @@
         const lodging = pins.filter(p => p.id.startsWith("stay-"));
         const xs = lodging.map(p => p.pos.x), ys = lodging.map(p => p.pos.y);
         const bounds = {left:Math.min(...xs),right:Math.max(...xs),top:Math.min(...ys),bottom:Math.max(...ys)};
-        return [key,{...fit(bounds,dims,12.5),id:key,anchor,label,photos:[],pins:lodging.map(p=>p.id)}];
+        return [key,{...fit(bounds,dims,12.5),id:key,...selectedLodging,pins:lodging.map(p=>p.id)}];
       }
       const camera = zoom ? {...pin.pos, zoom} : region;
       return [key,{...camera,id:key,anchor,label,photos:galleries[key] || (photo ? [photo] : []),
@@ -316,7 +329,10 @@
       const focus = compact.matches ? (dims.height+innerHeight)/2 : innerHeight/2;
       anchors = steps.map(step => {
         const box = step.getBoundingClientRect();
-        return {key:step.dataset.scene || "overview", at:scrollY+box.top+box.height/2-focus};
+        const key = step.dataset.scene || "overview";
+        // The lodging gallery stays put while the reader moves through the choices and details.
+        const hold = key.endsWith("-stays") ? box.height / 2 : 0;
+        return {key, at:scrollY+box.top+box.height/2-focus, hold};
       });
       anchors[0].at = 0;
     }
@@ -330,7 +346,8 @@
       index = Math.max(1,index);
       const from = anchors[index-1], to = anchors[index];
       // A still interval either side of each stop leaves time to read its card.
-      const t = clamp(((scrollY-from.at)/(to.at-from.at)-.17)/.64,0,1);
+      const departure = from.at + from.hold, arrival = to.at - to.hold;
+      const t = clamp(((scrollY-departure)/Math.max(1,arrival-departure)-.17)/.64,0,1);
       const active = t < .5 ? index-1 : index;
       if (current !== active) {
         if (current !== undefined) steps[current].querySelector("[data-card]").classList.remove("is-current");
@@ -370,10 +387,13 @@
     }
     box.addEventListener("click", event => {
       if (moved && event.detail) return;
+      openViewer();
+    });
+    function openViewer() {
       $("viewer-title").textContent = caption.textContent;
       fullSize.replaceChildren(...Array.from(images.children, image => image.cloneNode()));
       viewer.showModal();
-    });
+    }
     $("close-viewer").addEventListener("click", () => viewer.close());
     viewer.addEventListener("click", event => {
       if (event.target === viewer) {
@@ -386,9 +406,19 @@
       const {px,py,dims} = position, w = box.offsetWidth, h = box.offsetHeight;
       const minX = dims.left+8, maxX = dims.width-w-8;
       const maxY = dims.height-h-(compact.matches ? 54 : 46);
-      let baseX = px < (dims.left+dims.width)/2 ? px+34 : px-w-34;
+      // For a group of apartments, put the photo toward the outer edge to leave the other prices visible.
+      const leftOfCenter = px < dims.cx;
+      const lodging = currentCam.id.endsWith("-stays");
+      const placeRight = lodging ? !leftOfCenter : leftOfCenter;
+      let baseX = placeRight ? px+34 : px-w-34;
       if ((key === "ski" || key === "port") && compact.matches && innerHeight >= dims.width) baseX = px - w/2;
       const baseY = py > dims.height*.4 ? py-h-22 : py+32;
+      if (lodging) {
+        const x = clamp(baseX,minX,maxX), y = clamp(baseY,8,maxY);
+        if (px >= x-8 && px <= x+w+8 && py >= y-8 && py <= y+h+8) {
+          baseX = leftOfCenter ? px+16 : px-w-16;
+        }
+      }
       const offset = offsets.get(key) || [0,0];
       const x = clamp(clamp(baseX,minX,maxX)+offset[0],minX,maxX);
       const y = clamp(clamp(baseY,8,maxY)+offset[1],8,maxY);
@@ -423,7 +453,7 @@
       if (dir) {event.preventDefault();move(dir[0]*12,dir[1]*12);}
       if (event.key === "Home") {event.preventDefault();offsets.delete(key);paint();}
     });
-    return update;
+    return {update, openViewer};
     function update(cam, dims, anchor) {
       const px = (anchor.pos.x-cam.x)*cam.world+dims.cx, py=(anchor.pos.y-cam.y)*cam.world+dims.cy;
       const visible = cam.photos.length > 0 && px>=dims.left && px<=dims.width && py>=0 && py<=dims.height-30;
@@ -436,13 +466,14 @@
         return;
       }
       currentCam=cam; currentDims=dims; currentAnchor=anchor;
-      if (key !== cam.id) slide=0;
-      if (key !== cam.id || images.dataset.slide !== String(slide) || images.dataset.reduced !== String(reduced.matches)) {
+      const galleryKey = cam.id.endsWith("-stays") ? cam.anchor : cam.id;
+      if (key !== galleryKey) slide=0;
+      if (key !== galleryKey || images.dataset.slide !== String(slide) || images.dataset.reduced !== String(reduced.matches)) {
         images.dataset.slide=String(slide);
         for (const container of [box,viewer]) container.querySelectorAll(".gallery-arrow").forEach(button => button.hidden = cam.photos.length < 2);
-        key=cam.id;
+        key=galleryKey;
         images.dataset.reduced = String(reduced.matches);
-        const title=cam.label + (cam.photos.length > 1 ? " · "+(slide+1)+" / "+cam.photos.length : "");
+        const title=(cam.photoTitle || cam.label) + (cam.photos.length > 1 ? " · "+(slide+1)+" / "+cam.photos.length : "");
         caption.textContent=title;
         box.querySelector(".photo-open").setAttribute("aria-label","Enlarge photo · "+title);
         images.replaceChildren(...[cam.photos[slide]].map(photo => {
@@ -464,7 +495,10 @@
           }
           if (photo === "festival-loop") photo = "igloofest-montreal";
           const img = new Image();
-          img.src=credits[photo]?.file || "assets/"+photo+".webp"; img.alt=credits[photo]?.alt || photoCaptions[photo] || title; img.draggable=false;
+          const source = typeof photo === "string" ? credits[photo] : photo;
+          img.src = source?.file || "assets/"+photo+".webp";
+          img.alt = source?.alt || photoCaptions[photo] || title;
+          img.draggable = false;
           return img;
         }));
       }
@@ -541,14 +575,15 @@
     $("device-directions").href = directions.href;
     let map, vectorReady = false, vectorFailed = false;
     let dims, views, lastView, lastFrame;
-    const updatePhoto = draggablePhoto(credits);
+    let selectedLodging = lodgingView(window.tripStays[0]);
+    const photoGallery = draggablePhoto(credits);
     const itinerary = itinerarySelection();
     let queued = false, forcePaint = true;
 
     function measure() {
       dims = getDimensions();
       lastView = null;
-      views = stopViews(bounds,dims,pins);
+      views = stopViews(bounds,dims,pins,selectedLodging);
       itinerary.measure(dims);
       overlay.width = Math.round(dims.width*dims.ratio);
       overlay.height = Math.round(dims.height*dims.ratio);
@@ -610,7 +645,9 @@
         cam.pins = [...new Set([...source.pins,...destination.pins])];
       }
       if (compact.matches && innerHeight >= dims.width) {
-        const lift = mix(source.photos.length ? 1 : 0,destination.photos.length ? 1 : 0,ease(t));
+        // A single stop can move down to make room for its photo. A group already fits its own bounds.
+        const liftPin = view => view.photos.length && view.pins.length === 1 ? 1 : 0;
+        const lift = mix(liftPin(source),liftPin(destination),ease(t));
         cam.y -= lift*(dims.height*.67-dims.cy)/cam.world;
       }
       const previous = lastView;
@@ -693,7 +730,7 @@
       }
       if (!vectorReady) drawBackup(cam,dims,plates,paths);
       placePins(pins,cam,dims);
-      updatePhoto(cam,dims,pins.find(pin => pin.id === cam.anchor));
+      photoGallery.update(cam,dims,pins.find(pin => pin.id === cam.anchor));
       const metersPerPx = 40075016.686 * Math.cos(geographic(cam)[1]*radians) / cam.world;
       const maxMiles = metersPerPx * (compact.matches ? 42 : 74)/1609.344;
       const milesLabel = [100,50,25,10,5,2,1,.5,.25].find(value=>value<=maxMiles);
@@ -712,6 +749,18 @@
     render();
     window.addEventListener("scroll", () => schedule(), {passive:true});
     window.addEventListener("resize", measure, {passive:true});
+    document.addEventListener("staychange", event => {
+      selectedLodging = lodgingView(event.detail);
+      views = stopViews(bounds,dims,pins,selectedLodging);
+      schedule(true);
+    });
+    document.addEventListener("stayphotos", event => {
+      const view = views[event.target.closest(".step").dataset.scene];
+      const cam = {...view, world:tileSize * 2**view.zoom};
+      photoGallery.update(cam,dims,pins.find(pin => pin.id === cam.anchor));
+      photoGallery.openViewer();
+    });
+    $("photo-viewer").addEventListener("close", () => schedule(true));
     reduced.addEventListener("change", () => schedule(true));
     new ResizeObserver(measure).observe(document.querySelector(".steps"));
     document.fonts.ready.then(measure);
