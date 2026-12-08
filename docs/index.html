@@ -9,13 +9,13 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23173d44'/%3E%3Cpath d='m6 30 10-18 5 8 4-11 10 21z' fill='none' stroke='%23fffaf0' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/type/gloock-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="styles.css?v=031f2387612c">
+  <link rel="stylesheet" href="styles.css?v=5f0313d678d4">
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="assets/atlas/road-context.js?v=4e6930f6e35a"></script>
-  <script defer src="data/map-itinerary.js?v=85e20d17d58b"></script>
+  <script defer src="data/map-itinerary.js?v=02872c9960d7"></script>
   <script defer src="data/stays.js?v=ce1b86dec5b4"></script>
   <script defer src="stays.js?v=34ca60df7cdb"></script>
-  <script defer src="map.js?v=8d7650e4d339"></script>
+  <script defer src="map.js?v=3ff4d872f6fe"></script>
   <script defer src="calendar.js"></script>
   <script defer src="budget.js?v=0bfc4f21b1a2"></script>
 </head>
@@ -56,7 +56,7 @@
               <a class="cover-photo-link" href="assets/owls-head-winter.webp" aria-label="View the full Owl’s Head mountain photo">View full photo ↗</a>
             </div>
             <div class="cover-content">
-              <p>Ski Owl’s Head on Thursday. Walk Grand Quay and catch James Hype at the Old Port on Friday. Saturday brings Mount Royal, Eva’s winter lights walk and Casino de Montréal. On Sunday, drive to ÉTS and Olympic Park for the Biodôme and stadium before heading home to Berlin.</p>
+              <p>Ski Owl’s Head on Thursday. Walk Grand Quay and catch James Hype at the Old Port on Friday. On Saturday, stop at Jean-Talon Market for lunch, explore Mount Royal and follow Eva’s winter lights walk before the casino. On Sunday, drive to ÉTS and Olympic Park for the Biodôme and stadium before heading home to Berlin.</p>
               <section aria-labelledby="confirmed-title">
                 <h2 id="confirmed-title">Confirmed attendees</h2>
                 <ul class="attendees">
@@ -131,7 +131,7 @@
             <p class="city-route-key"><span><i class="line walk" aria-hidden="true"></i> Walk</span><span><i class="line drive" aria-hidden="true"></i> Drive or taxi</span></p>
             <dl class="arrival-days">
               <div><dt>Friday</dt><dd><a href="#oasis">OASIS immersion</a>, <a href="#grand-quay">Grand Quay</a>, <a href="#saint-paul">rue Saint-Paul</a>, <a href="#place-jacques-cartier">Place Jacques-Cartier</a> and <a href="#bonsecours">Bonsecours Market</a>. Check in, then head back out for dinner and <a href="#igloofest">Igloofest</a>.</dd></div>
-              <div><dt>Saturday</dt><dd>Start at <a href="#saturday">Crew Café</a>, visit <a href="#oratory">Saint Joseph’s Oratory</a> for 45 minutes, then <a href="#mile-end">taste bagels in Mile End</a>. Have lunch at <a href="#beaver-lake">Beaver Lake</a> and walk from <a href="#kondiaronk">Kondiaronk lookout</a> to <a href="#winter-lights">the Ring and Square des Frères-Charon</a> before dinner and <a href="#casino">the casino</a>.</dd></div>
+              <div><dt>Saturday</dt><dd>Start at <a href="#saturday">Crew Café</a>, visit <a href="#oratory">Saint Joseph’s Oratory</a> for 45 minutes, then have lunch on a <a href="#jean-talon">Jean-Talon Market food crawl</a>. From <a href="#beaver-lake">Beaver Lake</a>, walk up to <a href="#kondiaronk">Kondiaronk lookout</a> and down to <a href="#winter-lights">the Ring and Square des Frères-Charon</a> before dinner and <a href="#casino">the casino</a>.</dd></div>
               <div><dt>Sunday</dt><dd>Drive to <a href="#sunday">ÉTS</a> and <a href="#biodome">Olympic Park</a> for the Biodôme, stadium and tower exteriors.</dd></div>
             </dl>
           </article>
@@ -204,31 +204,31 @@
             <span class="commute-pill">Taxi from Crew at 9:45 a.m. · allow 30 min</span>
             <div class="day-date">Saturday, Jan 16<small>10:15–11 a.m. · 45 min</small></div>
             <h2 id="oratory-title">Saint Joseph’s Oratory</h2>
-            <p class="day-intro">Take the elevator up to the basilica to see the dome from inside. Stop at the candlelit Votive Chapel on the way down, then meet at the main entrance at 11 for the taxis to Mile End. <a href="https://saint-joseph.org/en/access-to-the-shrine-and-schedule/">Shrine map and hours</a></p>
+            <p class="day-intro">Take the elevator up to the basilica to see the dome from inside. Stop at the candlelit Votive Chapel on the way down, then meet at the main entrance at 11 for the taxis to Jean-Talon Market in Little Italy. <a href="https://saint-joseph.org/en/access-to-the-shrine-and-schedule/">Shrine map and hours</a></p>
           </article>
         </section>
-        <section class="step" id="mile-end" data-scene="mileEnd" aria-labelledby="mile-end-title">
+        <section class="step" id="jean-talon" data-scene="jeanTalon" aria-labelledby="jean-talon-title">
           <article class="day-card" data-card>
-            <span class="commute-pill">Taxi from the Oratory · allow 30 min</span>
-            <div class="day-date">Saturday, Jan 16<small>11:30 a.m.–12:30 p.m.</small></div>
-            <h2 id="mile-end-title">The Mile End bagel taste test</h2>
-            <p class="day-intro">Split a few warm sesame bagels from the original St-Viateur shop at 263 rue Saint-Viateur Ouest. Walk about 700 m to Fairmount Bagel at 74 avenue Fairmount Ouest, order the same kind and see which wood-fired batch wins the group vote.</p>
-            <p class="card-foot">Meet outside Fairmount at 12:30 for the ride to Mount Royal. <a href="https://stviateurbagel.com/pages/locations">St-Viateur flagship</a> · <a href="https://fairmountbagel.com/contact/">Fairmount bakery</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=St-Viateur+Bagel%2C+263+rue+Saint-Viateur+Ouest%2C+Montr%C3%A9al&amp;destination=Fairmount+Bagel%2C+74+avenue+Fairmount+Ouest%2C+Montr%C3%A9al">Walking directions</a></p>
+            <span class="commute-pill">Taxi from the Oratory · allow 45 min</span>
+            <div class="day-date">Saturday, Jan 16<small>11:45 a.m.–1:15 p.m. · lunch</small></div>
+            <h2 id="jean-talon-title">Jean-Talon Market food crawl</h2>
+            <p class="day-intro">Start at Fromagerie Hamel, 220 rue Jean-Talon Est, and pick a Québec cheese to share. Head into the heated market for a savoury buckwheat crêpe at La Crêperie du Marché. Finish at Le Marché des Saveurs du Québec for something maple to take home.</p>
+            <p class="card-foot">Regroup at the market entrance, 7070 avenue Henri-Julien, at 1:15 p.m. for the taxis to Beaver Lake. <a href="https://www.marchespublics-mtl.com/en/markets/jean-talon-market">Market map and merchants</a> · <a href="https://www.fromageriehamel.com/en/stores/jean-talon-market/">Cheese counter</a> · <a href="https://www.mtl.org/en/what-to-do/food/creperie-du-marche">Crêperie</a></p>
           </article>
         </section>
         <section class="step" id="transfer" data-scene="transfer" aria-labelledby="transfer-title">
-          <h2 id="transfer-title" class="commute-pill" data-card>12:30–1:15 p.m. · Taxi from Mile End to Beaver Lake and walk to the pavilion</h2>
+          <h2 id="transfer-title" class="commute-pill" data-card>1:15–2 p.m. · Taxi from Jean-Talon Market to Beaver Lake and walk to the pavilion</h2>
         </section>
         <section class="step" id="beaver-lake" data-scene="lake" aria-labelledby="beaver-lake-title">
           <article class="day-card" data-card>
-            <div class="day-date"><svg class="icon"><use href="#i-city"/></svg>Saturday, Jan 16<small>1:15–2:15 p.m.</small></div>
-            <h2 id="beaver-lake-title">Lunch at Beaver Lake</h2>
-            <p class="day-intro">Follow the short path from the drop-off to the Beaver Lake Pavilion. Get soup or a sandwich at Café des Amis, then take a look along the snowy lakeshore. Meet back at the pavilion at 2:15 for the walk to the lookout. <a href="https://www.lemontroyal.qc.ca/en/openinghours-cafe">Café hours</a></p>
+            <div class="day-date"><svg class="icon"><use href="#i-city"/></svg>Saturday, Jan 16<small>2–2:30 p.m.</small></div>
+            <h2 id="beaver-lake-title">Beaver Lake</h2>
+            <p class="day-intro">Walk down from the drop-off to the Beaver Lake Pavilion and follow the snowy lakeshore. There’s time for a hot chocolate at Café des Amis before meeting back at the pavilion at 2:30 for the lookout walk. <a href="https://www.lemontroyal.qc.ca/en/openinghours-cafe">Café hours</a></p>
           </article>
         </section>
         <section class="step" id="kondiaronk" data-scene="lookout" aria-labelledby="kondiaronk-title">
           <article class="day-card" data-card>
-            <div class="day-date"><svg class="icon"><use href="#i-city"/></svg>Saturday, Jan 16<small>2:15–3:45 p.m.</small></div>
+            <div class="day-date"><svg class="icon"><use href="#i-city"/></svg>Saturday, Jan 16<small>2:30–3:45 p.m.</small></div>
             <h2 id="kondiaronk-title">Kondiaronk Belvedere</h2>
             <p class="day-intro">Walk 1.3 km from the pavilion to the terrace in front of the Mount Royal Chalet. Look for the St. Lawrence beyond the downtown skyline, then warm up inside with the chalet’s paintings of Montréal’s history.</p>
             <p class="card-foot">At 3:45 p.m., take the Grand Escalier down toward rue Peel and walk to Place Ville Marie. The 1.8 km descent leaves time for snowy steps and a warm-up before the 5 p.m. meetup. <a href="https://www.lemontroyal.qc.ca/en/conditions-et-travaux-dans-le-parc-du-mont-royal-1">Trail conditions</a>.</p>
@@ -366,11 +366,11 @@
 <article class="meal"><time>9a–9:45a</time> <strong>Crew Collective &amp; Café</strong></article>
 <article class="road"><time>9:45a–10:15a</time> <strong data-label="Taxi to Oratory">Taxi from Crew Café to Saint Joseph’s Oratory</strong></article>
 <article class="out"><time>10:15a–11a</time> <strong data-label="Oratory · 45 min">Saint Joseph’s Oratory</strong><small>See the basilica and Votive Chapel. Meet at the main entrance at 11 a.m.</small></article>
-<article class="road"><time>11a–11:30a</time> <strong data-label="Taxi to Mile End">Taxi from the Oratory to St-Viateur Bagel</strong></article>
-<article class="out"><time>11:30a–12:30p</time> <strong data-label="Mile End bagel walk">Mile End bagel taste test</strong><small>Start at 263 rue Saint-Viateur Ouest and walk about 700 m to Fairmount Bagel. Compare sesame bagels from both ovens. Regroup at 74 avenue Fairmount Ouest at 12:30.</small></article>
-<article class="road"><time>12:30p–1:15p</time> <strong data-label="To Beaver Lake">Taxi to Beaver Lake and walk to the pavilion</strong></article>
-<article class="meal"><time>1:15p–2:15p</time> <strong>Lunch at Café des Amis</strong><small>Meet inside the Beaver Lake Pavilion for lunch and a look at the lake. Leave at 2:15 p.m. for the lookout.</small></article>
-<article class="out"><time>2:15p–3:45p</time> <strong>Walk to Kondiaronk lookout</strong><small>Walk 1.3 km to the terrace and see the paintings inside the Mount Royal Chalet.</small></article>
+<article class="road"><time>11a–11:45a</time> <strong data-label="Taxi to Jean-Talon">Taxi from the Oratory to Jean-Talon Market</strong><small>Meet at Fromagerie Hamel, 220 rue Jean-Talon Est.</small></article>
+<article class="meal"><time>11:45a–1:15p</time> <strong data-label="Jean-Talon food crawl">Jean-Talon Market food crawl and lunch</strong><small>Share Québec cheese at Fromagerie Hamel, try a buckwheat crêpe at La Crêperie du Marché, then browse the maple treats at Le Marché des Saveurs du Québec. Meet at 7070 avenue Henri-Julien at 1:15.</small></article>
+<article class="road"><time>1:15p–2p</time> <strong data-label="To Beaver Lake">Taxi from Jean-Talon Market to Beaver Lake and walk to the pavilion</strong></article>
+<article class="out"><time>2p–2:30p</time> <strong>Beaver Lake lakeshore</strong><small>Walk the shore and regroup at the pavilion at 2:30 p.m.</small></article>
+<article class="out"><time>2:30p–3:45p</time> <strong>Walk to Kondiaronk lookout</strong><small>Walk 1.3 km to the terrace and see the paintings inside the Mount Royal Chalet.</small></article>
 <article class="out"><time>3:45p–5p</time> <strong data-label="Walk to Place Ville Marie">Walk from Kondiaronk lookout to Place Ville Marie</strong><small>Descend the Grand Escalier toward rue Peel. The 1.8 km walk leaves a buffer before the 5 p.m. meetup under the Ring.</small></article>
 <article class="out"><time>5p–5:45p</time> <strong data-label="Eva’s lights walk">Eva’s winter lights walk from the Ring to Square des Frères-Charon</strong><small>Meet at rue Cathcart and avenue McGill College. Follow the 1.5 km walk past Victoria Square’s Paris Métro entrance to the lights at Square des Frères-Charon. Walk 400 m to dinner at 5:45.</small></article>
 <article class="meal"><time>6p–7:30p</time> <strong>Dinner near rue Le Moyne</strong><small>Meet the taxis at rue Sainte-Hélène after dinner.</small></article>

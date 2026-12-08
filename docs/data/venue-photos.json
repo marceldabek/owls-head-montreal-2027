@@ -317,27 +317,26 @@
     "source": "https://commons.wikimedia.org/wiki/File:Hulbert_Outdoor_Center_main_building_in_autumn_01.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "st-viateur": {
-    "file": "assets/venues/st-viateur.webp",
-    "mapPin": "stViateur",
-    "title": "St-Viateur Bagel - 263 Saint-Viateur Ouest.jpg",
-    "author": "Jeangagnon",
-    "source": "https://commons.wikimedia.org/wiki/File:St-Viateur_Bagel_-_263_Saint-Viateur_Ouest.jpg",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "changes": "Resized and converted to WebP.",
-    "caption": "St-Viateur Bagel · original shop",
-    "alt": "Painted window lettering and a hanging bakery sign mark the entrance to the original St-Viateur Bagel shop."
+  "jean-talon-entrance": {
+    "file": "assets/venues/jean-talon-entrance.webp",
+    "caption": "Jean-Talon Market entrance in winter",
+    "alt": "Multicoloured Marché Jean-Talon lettering above the glass entrance, with snow on the pavement.",
+    "title": "Marché Jean-Talon 1.jpg",
+    "author": "Great11",
+    "source": "https://commons.wikimedia.org/wiki/File:March%C3%A9_Jean-Talon_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and converted to WebP."
   },
-  "fairmount-interior": {
-    "file": "assets/venues/fairmount-interior.webp",
-    "title": "Where bagels are made (38399574774).jpg",
-    "author": "Hubert Figuière from Montréal, Canada",
-    "source": "https://commons.wikimedia.org/wiki/File:Where_bagels_are_made_(38399574774).jpg",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "changes": "Resized and converted to WebP.",
-    "caption": "Inside Fairmount Bagel",
-    "alt": "Three bakers work at the counter and brick oven beneath the Fairmount Bagel menu."
+  "jean-talon-hall": {
+    "file": "assets/venues/jean-talon-hall.webp",
+    "caption": "Inside Jean-Talon Market",
+    "alt": "Shoppers walk through a covered aisle beside displays of leeks, peppers and hanging garlic.",
+    "title": "Marché Jean-Talon, vue intérieure Montréal 2005-09-04.JPG",
+    "author": "No machine-readable author provided. Gene.arboit assumed (based on copyright claims).",
+    "source": "https://commons.wikimedia.org/wiki/File:March%C3%A9_Jean-Talon,_vue_int%C3%A9rieure_Montr%C3%A9al_2005-09-04.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized and converted to WebP."
   }
 }

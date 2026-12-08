@@ -243,6 +243,10 @@ footer a,footer small{font-size:.81rem}
   .map-photo{width:min(30vw,15rem)}
 }
 .photo-caption::after{content:"Enlarge ↗";margin-left:auto;padding-left:.3rem;color:#245c68;white-space:nowrap}
+@media (max-width: 360px) {
+  .map-stage[data-stop="jeanTalon"] .map-photo-images { height: 3.4rem; }
+  .map-stage[data-stop="jeanTalon"] .photo-caption::after { display: none; }
+}
 #photo-viewer{width:min(90vw,90rem);max-width:96vw;max-height:94svh;overflow:auto;border:1px solid #819897;border-radius:8px;padding:.8rem;background:var(--paper);color:var(--ink)}
 #photo-viewer::backdrop{background:#102e35de}
 .viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:.7rem}

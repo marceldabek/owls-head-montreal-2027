@@ -255,7 +255,7 @@
     metro:["metro","Métro Mont-Royal",null,15], bus:["bus","Bus 11 · Parc du Mont-Royal",null,15],
     lake:["lake","Beaver Lake","beaver-lake",15], lookout:["lookout","Kondiaronk lookout","mount-royal-lookout",15],
     oasis:["oasis","OASIS immersion",null,16], oratory:["oratory","Saint Joseph’s Oratory",null,15],
-    mileEnd:["mileEnd","Fairmount Bagel",null,16], transfer:["transfer","Beaver Lake drop-off",null,15],
+    jeanTalon:["jeanTalon","Jean-Talon Market",null,16], transfer:["transfer","Beaver Lake drop-off",null,15],
     lights:["lights","The Ring to Square des Frères-Charon",null,16], dinner:["loft","Dinner near rue Le Moyne",null,15],
     casino:["casino","Casino de Montréal",null,15],
     biodome:["biodome","Biodôme & Olympic Park",null,15],
@@ -267,12 +267,12 @@
 
   const cityDays = {
     friday:["oasis","quay","saintPaul","square","market","festival","friday-stays"],
-    saturday:["crew","oratory","mileEnd","transfer","lake","lookout","lights","dinner","casino","saturday-stays"],
+    saturday:["crew","oratory","jeanTalon","transfer","lake","lookout","lights","dinner","casino","saturday-stays"],
     sunday:["ets","biodome"]
   };
   // At island scale the Old Montréal stops share a few pixels on a phone.
   // Keep their dots in place; the day views have room for the individual names.
-  const citywideLabels = ["oratory","biodome","casino","lookout","mileEnd","ets","port","lake","oasis","stadium","quay",
+  const citywideLabels = ["oratory","biodome","casino","lookout","jeanTalon","ets","port","lake","oasis","stadium","quay",
     "crew","lights","market","square","saintPaul","tower","loft","victoriaSquare","freresCharon"];
   const dayForScene = Object.fromEntries(Object.entries(cityDays).flatMap(([day, scenes]) => scenes.map(scene => [scene,day])));
   const cityCaptions = {all:"Montréal sightseeing",friday:"Friday · Old Montréal",saturday:"Saturday in Montréal",sunday:"Sunday · ÉTS & Olympic Park"};
@@ -314,9 +314,9 @@
     "oratory-0",
     "oratory-2"
   ],
-  "mileEnd": [
-    "st-viateur",
-    "fairmount-interior"
+  "jeanTalon": [
+    "jean-talon-entrance",
+    "jean-talon-hall"
   ],
   "oasis": [
     "oasis-0",
@@ -380,8 +380,8 @@
 
   function sightseeingMaps(legs, pins, city) {
     const lightStops = city.lights.landmarks.map(p => p.id);
-    const bakeries = city.mileEnd.landmarks.map(p => p.id);
-    const extra = {friday:[], saturday:[...bakeries,...lightStops], sunday:["etsParking","biodomeParking",...city.biodome.landmarks.map(p => p.id)]};
+    const marketStops = city.jeanTalon.landmarks.map(p => p.id);
+    const extra = {friday:[], saturday:[...marketStops,...lightStops], sunday:["etsParking","biodomeParking",...city.biodome.landmarks.map(p => p.id)]};
     function group(ids, parts) {
       const pinIds = [...new Set(ids)];
       const points = pins.filter(p => pinIds.includes(p.id)).map(p => p.pos);
@@ -403,7 +403,7 @@
       const ids = ["loft", ...scenes.map(key => sceneInfo[key][0]), ...days.flatMap(day => extra[day])];
       maps[scope] = group(ids, scenes.flatMap(key => legs[key].parts));
     }
-    maps.mileEnd = group(["mileEnd",...bakeries], [legs.mileEnd.parts.at(-1)]);
+    maps.jeanTalon = group(["jeanTalon",...marketStops], [legs.jeanTalon.parts.at(-1)]);
     maps.lights = group(["lights",...lightStops], [legs.lights.parts.at(-1)]);
     // Sunday stop photos accompany the visit at each parking area.
     maps.ets = group(["ets","etsParking"], [legs.ets.parts.at(-1)]);
@@ -886,10 +886,11 @@
       overlay.height = Math.round(dims.height*dims.ratio);
       backup.width = Math.round(dims.width*dims.ratio);
       backup.height = Math.round(dims.height*dims.ratio);
+      const compactLabels = {"north-border":"North Troy","south-border":"Highgate Springs"};
+      if (dims.width <= 360) compactLabels.fromagerieHamel = "Hamel";
       pins.forEach(pin => {
         pin.node.hidden = pin.label.hidden = false;
-        const borderNames = {"north-border":"North Troy","south-border":"Highgate Springs"};
-        pin.label.textContent = compact.matches && borderNames[pin.id] ? borderNames[pin.id] : pin.text;
+        pin.label.textContent = compact.matches && compactLabels[pin.id] ? compactLabels[pin.id] : pin.text;
         pin.width = pin.label.offsetWidth;
         pin.height = pin.label.offsetHeight;
       });
@@ -945,8 +946,8 @@
         cam.pins = [...new Set([...source.pins,...destination.pins])];
       }
       if (compact.matches && innerHeight >= dims.width) {
-        // A single stop can move down to make room for its photo. A group already fits its own bounds.
-        const liftPin = view => view.photos.length && view.pins.length === 1 ? 1 : 0;
+        // Leave room above the market stalls and individual stops for their photo.
+        const liftPin = view => view.photos.length && (view.pins.length === 1 || view.id === "jeanTalon") ? 1 : 0;
         const lift = mix(liftPin(source),liftPin(destination),ease(t));
         cam.y -= lift*(dims.height*.67-dims.cy)/cam.world;
       }
@@ -960,7 +961,7 @@
         ink.setTransform(dims.ratio,0,0,dims.ratio,0,0);
         ink.clearRect(0,0,dims.width,dims.height);
         if (cam.cityScope) {
-          const routeScope = !moving && ["mileEnd","lights"].includes(cam.id) ? cam.id : cam.cityScope;
+          const routeScope = !moving && ["jeanTalon","lights"].includes(cam.id) ? cam.id : cam.cityScope;
           drawCityRoutes(ink,cam,dims,cityMaps[routeScope].paths);
         }
         if (vehicle?.mode === "car" && moving) {
