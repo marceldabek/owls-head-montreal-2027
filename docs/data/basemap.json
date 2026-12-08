@@ -5283,22 +5283,32 @@
       ],
       "layout": {
         "icon-image": [
-          "match",
+          "coalesce",
           [
-            "get",
-            "subclass"
+            "image",
+            [
+              "match",
+              [
+                "get",
+                "subclass"
+              ],
+              [
+                "florist",
+                "furniture"
+              ],
+              [
+                "get",
+                "subclass"
+              ],
+              [
+                "get",
+                "class"
+              ]
+            ]
           ],
           [
-            "florist",
-            "furniture"
-          ],
-          [
-            "get",
-            "subclass"
-          ],
-          [
-            "get",
-            "class"
+            "image",
+            "dot_9"
           ]
         ],
         "text-anchor": "top",
@@ -5373,22 +5383,32 @@
       ],
       "layout": {
         "icon-image": [
-          "match",
+          "coalesce",
           [
-            "get",
-            "subclass"
+            "image",
+            [
+              "match",
+              [
+                "get",
+                "subclass"
+              ],
+              [
+                "florist",
+                "furniture"
+              ],
+              [
+                "get",
+                "subclass"
+              ],
+              [
+                "get",
+                "class"
+              ]
+            ]
           ],
           [
-            "florist",
-            "furniture"
-          ],
-          [
-            "get",
-            "subclass"
-          ],
-          [
-            "get",
-            "class"
+            "image",
+            "dot_9"
           ]
         ],
         "text-anchor": "top",
@@ -5463,22 +5483,32 @@
       ],
       "layout": {
         "icon-image": [
-          "match",
+          "coalesce",
           [
-            "get",
-            "subclass"
+            "image",
+            [
+              "match",
+              [
+                "get",
+                "subclass"
+              ],
+              [
+                "florist",
+                "furniture"
+              ],
+              [
+                "get",
+                "subclass"
+              ],
+              [
+                "get",
+                "class"
+              ]
+            ]
           ],
           [
-            "florist",
-            "furniture"
-          ],
-          [
-            "get",
-            "subclass"
-          ],
-          [
-            "get",
-            "class"
+            "image",
+            "dot_9"
           ]
         ],
         "text-anchor": "top",
@@ -5535,10 +5565,19 @@
       ],
       "layout": {
         "icon-image": [
-          "to-string",
+          "match",
           [
             "get",
             "class"
+          ],
+          "rail",
+          "railway",
+          [
+            "to-string",
+            [
+              "get",
+              "class"
+            ]
           ]
         ],
         "icon-size": 0.7,
