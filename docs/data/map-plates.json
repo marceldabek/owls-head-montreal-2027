@@ -1,5 +1,5 @@
 {
-  "projection": "Web Mercator, north up, 512 CSS pixels at zoom 0, pixel ratio 1",
+  "projection": "Web Mercator, north up, 512 CSS pixels at zoom 0. Plate dimensions are in CSS pixels. The image pixel ratio defaults to 1.",
   "attribution": [
     {
       "label": "OpenFreeMap",
@@ -30,6 +30,24 @@
         38.88157,
         -64.365791,
         48.067871
+      ]
+    },
+    {
+      "id": "return-drive",
+      "center": [
+        -74.04,
+        45.245
+      ],
+      "zoom": 9,
+      "width": 2900,
+      "height": 1650,
+      "pixelRatio": 1.5,
+      "src": "./assets/atlas/return-drive.webp",
+      "bounds": [
+        -76.031272,
+        44.441705,
+        -72.048728,
+        46.037095
       ]
     },
     {
@@ -152,6 +170,42 @@
       ]
     },
     {
+      "id": "casino",
+      "center": [
+        -73.525632,
+        45.50547
+      ],
+      "zoom": 15,
+      "width": 1600,
+      "height": 1080,
+      "pixelRatio": 2,
+      "src": "./assets/atlas/casino.webp",
+      "bounds": [
+        -73.542798,
+        45.497349,
+        -73.508466,
+        45.51359
+      ]
+    },
+    {
+      "id": "biodome",
+      "center": [
+        -73.5505303,
+        45.5598866
+      ],
+      "zoom": 15,
+      "width": 1600,
+      "height": 1080,
+      "pixelRatio": 2,
+      "src": "./assets/atlas/biodome.webp",
+      "bounds": [
+        -73.567696,
+        45.551773,
+        -73.533364,
+        45.567999
+      ]
+    },
+    {
       "id": "ski",
       "center": [
         -72.300759,
@@ -166,6 +220,24 @@
         45.065573,
         -72.282362,
         45.082607
+      ]
+    },
+    {
+      "id": "old-montreal",
+      "center": [
+        -73.5574,
+        45.5021
+      ],
+      "zoom": 15.25,
+      "width": 1800,
+      "height": 1100,
+      "pixelRatio": 2.5,
+      "src": "./assets/atlas/old-montreal.webp",
+      "bounds": [
+        -73.573639,
+        45.495144,
+        -73.541161,
+        45.509055
       ]
     },
     {

@@ -1,4 +1,69 @@
 {
+  "biodome-maple-forest": {
+    "file": "assets/venues/biodome-maple-forest.webp",
+    "caption": "Biodôme · Laurentian Maple Forest",
+    "alt": "Visitors look over a pool and rock ledges below the Biodôme’s vaulted skylights.",
+    "title": "Biodome 1",
+    "author": "Mover of molehills",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Biodome_1.jpg",
+    "changes": "Resized and converted to WebP."
+  },
+  "biodome-penguins": {
+    "file": "assets/venues/biodome-penguins.webp",
+    "caption": "Biodôme · Sub-Antarctic Islands",
+    "alt": "Penguins stand on snowy rock shelves above the pool in the Biodôme’s Sub-Antarctic Islands habitat.",
+    "author": "Guilhem Vellut",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/22539273@N00/30344901771",
+    "changes": "Resized and converted to WebP."
+  },
+  "lights-square": {
+    "file": "assets/venues/lights-square.webp",
+    "caption": "Place Jacques-Cartier in January",
+    "alt": "Small trees wrapped in warm white lights line Place Jacques-Cartier, with Montréal City Hall illuminated at the top of the square.",
+    "title": "Place Jacques-Cartier Jan 2006",
+    "author": "David Iliff",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "source": "https://commons.wikimedia.org/wiki/File:Place_Jacques-Cartier_Jan_2006.jpg",
+    "changes": "Resized and converted to WebP."
+  },
+  "lights-lane": {
+    "file": "assets/venues/lights-lane.webp",
+    "caption": "Rue Saint-Amable after dark",
+    "alt": "A red and gold Rue des Artistes banner hangs between stone storefronts on rue Saint-Amable, lit by streetlamps after dark.",
+    "title": "Rue des Artistes",
+    "author": "Rodolphe Breard",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Rue_des_Artistes.jpg",
+    "changes": "Resized and converted to WebP."
+  },
+  "casino-night": {
+    "file": "assets/venues/casino-night.webp",
+    "caption": "Casino de Montréal · evening entrance",
+    "alt": "Golden lights pick out the curved roof of Casino de Montréal above its entrance at night.",
+    "title": "Casino De Montreal",
+    "author": "Igor Galx",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Casino_De_Montreal_(219955723).jpeg",
+    "changes": "Resized and converted to WebP."
+  },
+  "casino-island": {
+    "file": "assets/venues/casino-island.webp",
+    "caption": "Casino de Montréal · Île Notre-Dame",
+    "alt": "Casino de Montréal stands beside the water on Île Notre-Dame, with the Biosphère visible beyond the trees.",
+    "title": "Casino de Montréal en 2026",
+    "author": "Hayden Soloviev",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Casino_de_Montr%C3%A9al_en_2026.jpg",
+    "changes": "Resized and converted to WebP."
+  },
   "berlin-5": {
     "file": "assets/venues/berlin-5.webp",
     "alt": "Amtrak train at Berlin station, May 1980",

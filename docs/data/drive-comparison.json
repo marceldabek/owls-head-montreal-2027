@@ -23,13 +23,20 @@
     },
     {
       "day": "Sunday",
-      "name": "Old Montréal to Berlin station",
-      "distance_m": 542473.4,
-      "duration_s": 24378.2,
-      "source": "https://router.project-osrm.org/route/v1/driving/-73.557449,45.500972;-72.765136,41.635637?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false"
+      "name": "Old Montréal to the Biodôme visitor parking lot",
+      "distance_m": 8921.7,
+      "duration_s": 911,
+      "source": "https://router.project-osrm.org/route/v1/driving/-73.557449,45.500972;-73.549285,45.562707?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false"
+    },
+    {
+      "day": "Sunday",
+      "name": "Biodôme visitor parking to Berlin station",
+      "distance_m": 551202.5,
+      "duration_s": 25034.4,
+      "source": "https://router.project-osrm.org/route/v1/driving/-73.549285,45.562707;-72.765136,41.635637?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false"
     }
   ],
-  "driving_seconds": 53489.5,
+  "driving_seconds": 55056.7,
   "stop_allowance_minutes": {
     "Thursday": 75,
     "Sunday": 75

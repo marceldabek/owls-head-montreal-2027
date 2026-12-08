@@ -1,13 +1,13 @@
 {
   "title": "Planned driving route",
-  "checked_on": "2026-12-06",
+  "checked_on": "2026-12-07",
   "source": {
     "router": "OSRM car profile",
     "documentation": "https://project-osrm.org/docs/v5.24.0/api/",
     "road_data": "© OpenStreetMap contributors",
     "license": "https://www.openstreetmap.org/copyright"
   },
-  "method": "The Thursday route reaches Owl’s Head via Fairlee, continues to the Mansonville chalet area for dinner and the night. Friday goes directly to Old Montréal. Saturday combines walking, the Orange line and bus 11 to Mount Royal. Sunday morning is on foot. The crossing comparisons use matching endpoints and Fairlee on both northbound drives.",
+  "method": "The group drives to Owl’s Head via Fairlee on Thursday, stays near Mansonville and drives to Old Montréal on Friday. After OASIS, the Friday walk visits the Grand Quay waterfront, rue Saint-Paul and the Bonsecours Market area before Igloofest. On Saturday, taxis connect Crew, the Oratory and Beaver Lake. The group walks from Mount Royal to the Old Montréal Light Path and dinner near rue Le Moyne, then takes taxis to Casino de Montréal and back. On Sunday, the group walks to ÉTS and back to the cars near rue Le Moyne, drives to the Biodôme’s P6 lot and walks to the museum. Both return options start at the same P6 parking aisle and end at Berlin station. Both northbound options include Fairlee.",
   "stops": {
     "berlin": {
       "name": "Berlin train station",
@@ -69,11 +69,24 @@
     "port": {
       "name": "Old Port / Igloofest",
       "coordinates": [
-        -73.5491,
-        45.50725
+        -73.549069,
+        45.506901
       ],
-      "description": "Jacques-Cartier Pier in the Old Port.",
+      "description": "Pedestrian approach to Jacques-Cartier Pier in the Old Port.",
       "source": "https://igloofest.ca/en/infos-festivaliers/location-and-transportation"
+    },
+    "lights": {
+      "name": "Old Montréal Light Path · rue Saint-Amable",
+      "coordinates": [-73.5532423, 45.507083],
+      "description": "Meet at rue Saint-Amable and rue Saint-Vincent for the Saturday evening walk to Place Jacques-Cartier.",
+      "source": "https://sdcvieuxmontreal.com/en/business/amenities/old-montreal-winter-lights",
+      "map": "https://www.oldportofmontreal.com/sites/default/files/sdcvm_carte_hiver_repos-lum_26-27_en.pdf"
+    },
+    "casino": {
+      "name": "Casino de Montréal",
+      "coordinates": [-73.525632, 45.50547],
+      "description": "1 avenue du Casino on Île Notre-Dame. Saturday evening taxi destination from rue Le Moyne.",
+      "source": "https://casinos.lotoquebec.com/en/montreal/plan-your-visit"
     },
     "quay": {
       "name": "Grand Quay waterfront",
@@ -81,7 +94,7 @@
         -73.552853,
         45.502198
       ],
-      "source": "https://commons.wikimedia.org/wiki/File:Grand_Quai_du_Port_de_Montreal_-_002.jpg"
+      "source": "https://www.port-montreal.com/en/grand-quay"
     },
     "saintPaul": {
       "name": "Rue Saint-Paul at Saint-Vincent",
@@ -90,6 +103,34 @@
         45.50692
       ],
       "source": "https://commons.wikimedia.org/wiki/File:Rue_Saint-Paul_%26_Saint-Vincent,_Montr%C3%A9al_(29295808223).jpg"
+    },
+    "biodomeParking": {
+      "name": "Biodôme visitor parking (P6)",
+      "coordinates": [
+        -73.549285,
+        45.562707
+      ],
+      "description": "Outdoor visitor lot at 3000 rue Viau. The route reaches a parking aisle inside the lot from its public rue Viau driveway.",
+      "source": "https://espacepourlavie.ca/en/access/how-get-biodome",
+      "access_map": "https://m.espacepourlavie.ca/sites/espacepourlavie.ca/files/technical_sheet_biodome_-_entrance_hall.pdf#page=1",
+      "parking": "https://www.openstreetmap.org/way/1273789867",
+      "aisle": "https://www.openstreetmap.org/way/34317129",
+      "walk_to_entrance": {
+        "to": "biodome",
+        "distance_m": 576.6,
+        "duration_s": 461.3,
+        "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/-73.549285,45.562707;-73.5505303,45.5598866?overview=full&geometries=geojson&steps=true"
+      }
+    },
+    "biodome": {
+      "name": "Montréal Biodôme",
+      "coordinates": [
+        -73.5505303,
+        45.5598866
+      ],
+      "description": "Museum entrance at 4777 avenue Pierre-De Coubertin, facing the Olympic Park plaza.",
+      "source": "https://espacepourlavie.ca/en/biodome",
+      "entrance": "https://www.openstreetmap.org/node/292807451"
     }
   },
   "comparisons": {
@@ -159,6 +200,11 @@
           45.015474
         ],
         "roads": [
+          "Rue Viau",
+          "Rue Hochelaga",
+          "Boulevard Pie-IX",
+          "Rue Notre-Dame Est",
+          "Route 136",
           "A-10",
           "Pont Samuel-De Champlain",
           "A-35",
@@ -168,11 +214,14 @@
           "US-5 / CT-15",
           "CT-372"
         ],
-        "distance_m": 542473.4,
-        "duration_s": 24378.2,
-        "note": "A-35 and QC-133 lead to the I-89 crossing. I-89 joins I-91 near White River Junction.",
-        "query_url": "https://router.project-osrm.org/route/v1/driving/-73.557449,45.500972;-72.765136,41.635637?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false",
-        "boundary_source": "https://www.openstreetmap.org/way/210525761"
+        "distance_m": 551202.5,
+        "duration_s": 25034.4,
+        "note": "From P6, drive via Route 136, A-10 and the Samuel-De Champlain Bridge. A-35 and QC-133 lead to the I-89 crossing. I-89 meets I-91 at White River Junction.",
+        "query_url": "https://router.project-osrm.org/route/v1/driving/-73.549285,45.562707;-72.765136,41.635637?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false",
+        "boundary_source": "https://www.openstreetmap.org/way/210525761",
+        "from": "biodomeParking",
+        "to": "berlin",
+        "route_vertices": 9599
       },
       {
         "id": "champlain",
@@ -183,24 +232,36 @@
           45.008844
         ],
         "roads": [
+          "Rue Viau",
+          "Rue Hochelaga",
+          "Rue Dickson",
+          "Avenue Souligny",
+          "A-25",
+          "Tunnel Louis-Hippolyte-La Fontaine",
+          "A-20 / QC-132",
           "A-15",
           "I-87",
           "US-11",
           "US-2",
           "VT-78",
           "I-89",
-          "I-91"
+          "I-91",
+          "US-5 / CT-15",
+          "CT-372"
         ],
-        "distance_m": 557042.5,
-        "duration_s": 25134.7,
-        "note": "Cross into New York on I-87, then return to Vermont via Rouses Point and join I-89 at Swanton.",
-        "query_url": "https://router.project-osrm.org/route/v1/driving/-73.557449,45.500972;-73.452676,45.006615;-72.765136,41.635637?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false&bearings=%3B180%2C45%3B&continue_straight=true",
-        "boundary_source": "https://www.openstreetmap.org/way/571733862"
+        "distance_m": 570350,
+        "duration_s": 25679.6,
+        "note": "From P6, take A-25 through the Louis-Hippolyte-La Fontaine tunnel, then A-20 / QC-132 and A-15. Cross into New York on I-87 and rejoin I-89 via Rouses Point and Swanton.",
+        "query_url": "https://router.project-osrm.org/route/v1/driving/-73.549285,45.562707;-73.452676,45.006615;-72.765136,41.635637?steps=true&geometries=geojson&overview=full&annotations=nodes&generate_hints=false&bearings=%3B180%2C45%3B&continue_straight=true",
+        "boundary_source": "https://www.openstreetmap.org/way/571733862",
+        "from": "biodomeParking",
+        "to": "berlin",
+        "route_vertices": 9963
       }
     ]
   },
   "verification": {
-    "boundary_check": "Intersected route geometries with Québec’s shared boundaries with Vermont and New York. Each cross-border drive crosses once. The drives between the chalet area, Owl’s Head and Old Montréal stay in Québec.",
+    "boundary_check": "Intersected the cross-border road geometries with Québec’s shared boundaries with Vermont and New York. Each crosses once at the listed port. The chalet, Old Montréal and Biodôme transfer legs stay in Québec.",
     "boundary_relations": [
       "https://www.openstreetmap.org/relation/61549",
       "https://www.openstreetmap.org/relation/60759",
@@ -212,7 +273,7 @@
       "travellers": "8 a.m. to 8 p.m. Eastern daily as checked December 6. Confirm current hours before departure.",
       "source": "https://www.canada.ca/en/border-services-agency/news/2024/11/the-cbsa-is-adjusting-hours-of-service-at-land-ports-of-entry-across-canada.html"
     },
-    "route_geojson_sha256": "b74f3b170d9bd96bdebaf437b4ae81bf003edb06f0299085290227fd73e2ddbf",
-    "route_vertices": 19792
+    "route_geojson_sha256": "4769b76fd70c1af268af14d115dd0f63665cedabae8869a43514ea8df1f97bf8",
+    "route_vertices": 20335
   }
 }

@@ -2,15 +2,28 @@
   "use strict";
   const extras = document.getElementById("budget-extras");
   const inputs = Array.from(extras.querySelectorAll("input"));
+  const taxis = document.getElementById("budget-taxis");
+  const museumTicket = document.getElementById("budget-museum-ticket");
+  const museumParking = document.getElementById("budget-museum-parking");
+  const basis = document.getElementById("budget-basis");
+  const defaultBasis = basis.textContent;
   const people = 8;
+  const usdPerCanadianDollar = 0.75;
   const lodging = 291 + 1200;
   const passes = 77 * people;
   const dollars = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD", minimumFractionDigits:0, maximumFractionDigits:2});
+  function showExpense(id, total, valid) {
+    document.getElementById(id + "-each").textContent = valid ? dollars.format(total / people) : "—";
+    document.getElementById(id + "-all").textContent = valid ? dollars.format(total) : "—";
+  }
   function update() {
     const invalid = inputs.find(input => !input.validity.valid);
-    const basis = document.getElementById("budget-basis");
     const each = document.getElementById("budget-each");
     const all = document.getElementById("budget-all");
+    const taxiTotal = Number(taxis.value);
+    const museumTotal = (Number(museumTicket.value) * people + Number(museumParking.value)) * usdPerCanadianDollar;
+    showExpense("taxi", taxiTotal, taxis.validity.valid);
+    showExpense("museum", museumTotal, museumTicket.validity.valid && museumParking.validity.valid);
     if (invalid) {
       each.textContent = all.textContent = "—";
       basis.textContent = "Enter a nonnegative amount with up to two decimal places.";
@@ -19,10 +32,10 @@
     const amount = id => Number(document.getElementById("budget-" + id).value);
     const personal = amount("tickets") + amount("food");
     const added = personal * people + amount("driving");
-    const total = lodging + passes + added;
+    const total = lodging + passes + taxiTotal + museumTotal + added;
     each.textContent = dollars.format(total / people);
     all.textContent = dollars.format(total);
-    basis.textContent = added ? "Lodging, eight day passes and "+dollars.format(added)+" in added group expenses." : "Lodging and eight day passes. Add tickets, meals and driving costs above.";
+    basis.textContent = added ? "Includes the expenses above and "+dollars.format(added)+" in other trip costs." : defaultBasis;
   }
   extras.hidden = false;
   extras.addEventListener("input",update);
