@@ -27,9 +27,10 @@ function tripStayPhoto(stay, index) {
       </fieldset>
       ${period.priceNote ? `<p class="stay-review">${period.priceNote}</p>` : ""}
       <div class="stay-actions">
-        <button type="button" class="stay-details-toggle" aria-expanded="false" aria-controls="${group}-details">Stay details</button>
+        <button type="button" class="stay-photos" aria-haspopup="dialog" aria-controls="photo-viewer"></button>
         <a class="action stay-link" target="_blank" rel="noopener">View on Airbnb <span aria-hidden="true">↗</span></a>
       </div>
+      <button type="button" class="stay-details-toggle" aria-expanded="false" aria-controls="${group}-details">Stay details</button>
       <div class="stay-details" id="${group}-details" hidden>
         <h3></h3>
         <p class="stay-review"></p>
@@ -37,7 +38,6 @@ function tripStayPhoto(stay, index) {
         <p class="stay-description"></p>
         <p class="stay-description stay-drive" hidden></p>
         <p class="stay-original" hidden></p>
-        <button type="button" class="stay-photos" aria-haspopup="dialog" aria-controls="photo-viewer"></button>
         <details class="sleeping"><summary>Sleeping arrangements</summary><dl></dl></details>
         <details class="amenities"><summary>Amenities</summary><ul></ul></details>
       </div>`;
@@ -68,7 +68,7 @@ function tripStayPhoto(stay, index) {
     const panel = picker.querySelector(".stay-details");
     const toggle = picker.querySelector(".stay-details-toggle");
     const link = picker.querySelector(".stay-link");
-    const photos = panel.querySelector(".stay-photos");
+    const photos = picker.querySelector(".stay-photos");
     photos.addEventListener("click", () => photos.dispatchEvent(new Event("stayphotos", {bubbles: true})));
     toggle.addEventListener("click", () => {
       panel.hidden = !panel.hidden;
@@ -87,7 +87,8 @@ function tripStayPhoto(stay, index) {
       const drive = panel.querySelector(".stay-drive");
       drive.hidden = !stay.drive;
       drive.textContent = stay.drive || "";
-      photos.textContent = "View " + stay.photos.length + " photos";
+      photos.textContent = `View all ${stay.photos.length} photos`;
+      photos.setAttribute("aria-label", `View all ${stay.photos.length} photos of ${stay.title}`);
       const original = panel.querySelector(".stay-original");
       original.hidden = !stay.original;
       original.textContent = stay.original ? `Originally ${totalPrice.format(stay.original)} for ${duration}.` : "";

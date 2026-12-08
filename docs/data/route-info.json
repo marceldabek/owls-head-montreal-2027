@@ -7,7 +7,7 @@
     "road_data": "© OpenStreetMap contributors",
     "license": "https://www.openstreetmap.org/copyright"
   },
-  "method": "Thursday starts at Berlin station and goes to Owl’s Head via Fairlee. The Mansonville lodging drives use the public road nearest the selected Airbnb area. Friday starts in Old Montréal and continues on foot through OASIS, Grand Quay, rue Saint-Paul, Place Jacques-Cartier, Bonsecours Market and Igloofest. On Saturday, taxis connect Crew, the Oratory and Beaver Lake. The group walks from Mount Royal to the Old Montréal winter lights and dinner near rue Le Moyne, then takes taxis to Casino de Montréal and back. Sunday uses the cars from checkout to ÉTS, Olympic Park and Berlin town center. At each campus, short on-site walks connect parking and sights. The Sunday map uses representative parking approaches. Both return options leave Olympic Park and finish on Worthington Ridge in Berlin.",
+  "method": "Thursday starts at Berlin station and goes to Owl’s Head via Fairlee. The Mansonville lodging drives use the public road nearest the selected Airbnb area. Friday starts in Old Montréal and continues on foot through OASIS, Grand Quay, rue Saint-Paul, Place Jacques-Cartier, Bonsecours Market and Igloofest. On Saturday, taxis connect Crew, the Oratory, the two Mile End bakeries and Beaver Lake. The bakery-to-bakery leg is on foot. The group walks from Mount Royal to the Ring at Place Ville Marie, through Victoria Square to Square des Frères-Charon, and on to dinner near rue Le Moyne, then takes taxis to Casino de Montréal and back. Sunday uses the cars from checkout to ÉTS, Olympic Park and Berlin town center. At each campus, short on-site walks connect parking and sights. The Sunday map uses representative parking approaches. Both return options leave Olympic Park and finish on Worthington Ridge in Berlin.",
   "stops": {
     "berlin": {
       "name": "Berlin train station",
@@ -76,13 +76,13 @@
       "source": "https://igloofest.ca/en/infos-festivaliers/location-and-transportation"
     },
     "lights": {
-      "name": "Old Montréal Light Path · rue Saint-Amable",
+      "name": "The Ring at Place Ville Marie",
       "coordinates": [
-        -73.5532423,
-        45.507083
+        -73.5700011,
+        45.5014131
       ],
-      "description": "Meet at rue Saint-Amable and rue Saint-Vincent for the Saturday evening walk to Place Jacques-Cartier.",
-      "source": "https://sdcvieuxmontreal.com/en/business/amenities/old-montreal-winter-lights",
+      "description": "Saturday’s winter lights walk starts at the Ring on rue Cathcart, passes Victoria Square and ends at the light installation in Square des Frères-Charon.",
+      "source": "https://www.mtl.org/en/what-to-do/culture-arts-heritage/the-ring-at-the-esplanade-place-ville-marie-montreal",
       "map": "https://www.oldportofmontreal.com/sites/default/files/sdcvm_carte_hiver_repos-lum_26-27_en.pdf"
     },
     "casino": {

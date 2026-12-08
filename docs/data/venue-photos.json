@@ -64,26 +64,39 @@
     "source": "https://www.flickr.com/photos/22539273@N00/30344901771",
     "changes": "Resized and converted to WebP."
   },
-  "lights-square": {
-    "file": "assets/venues/lights-square.webp",
-    "caption": "Place Jacques-Cartier in January",
-    "alt": "Small trees wrapped in warm white lights line Place Jacques-Cartier, with Montréal City Hall illuminated at the top of the square.",
-    "title": "Place Jacques-Cartier Jan 2006",
-    "author": "David Iliff",
-    "license": "CC BY 2.5",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
-    "source": "https://commons.wikimedia.org/wiki/File:Place_Jacques-Cartier_Jan_2006.jpg",
+  "lights-ring": {
+    "file": "assets/venues/lights-ring.webp",
+    "caption": "The Ring above the Place Ville Marie steps · December 2022",
+    "alt": "The Ring glows green between two stone buildings on a snowy night at Place Ville Marie.",
+    "title": "Anneau - Place Ville Marie - 10",
+    "author": "Jeangagnon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Anneau_-_Place_Ville_Marie_-_10.jpg",
     "changes": "Resized and converted to WebP."
   },
-  "lights-lane": {
-    "file": "assets/venues/lights-lane.webp",
-    "caption": "Rue Saint-Amable after dark",
-    "alt": "A red and gold Rue des Artistes banner hangs between stone storefronts on rue Saint-Amable, lit by streetlamps after dark.",
-    "title": "Rue des Artistes",
-    "author": "Rodolphe Breard",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Rue_des_Artistes.jpg",
+  "lights-victoria": {
+    "file": "assets/venues/lights-victoria.webp",
+    "mapPin": "victoriaSquare",
+    "caption": "The Paris Métro entrance at Victoria Square",
+    "alt": "A yellow Métropolitain sign hangs over the green Art Nouveau railings of the subway entrance, with snow beside the path.",
+    "title": "Guimard entrance, Square-Victoria",
+    "author": "D. Benjamin Miller",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Guimard_entrance,_Square-Victoria.jpg",
+    "changes": "Resized and converted to WebP."
+  },
+  "lights-freres-charon": {
+    "file": "assets/venues/lights-freres-charon.webp",
+    "mapPin": "freresCharon",
+    "caption": "Square des Frères-Charon · daytime view",
+    "alt": "A paved path through Square des Frères-Charon passes metal sculptures and planted beds, with brick and glass buildings behind them.",
+    "title": "Square des Freres Charon 03",
+    "author": "Jean Gagnon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Square_des_Freres_Charon_03.JPG",
     "changes": "Resized and converted to WebP."
   },
   "casino-night": {
@@ -303,5 +316,28 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Hulbert_Outdoor_Center_main_building_in_autumn_01.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "st-viateur": {
+    "file": "assets/venues/st-viateur.webp",
+    "mapPin": "stViateur",
+    "title": "St-Viateur Bagel - 263 Saint-Viateur Ouest.jpg",
+    "author": "Jeangagnon",
+    "source": "https://commons.wikimedia.org/wiki/File:St-Viateur_Bagel_-_263_Saint-Viateur_Ouest.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and converted to WebP.",
+    "caption": "St-Viateur Bagel · original shop",
+    "alt": "Painted window lettering and a hanging bakery sign mark the entrance to the original St-Viateur Bagel shop."
+  },
+  "fairmount-interior": {
+    "file": "assets/venues/fairmount-interior.webp",
+    "title": "Where bagels are made (38399574774).jpg",
+    "author": "Hubert Figuière from Montréal, Canada",
+    "source": "https://commons.wikimedia.org/wiki/File:Where_bagels_are_made_(38399574774).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and converted to WebP.",
+    "caption": "Inside Fairmount Bagel",
+    "alt": "Three bakers work at the counter and brick oven beneath the Fairmount Bagel menu."
   }
 }

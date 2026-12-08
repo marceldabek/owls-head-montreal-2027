@@ -78,7 +78,7 @@
       ["loft","Le Moyne area",stops.montreal.coordinates,"local","place","left",true],
       ["basilica","Notre-Dame Basilica",stops.basilica.coordinates,"local","place","left",true],
       ["port","Old Port · Igloofest",stops.port.coordinates,"local","place","right",true],
-      ["lights","Rue Saint-Amable",stops.lights.coordinates,"local","place","right",true],
+      ["lights","The Ring · Place Ville Marie",stops.lights.coordinates,"local","place","right",true],
       ["casino","Casino de Montréal",stops.casino.coordinates,"local","place","right",true],
       ["biodome","Montréal Biodôme",stops.biodome.coordinates,"local","place","right",true],
       ["biodomeParking","P6 visitor parking",stops.biodomeParking.coordinates,"local","parking","right",false],
@@ -255,8 +255,8 @@
     metro:["metro","Métro Mont-Royal",null,15], bus:["bus","Bus 11 · Parc du Mont-Royal",null,15],
     lake:["lake","Beaver Lake","beaver-lake",15], lookout:["lookout","Kondiaronk lookout","mount-royal-lookout",15],
     oasis:["oasis","OASIS immersion",null,16], oratory:["oratory","Saint Joseph’s Oratory",null,15],
-    transfer:["transfer","Beaver Lake drop-off",null,15],
-    lights:["lights","Old Montréal winter lights",null,16], dinner:["loft","Dinner near rue Le Moyne",null,15],
+    mileEnd:["mileEnd","Fairmount Bagel",null,16], transfer:["transfer","Beaver Lake drop-off",null,15],
+    lights:["lights","The Ring to Square des Frères-Charon",null,16], dinner:["loft","Dinner near rue Le Moyne",null,15],
     casino:["casino","Casino de Montréal",null,15],
     biodome:["biodome","Biodôme & Olympic Park",null,15],
     ets:["ets","ÉTS · Pavilion A",null,16],
@@ -267,13 +267,13 @@
 
   const cityDays = {
     friday:["oasis","quay","saintPaul","square","market","festival","friday-stays"],
-    saturday:["crew","oratory","transfer","lake","lookout","lights","dinner","casino","saturday-stays"],
+    saturday:["crew","oratory","mileEnd","transfer","lake","lookout","lights","dinner","casino","saturday-stays"],
     sunday:["ets","biodome"]
   };
   // At island scale the Old Montréal stops share a few pixels on a phone.
   // Keep their dots in place; the day views have room for the individual names.
-  const citywideLabels = ["oratory","biodome","casino","lookout","ets","port","lake","oasis","stadium","quay",
-    "crew","lights","market","square","saintPaul","tower","loft"];
+  const citywideLabels = ["oratory","biodome","casino","lookout","mileEnd","ets","port","lake","oasis","stadium","quay",
+    "crew","lights","market","square","saintPaul","tower","loft","victoriaSquare","freresCharon"];
   const dayForScene = Object.fromEntries(Object.entries(cityDays).flatMap(([day, scenes]) => scenes.map(scene => [scene,day])));
   const cityCaptions = {all:"Montréal sightseeing",friday:"Friday · Old Montréal",saturday:"Saturday in Montréal",sunday:"Sunday · ÉTS & Olympic Park"};
 
@@ -314,6 +314,10 @@
     "oratory-0",
     "oratory-2"
   ],
+  "mileEnd": [
+    "st-viateur",
+    "fairmount-interior"
+  ],
   "oasis": [
     "oasis-0",
     "oasis-1",
@@ -329,8 +333,9 @@
     "lookout-2"
   ],
   "lights": [
-    "lights-square",
-    "lights-lane"
+    "lights-ring",
+    "lights-victoria",
+    "lights-freres-charon"
   ],
   "casino": [
     "casino-night",
@@ -356,10 +361,10 @@
 
   function lodgingView(stay) {
     const cover = (stay.coverPhoto || 1) - 1;
-    const photos = stay.photos.map((_, index) => tripStayPhoto(stay, index));
+    const photos = stay.photos.map((_, index) => ({...tripStayPhoto(stay, index), sheetIndex:index}));
     // Match the picker thumbnail, then follow the listing's original photo order.
     const lead = photos.splice(cover, 1);
-    return {anchor:"stay-" + stay.id, label:stay.area, photoTitle:stay.title, photos:lead.concat(photos)};
+    return {anchor:"stay-" + stay.id, label:stay.area, photoTitle:stay.title, photoSheet:stay.photoSheet, photos:lead.concat(photos)};
   }
 
   function boundsOf(points) {
@@ -374,7 +379,9 @@
   }
 
   function sightseeingMaps(legs, pins, city) {
-    const extra = {friday:[], saturday:["square"], sunday:["etsParking","biodomeParking",...city.biodome.landmarks.map(p => p.id)]};
+    const lightStops = city.lights.landmarks.map(p => p.id);
+    const bakeries = city.mileEnd.landmarks.map(p => p.id);
+    const extra = {friday:[], saturday:[...bakeries,...lightStops], sunday:["etsParking","biodomeParking",...city.biodome.landmarks.map(p => p.id)]};
     function group(ids, parts) {
       const pinIds = [...new Set(ids)];
       const points = pins.filter(p => pinIds.includes(p.id)).map(p => p.pos);
@@ -396,6 +403,8 @@
       const ids = ["loft", ...scenes.map(key => sceneInfo[key][0]), ...days.flatMap(day => extra[day])];
       maps[scope] = group(ids, scenes.flatMap(key => legs[key].parts));
     }
+    maps.mileEnd = group(["mileEnd",...bakeries], [legs.mileEnd.parts.at(-1)]);
+    maps.lights = group(["lights",...lightStops], [legs.lights.parts.at(-1)]);
     // Sunday stop photos accompany the visit at each parking area.
     maps.ets = group(["ets","etsParking"], [legs.ets.parts.at(-1)]);
     maps.biodome = group(["biodome","biodomeParking",...city.biodome.landmarks.map(p => p.id)], [legs.biodome.parts.at(-1)]);
@@ -426,6 +435,9 @@
 
   function itinerarySelection() {
     let anchors = [], current;
+    const drive = document.querySelector(".montreal-drive");
+    const driveProgress = drive.querySelector("progress");
+    drive.hidden = false;
     function measure(dims) {
       const focus = compact.matches ? (dims.height+innerHeight)/2 : innerHeight/2;
       anchors = steps.map(step => {
@@ -449,7 +461,10 @@
       const from = anchors[index-1], to = anchors[index];
       // A still interval either side of each stop leaves time to read its card.
       const departure = from.at + from.hold, arrival = to.at - to.hold;
-      const t = clamp(((scrollY-departure)/Math.max(1,arrival-departure)-.17)/.64,0,1);
+      const progress = (scrollY-departure)/Math.max(1,arrival-departure);
+      // The Montréal drive has its own stretch of scroll between the two cards.
+      const t = clamp(to.key === "loft" ? progress : (progress-.17)/.64,0,1);
+      if (to.key === "loft") driveProgress.value = t;
       const active = t < .5 ? index-1 : index;
       if (current !== active) {
         if (current !== undefined) steps[current].querySelector("[data-card]").classList.remove("is-current");
@@ -465,22 +480,20 @@
     "berlin-station":"Berlin station", "owls-head-slopes":"Owl’s Head", "owls-head-winter":"Lake Memphremagog from Owl’s Head", "igloofest-dj":"Igloofest DJ booth", "igloofest-crowd":"Igloofest Montréal · 2014",
     "place-armes":"Place d’Armes", "saint-paul":"Rue Saint-Paul", "grand-quay":"Grand Quay", highgate:"Highgate Springs"
   };
-  function draggablePhoto(credits) {
+  function draggablePhoto(credits, pins) {
     const box = $("map-photo"), line = $("photo-line");
     const images = box.querySelector(".map-photo-images"), caption = box.querySelector(".photo-caption");
     const viewer = $("photo-viewer"), fullSize = viewer.querySelector(".viewer-images");
+    const thumbnails = viewer.querySelector(".viewer-thumbnails");
     let key, drag, position, moved = false;
     const offsets = new Map();
-    let slide = 0, currentCam, currentDims, currentAnchor;
+    let slide = 0, currentCam, currentDims;
     function changeSlide(delta) {
       if (!currentCam || currentCam.photos.length < 2) return;
       slide = (slide + delta + currentCam.photos.length) % currentCam.photos.length;
       images.dataset.slide = "";
-      update(currentCam,currentDims,currentAnchor);
-      if (viewer.open) {
-        fullSize.replaceChildren(...Array.from(images.children, image => image.cloneNode()));
-        $("viewer-title").textContent = caption.textContent;
-      }
+      update(currentCam,currentDims);
+      if (viewer.open) renderViewer();
     }
     for (const container of [box,viewer]) {
       for (const [dir,delta] of [["prev",-1],["next",1]]) {
@@ -491,11 +504,61 @@
       if (moved && event.detail) return;
       openViewer();
     });
-    function openViewer() {
-      $("viewer-title").textContent = caption.textContent;
+    function renderViewer() {
+      const title = $("viewer-title");
+      if (currentCam.stayGroup) {
+        const count = document.createElement("span");
+        count.className = "viewer-count";
+        count.textContent = `${slide+1} / ${currentCam.photos.length}`;
+        title.replaceChildren(currentCam.photoTitle+" ", count);
+      } else {
+        title.textContent = caption.textContent;
+      }
       fullSize.replaceChildren(...Array.from(images.children, image => image.cloneNode()));
-      viewer.showModal();
+      if (thumbnails.hidden) return;
+      const previous = thumbnails.querySelector('[aria-current="true"]');
+      if (previous) {
+        previous.removeAttribute("aria-current");
+        previous.tabIndex = -1;
+      }
+      const active = thumbnails.children[slide];
+      active.setAttribute("aria-current","true");
+      active.tabIndex = 0;
+      const left = active.offsetLeft, right = left + active.offsetWidth;
+      if (left < thumbnails.scrollLeft) thumbnails.scrollLeft = left;
+      if (right > thumbnails.scrollLeft + thumbnails.clientWidth) thumbnails.scrollLeft = right - thumbnails.clientWidth;
     }
+    function openViewer() {
+      if (!currentCam) return;
+      thumbnails.replaceChildren();
+      thumbnails.hidden = !currentCam.photoSheet;
+      if (!thumbnails.hidden) {
+        // Each sheet packs ten thumbnails per row, in the listing's original photo order.
+        const columns = 10, rows = Math.ceil(currentCam.photos.length / columns);
+        thumbnails.style.setProperty("--photo-sheet",`url("${currentCam.photoSheet}")`);
+        thumbnails.style.setProperty("--sheet-size",`${columns * 100}% ${rows * 100}%`);
+        for (const [index, photo] of currentCam.photos.entries()) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.tabIndex = -1;
+          button.setAttribute("aria-label",`Photo ${index+1} of ${currentCam.photos.length}`);
+          const x = photo.sheetIndex % columns, y = Math.floor(photo.sheetIndex / columns);
+          button.style.backgroundPosition = `${100*x/(columns-1)}% ${100*y/Math.max(rows-1,1)}%`;
+          button.addEventListener("click", () => changeSlide(index-slide));
+          thumbnails.append(button);
+        }
+      }
+      viewer.showModal();
+      renderViewer();
+    }
+    viewer.addEventListener("keydown", event => {
+      if (!currentCam || event.altKey || event.ctrlKey || event.metaKey) return;
+      const delta = {ArrowLeft:-1, ArrowRight:1, Home:-slide, End:currentCam.photos.length-1-slide}[event.key];
+      if (delta === undefined) return;
+      event.preventDefault();
+      changeSlide(delta);
+      if (thumbnails.contains(event.target)) thumbnails.children[slide].focus({preventScroll:true});
+    });
     $("close-viewer").addEventListener("click", () => viewer.close());
     viewer.addEventListener("click", event => {
       if (event.target === viewer) {
@@ -555,8 +618,14 @@
       if (dir) {event.preventDefault();move(dir[0]*12,dir[1]*12);}
       if (event.key === "Home") {event.preventDefault();offsets.delete(key);paint();}
     });
-    return {update, openViewer};
-    function update(cam, dims, anchor) {
+    return {update(cam, dims) { if (!viewer.open) update(cam,dims); }, openViewer};
+    function update(cam, dims) {
+      const galleryKey = cam.stayGroup ? cam.anchor : cam.id;
+      if (key !== galleryKey) slide=0;
+      let photo = cam.photos[slide];
+      if (photo === "festival-loop" && reduced.matches) photo = "igloofest-montreal";
+      const source = typeof photo === "string" ? credits[photo] : photo;
+      const anchor = pins.find(pin => pin.id === (source?.mapPin || cam.anchor));
       const px = (anchor.pos.x-cam.x)*cam.world+dims.cx, py=(anchor.pos.y-cam.y)*cam.world+dims.cy;
       const visible = cam.photos.length > 0 && px>=dims.left && px<=dims.width && py>=0 && py<=dims.height-30;
       box.hidden=false;
@@ -567,12 +636,7 @@
         images.querySelector("video")?.pause();
         return;
       }
-      currentCam=cam; currentDims=dims; currentAnchor=anchor;
-      const galleryKey = cam.stayGroup ? cam.anchor : cam.id;
-      if (key !== galleryKey) slide=0;
-      let photo = cam.photos[slide];
-      if (photo === "festival-loop" && reduced.matches) photo = "igloofest-montreal";
-      const source = typeof photo === "string" ? credits[photo] : photo;
+      currentCam=cam; currentDims=dims;
       if (key !== galleryKey || images.dataset.slide !== String(slide) || images.dataset.reduced !== String(reduced.matches)) {
         images.dataset.slide=String(slide);
         for (const container of [box,viewer]) container.querySelectorAll(".gallery-arrow").forEach(button => button.hidden = cam.photos.length < 2);
@@ -809,7 +873,7 @@
     let dims, views, lastView, lastFrame;
     const selectedLodging = Object.fromEntries(Object.entries(window.tripStayGroups)
       .map(([key, group]) => [key, lodgingView(group.stays[0])]));
-    const photoGallery = draggablePhoto(credits);
+    const photoGallery = draggablePhoto(credits,pins);
     const itinerary = itinerarySelection();
     let queued = false, forcePaint = true;
 
@@ -895,7 +959,10 @@
       if (ink) {
         ink.setTransform(dims.ratio,0,0,dims.ratio,0,0);
         ink.clearRect(0,0,dims.width,dims.height);
-        if (cam.cityScope) drawCityRoutes(ink,cam,dims,cityMaps[cam.cityScope].paths);
+        if (cam.cityScope) {
+          const routeScope = !moving && ["mileEnd","lights"].includes(cam.id) ? cam.id : cam.cityScope;
+          drawCityRoutes(ink,cam,dims,cityMaps[routeScope].paths);
+        }
         if (vehicle?.mode === "car" && moving) {
           // Keep a visible trail through turns even where the return road overlaps I-91.
           ink.beginPath();
@@ -935,7 +1002,7 @@
       }
       if (!vectorReady) drawBackup(cam,dims,plates,paths);
       placePins(pins,cam,dims);
-      photoGallery.update(cam,dims,pins.find(pin => pin.id === cam.anchor));
+      photoGallery.update(cam,dims);
       const metersPerPx = 40075016.686 * Math.cos(geographic(cam)[1]*radians) / cam.world;
       const maxMiles = metersPerPx * (compact.matches ? 42 : 74)/1609.344;
       const milesLabel = [100,50,25,10,5,2,1,.5,.25].find(value=>value<=maxMiles);
@@ -1002,7 +1069,7 @@
     document.addEventListener("stayphotos", event => {
       const view = views[event.target.closest(".step").dataset.scene];
       const cam = {...view, world:tileSize * 2**view.zoom};
-      photoGallery.update(cam,dims,pins.find(pin => pin.id === cam.anchor));
+      photoGallery.update(cam,dims);
       photoGallery.openViewer();
     });
     $("photo-viewer").addEventListener("close", () => schedule(true));
